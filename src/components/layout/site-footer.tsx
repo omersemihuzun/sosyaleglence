@@ -49,6 +49,11 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link className="inline-block py-1 hover:text-butter" href="/sonuclarim">
+                Sonuçlarım
+              </Link>
+            </li>
+            <li>
               <Link className="inline-block py-1 hover:text-butter" href="/rehber">
                 Rehberler
               </Link>

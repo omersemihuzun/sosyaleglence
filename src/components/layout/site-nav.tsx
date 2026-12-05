@@ -65,3 +65,33 @@ export function SearchLinkView({ pathname }: { pathname: string }) {
 export function SearchLink() {
   return <SearchLinkView pathname={usePathname()} />;
 }
+
+/** Çözülen testler. Dar ekranda header taşmasın diye gizli; orada mobil menüde yer alır. */
+export function ResultsLinkView({ pathname }: { pathname: string }) {
+  const active = isActive(pathname, "/sonuclarim");
+  return (
+    <Link
+      href="/sonuclarim"
+      aria-label="Sonuçlarım"
+      title="Sonuçlarım"
+      aria-current={active ? "page" : undefined}
+      className={`hidden size-10 place-items-center rounded-full border-2 border-plum sm:grid ${active ? "bg-plum text-paper" : "bg-white hover:bg-blush"}`}
+    >
+      <svg
+        aria-hidden
+        viewBox="0 0 24 24"
+        className="size-5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.5"
+        strokeLinejoin="round"
+      >
+        <path d="M6.5 3.5h11v17l-5.5-4-5.5 4z" />
+      </svg>
+    </Link>
+  );
+}
+
+export function ResultsLink() {
+  return <ResultsLinkView pathname={usePathname()} />;
+}

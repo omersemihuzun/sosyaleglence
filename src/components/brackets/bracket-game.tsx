@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Bracket, BracketItem } from "@/lib/bracket-types";
 import { deriveState, summarize, type Pick } from "@/lib/bracket";
-import { reportBracket } from "@/lib/client/stats";
+import { reportBracket, reportGameFinish, reportGameStart } from "@/lib/client/stats";
 import { hasPhotos, ItemVisual } from "@/components/brackets/item-visual";
 
 // Bilinçli olarak @/content/brackets'tan import edilmiyor: o modül 8 turnuvanın bütün metnini
@@ -82,6 +82,7 @@ export function BracketGame({ bracket }: { bracket: Bracket }) {
       bracket.slug,
       all.map((p) => [p.winner, p.loser]),
     );
+    reportGameFinish("eleme", bracket.slug);
     try {
       localStorage.setItem(
         `eleme:${bracket.slug}`,
@@ -114,7 +115,10 @@ export function BracketGame({ bracket }: { bracket: Bracket }) {
         </p>
         <button
           type="button"
-          onClick={() => setStarted(true)}
+          onClick={() => {
+            setStarted(true);
+            reportGameStart("eleme", bracket.slug);
+          }}
           className="sticker sticker-press mt-6 w-full bg-cherry px-6 py-4 font-display text-xl font-bold text-white sm:w-auto"
         >
           Turnuvayı başlat

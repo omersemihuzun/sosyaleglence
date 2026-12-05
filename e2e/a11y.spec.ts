@@ -36,6 +36,7 @@ const pages = [
   "/rehber",
   "/rehber/baglanma-stilleri-nedir",
   "/testler/sevgi-dili-testi",
+  "/sonuclarim",
 ];
 
 for (const path of pages) {

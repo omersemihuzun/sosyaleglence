@@ -134,6 +134,14 @@ export function MobileMenu() {
           >
             Sitede ara
           </Link>
+          <Link
+            href="/sonuclarim"
+            onClick={() => setOpenedAt(null)}
+            aria-current={isActive(pathname, "/sonuclarim") ? "page" : undefined}
+            className="sticker sticker-press mt-3 flex items-center justify-center gap-2 bg-white px-4 py-3.5 font-display text-lg font-bold"
+          >
+            Sonuçlarım
+          </Link>
         </nav>
       </div>
     </div>
