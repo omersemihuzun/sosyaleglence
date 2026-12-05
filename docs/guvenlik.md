@@ -23,6 +23,10 @@ karşılaştırma oturumları (isim + skor, 30 gün) ve sunucu maliyetidir.
 - Anonim sayaçlar (oy, sonuç dağılımı) hız sınırına rağmen çok sayıda IP ile şişirilebilir. Etkisi: yüzdeler.
   Önemli olursa Vercel Firewall'da `/api/*` için ek kural ya da BotID eklenebilir.
 - `unsafe-inline`: dışarıdan içerik enjekte edilebilecek bir yüzey olmadığı için düşük risk.
+- Google Analytics ve AdSense: CSP'ye Google alan adları (AdSense için reklam iframe'leri nedeniyle `frame-src` dahil)
+  yalnızca ilgili ortam değişkeni tanımlıysa eklenir; script'ler ancak ziyaretçi o kategoriye onay verince yüklenir.
+  Değişkenler yokken CSP birebir aynıdır (`src/lib/gelir-ve-sosyal.test.ts`). Ayrıntılar:
+  [`gelir-ve-sosyal.md`](gelir-ve-sosyal.md).
 
 ## Kontrol listesi (her büyük değişiklikte)
 

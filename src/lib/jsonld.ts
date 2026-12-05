@@ -1,4 +1,4 @@
-import { absoluteUrl, site } from "./site";
+import { absoluteUrl, site, socialLinks } from "./site";
 
 /**
  * Yapılandırılmış veri (schema.org) yardımcıları.
@@ -22,6 +22,8 @@ export function organizationJsonLd() {
     email: site.email,
     // 180x180 kare marka ikonu (src/app/apple-icon.tsx); Google en az 112px istiyor
     logo: absoluteUrl("/apple-icon"),
+    // Sosyal hesaplar tanımlı değilse alan hiç yazılmaz
+    ...(socialLinks.length > 0 ? { sameAs: socialLinks.map((s) => s.href) } : {}),
   };
 }
 

@@ -19,6 +19,10 @@ Node 24 kullanılır (CI ile aynı sürüm).
 | `NEXT_PUBLIC_SITE_URL`   | Hayır   | Kanonik adres. Varsayılan `https://sosyaleglence.com`. Sitemap, canonical ve paylaşım linkleri bunu kullanır. Önizleme ortamında kendi adresini vermek istersen ayarla. |
 | `NEXT_PUBLIC_AMAZON_TAG` | Hayır   | Amazon Associates takip etiketi (ör. `sosyaleglence-21`). Tanımlıysa tüm Amazon linklerine `tag=` eklenir.                                                              |
 
+Reklam (AdSense), Google Analytics, Trendyol/Hepsiburada affiliate ve sosyal medya değişkenlerinin tam listesi ve
+hesap açınca yapılacaklar: [`gelir-ve-sosyal.md`](gelir-ve-sosyal.md). Hepsi isteğe bağlıdır; tanımlı değilken site
+çıktısı ve CSP değişmez.
+
 `NEXT_PUBLIC_` ile başlayanlar tarayıcıya gömülür; buraya gizli bilgi konmaz. Değişken değişince yeniden build gerekir.
 
 Vercel'de: Project → Settings → Environment Variables, ya da `vercel env add NEXT_PUBLIC_AMAZON_TAG production`.

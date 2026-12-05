@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { TestStats } from "@/components/shared/live-stats";
 import { PageSkeleton } from "@/components/layout/page-skeleton";
+import { ReklamAlani } from "@/components/shared/reklam-alani";
 import { ResultPersonal } from "@/components/tests/result-personal";
 import { TestCard } from "@/components/tests/test-card";
 import { getTest, tests } from "@/content/tests";
@@ -184,6 +185,7 @@ async function ResultPageContent({ params }: { params: PageProps<"/testler/[slug
             </li>
           ))}
         </ul>
+        <ReklamAlani slot="test" />
       </section>
 
       {others.length > 0 && (

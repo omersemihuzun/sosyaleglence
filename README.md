@@ -117,10 +117,19 @@ vercel link && vercel env pull .env.local     # optional: shared Redis
 | `npm run kalibre` | Calibrate test profiles and regenerate `docs/test-metrikleri.md`            |
 | `npm run rapor`   | Live report: completion funnel, option distribution, poll results           |
 
-| Variable                               | Purpose                                                    |
-| -------------------------------------- | ---------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`                 | Canonical origin (defaults to `https://sosyaleglence.com`) |
-| `KV_REST_API_URL`, `KV_REST_API_TOKEN` | Upstash Redis, provisioned through the Vercel Marketplace  |
+| Variable                                                                   | Purpose                                                               |
+| -------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`                                                     | Canonical origin (defaults to `https://sosyaleglence.com`)            |
+| `KV_REST_API_URL`, `KV_REST_API_TOKEN`                                     | Upstash Redis, provisioned through the Vercel Marketplace             |
+| `NEXT_PUBLIC_GA_ID`                                                        | Google Analytics 4, loaded only after analytics consent               |
+| `NEXT_PUBLIC_ADSENSE_CLIENT`                                               | AdSense (`ca-pub-…`): ad consent category, `/ads.txt`, CSP allowances |
+| `NEXT_PUBLIC_ADSENSE_SLOT` (+ optional `_MAKALE`, `_HEDIYE`, `_TEST`)      | Ad unit IDs for the in-page ad slots                                  |
+| `NEXT_PUBLIC_AMAZON_TAG`                                                   | Amazon Associates tag appended to Amazon links                        |
+| `NEXT_PUBLIC_TRENDYOL_AFF_PARAMS`, `NEXT_PUBLIC_HEPSIBURADA_AFF_PARAMS`    | Affiliate query parameters (`a=1&b=2`) appended to store search links |
+| `NEXT_PUBLIC_INSTAGRAM_URL`, `NEXT_PUBLIC_TIKTOK_URL`, `NEXT_PUBLIC_X_URL` | Social profiles: footer links and Organization `sameAs`               |
+
+All variables are optional. When the revenue and social variables are unset, page output and the CSP are unchanged.
+Setup steps: [`docs/gelir-ve-sosyal.md`](docs/gelir-ve-sosyal.md).
 
 ## Engineering practices
 
@@ -207,6 +216,10 @@ vercel link && vercel env pull .env.local     # isteğe bağlı: ortak Redis
 | `npm run kalibre` | Test profillerini kalibre et, `docs/test-metrikleri.md` raporunu üret      |
 | `npm run rapor`   | Canlı rapor: tamamlama hunisi, şık dağılımı, anket sonuçları               |
 
+Ortam değişkenlerinin hepsi isteğe bağlıdır; tablo İngilizce bölümde. Reklam (AdSense), Google Analytics, affiliate ve
+sosyal hesap değişkenleri tanımlı değilken sayfa çıktısı ve CSP değişmez. Hesaplar açılınca yapılacaklar:
+[`docs/gelir-ve-sosyal.md`](docs/gelir-ve-sosyal.md).
+
 ## Çalışma düzeni
 
 - **İş akışı.** İş dallarda yapılır ve CI geçtikten sonra pull request ile `main`'e alınır. `main`'e gelen her şey
@@ -226,6 +239,7 @@ vercel link && vercel env pull .env.local     # isteğe bağlı: ortak Redis
 | [`docs/test-metrikleri.md`](docs/test-metrikleri.md) | Generated test-quality report · Test kalite raporu                                    |
 | [`docs/guvenlik.md`](docs/guvenlik.md)               | Security · Güvenlik                                                                   |
 | [`docs/operasyon.md`](docs/operasyon.md)             | Operations · Operasyon                                                                |
+| [`docs/gelir-ve-sosyal.md`](docs/gelir-ve-sosyal.md) | Ads, affiliate and social accounts · Reklam, affiliate ve sosyal hesaplar             |
 | [`docs/erisilebilirlik.md`](docs/erisilebilirlik.md) | Accessibility audit · Erişilebilirlik denetimi                                        |
 | [`docs/arsiv/`](docs/arsiv)                          | Past reports: domain cut-over, editorial audit, competitor analysis · Geçmiş raporlar |
 
