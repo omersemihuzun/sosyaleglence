@@ -19,7 +19,8 @@ const isDev = process.env.NODE_ENV === "development";
  * Next'in satır içi hydration script'leri ve JSON-LD için 'unsafe-inline' gerekli.
  * Dış kaynak yok: fontlar next/font ile kendi alan adımızdan, emoji görselleri sunucuda
  * (ImageResponse) üretiliyor. Mağaza linkleri yalnızca normal bağlantı, CSP'yi etkilemez.
- * Tek istisna Google Analytics: sadece NEXT_PUBLIC_GA_ID tanımlıysa izin verilir ve script ancak
+ * İstisnalar Google Analytics ve Google AdSense (aşağıda). Değişkenleri tanımlı değilse CSP bunlar hiç yokmuş gibi
+ * birebir aynıdır (src/lib/gelir-ve-sosyal.test.ts). Google Analytics: sadece NEXT_PUBLIC_GA_ID tanımlıysa izin verilir ve script ancak
  * ziyaretçi çerez onayı verince yüklenir (src/components/layout/cerez-onayi.tsx).
  */
 const ga = process.env.NEXT_PUBLIC_GA_ID
@@ -30,13 +31,32 @@ const ga = process.env.NEXT_PUBLIC_GA_ID
     }
   : { script: "", connect: "", img: "" };
 
+/**
+ * Google AdSense: sadece NEXT_PUBLIC_ADSENSE_CLIENT geçerli bir "ca-pub-..." ise izin verilir; script yalnızca
+ * ziyaretçi reklam çerezlerine onay verince yüklenir. Reklamlar iframe içinde geldiği için frame-src de gerekir
+ * (yoksa default-src 'self' geçerlidir ve frame-src yönergesi hiç yazılmaz). adservice.google.com.tr Türkiye'deki
+ * ziyaretçiler için ülke alan adı; *.adtrafficquality.google Google'ın geçersiz trafik denetimi.
+ */
+const adsense = /^ca-pub-\d{10,20}$/.test(process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim() ?? "")
+  ? {
+      script:
+        " https://pagead2.googlesyndication.com https://*.googlesyndication.com https://adservice.google.com https://adservice.google.com.tr https://www.googletagservices.com https://partner.googleadservices.com https://*.adtrafficquality.google",
+      connect:
+        " https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.g.doubleclick.net https://adservice.google.com https://adservice.google.com.tr https://www.google.com https://*.adtrafficquality.google",
+      img: " https://*.googlesyndication.com https://*.g.doubleclick.net https://www.google.com https://www.google.com.tr https://*.gstatic.com https://*.adtrafficquality.google",
+      frame:
+        "frame-src https://googleads.g.doubleclick.net https://*.googlesyndication.com https://www.google.com https://*.adtrafficquality.google",
+    }
+  : { script: "", connect: "", img: "", frame: "" };
+
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${ga.script}${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline'${ga.script}${adsense.script}${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' blob: data:${ga.img}`,
+  `img-src 'self' blob: data:${ga.img}${adsense.img}`,
   "font-src 'self'",
-  `connect-src 'self'${ga.connect}${isDev ? " ws: wss:" : ""}`,
+  `connect-src 'self'${ga.connect}${adsense.connect}${isDev ? " ws: wss:" : ""}`,
+  ...(adsense.frame ? [adsense.frame] : []),
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
