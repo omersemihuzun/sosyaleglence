@@ -685,5 +685,119 @@
       "duygu": 49,
       "elalem": 42
     }
+  },
+  "boomer-testi": {
+    "dijital-yerli": {
+      "teknoloji": 8,
+      "kurallar": 8,
+      "nostalji": 8,
+      "kavram": 8
+    },
+    "gunaydin-cicekli": {
+      "teknoloji": 74,
+      "kurallar": 23,
+      "nostalji": 19,
+      "kavram": 27
+    },
+    "usul-bekcisi": {
+      "teknoloji": 14,
+      "kurallar": 76,
+      "nostalji": 31,
+      "kavram": 23
+    },
+    "kaset-kalpli": {
+      "teknoloji": 25,
+      "kurallar": 26,
+      "nostalji": 77,
+      "kavram": 16
+    },
+    "bu-da-ne-simdi": {
+      "teknoloji": 29,
+      "kurallar": 26,
+      "nostalji": 16,
+      "kavram": 73
+    },
+    "tam-boomer": {
+      "teknoloji": 43,
+      "kurallar": 46,
+      "nostalji": 42,
+      "kavram": 41
+    }
+  },
+  "kayinvalide-uyumu-testi": {
+    "ailenin-gozbebegi": {
+      "sinir": 8,
+      "alingan": 8,
+      "mesafe": 8,
+      "rekabet": 8
+    },
+    "sinir-muhafizi": {
+      "sinir": 77,
+      "alingan": 14,
+      "mesafe": 34,
+      "rekabet": 21
+    },
+    "ima-dedektifi": {
+      "sinir": 11,
+      "alingan": 77,
+      "mesafe": 32,
+      "rekabet": 25
+    },
+    "bayramdan-bayrama": {
+      "sinir": 35,
+      "alingan": 27,
+      "mesafe": 75,
+      "rekabet": 9
+    },
+    "mutfak-rakibi": {
+      "sinir": 28,
+      "alingan": 29,
+      "mesafe": 7,
+      "rekabet": 79
+    },
+    "soguk-savas": {
+      "sinir": 45,
+      "alingan": 45,
+      "mesafe": 41,
+      "rekabet": 40
+    }
+  },
+  "exine-yazar-misin-testi": {
+    "defteri-kapatmis": {
+      "nostalji": 9,
+      "merak": 7,
+      "yalnizlik": 9,
+      "gurur": 7
+    },
+    "playlist-arkeologu": {
+      "nostalji": 77,
+      "merak": 17,
+      "yalnizlik": 42,
+      "gurur": 14
+    },
+    "story-dedektifi": {
+      "nostalji": 21,
+      "merak": 76,
+      "yalnizlik": 30,
+      "gurur": 17
+    },
+    "gece-yazari": {
+      "nostalji": 42,
+      "merak": 19,
+      "yalnizlik": 75,
+      "gurur": 11
+    },
+    "son-sozcu": {
+      "nostalji": 21,
+      "merak": 26,
+      "yalnizlik": 17,
+      "gurur": 79
+    },
+    "mesaj-coktan-gitti": {
+      "nostalji": 48,
+      "merak": 42,
+      "yalnizlik": 46,
+      "gurur": 37
+    }
   }
 }
