@@ -79,6 +79,12 @@ export function ResultPersonal({ test, result, shareUrl }: { test: Test; result:
       <div className="mt-4">
         <CompareInvite slug={test.slug} s={raw!} testTitle={test.title} />
       </div>
+      <Link
+        href="/sonuclarim"
+        className="mt-5 inline-block font-display font-bold text-cherry underline-offset-4 hover:underline"
+      >
+        Tüm sonuçların <span aria-hidden>→</span>
+      </Link>
     </div>
   );
 }

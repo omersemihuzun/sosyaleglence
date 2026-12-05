@@ -17,6 +17,21 @@ function shuffle(n: number): number[] {
 
 const LETTERS = ["A", "B", "C", "D", "E"];
 
+/** Giriş ekranı kısa kalsın: açıklamanın yalnızca ilk cümlesi (kapanan tırnak dahil). */
+function ilkCumle(metin: string): string {
+  return metin.match(/^.+?[.!?]["”']?(?=\s|$)/)?.[0] ?? metin;
+}
+
+/** Soru üstündeki küçük motivasyon satırı: ilk soruda rahatlatır, sona doğru kalan soruyu söyler. */
+function motivasyon(current: number, total: number): string {
+  const kalan = total - current;
+  if (current === 0) return "İlk aklına geleni seç; doğru ya da yanlış cevap yok.";
+  if (kalan === 1) return "Son soru! Sonucun hemen geliyor.";
+  if (kalan <= 3) return `Sonuca ${kalan} soru kaldı.`;
+  if (current + 1 === Math.ceil(total / 2)) return "Yarıladın, böyle devam!";
+  return "";
+}
+
 export function Quiz({ test, compare }: { test: Test; compare?: { code: string; name: string } }) {
   const router = useRouter();
   const params = useSearchParams();
@@ -75,7 +90,8 @@ export function Quiz({ test, compare }: { test: Test; compare?: { code: string; 
     if (h.sayiliyor && !h.bitti) reportTestFinish(test.slug, final, h.bas);
     h.bitti = true;
     try {
-      localStorage.setItem(`sonuc:${test.slug}`, JSON.stringify({ result: result.id, s }));
+      // at: çözüm zamanı ("Sonuçlarım" sayfası sıralar ve gösterir; eski kayıtlarda yok)
+      localStorage.setItem(`sonuc:${test.slug}`, JSON.stringify({ result: result.id, s, at: new Date().getTime() }));
     } catch {
       /* gizli sekme vb. */
     }
@@ -103,7 +119,7 @@ export function Quiz({ test, compare }: { test: Test; compare?: { code: string; 
       setPicked(null);
       if (current + 1 >= total) finish(next);
       else setCurrent(current + 1);
-    }, 320);
+    }, 260);
   }
 
   function back() {
@@ -112,28 +128,31 @@ export function Quiz({ test, compare }: { test: Test; compare?: { code: string; 
   }
 
   if (!started) {
+    const dakika = Math.max(2, Math.round(total * 0.25));
     return (
       <div className="sticker bg-white p-6 sm:p-8">
-        <p className="text-lg leading-relaxed text-plum-soft">{test.intro}</p>
-        <ul className="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
-          <li className="rounded-full bg-blush px-3 py-1">{total} soru</li>
-          <li className="rounded-full bg-blush px-3 py-1">yaklaşık {Math.max(2, Math.round(total * 0.25))} dakika</li>
-          <li className="rounded-full bg-blush px-3 py-1">{test.results.length} farklı sonuç</li>
-        </ul>
+        <p className="text-lg leading-relaxed text-plum-soft">{ilkCumle(test.intro)}</p>
+        <p className="mt-5 font-display text-xl font-bold sm:text-2xl">
+          {total} soru <span aria-hidden>·</span> yaklaşık {dakika} dakika <span aria-hidden>·</span>{" "}
+          {test.results.length} sonuç
+        </p>
         <button
           type="button"
           onClick={() => setStarted(true)}
-          className="sticker sticker-press mt-7 w-full bg-cherry px-6 py-4 font-display text-xl font-bold text-white sm:w-auto"
+          className="sticker sticker-press mt-6 w-full bg-cherry px-6 py-5 font-display text-2xl font-bold text-white"
         >
           Teste başla
         </button>
+        <p className="mt-3 text-center text-sm text-plum-soft">Üyelik ya da kayıt gerekmez.</p>
       </div>
     );
   }
 
   const q = test.questions[current];
   const optOrder = order[current];
-  const progress = ((current + (picked !== null ? 1 : 0)) / total) * 100;
+  // İlk soruda çubuk boş görünmesin: küçük bir başlangıç payı
+  const progress = Math.max(4, ((current + (picked !== null ? 1 : 0)) / total) * 100);
+  const ipucu = motivasyon(current, total);
 
   return (
     <div>
@@ -162,6 +181,8 @@ export function Quiz({ test, compare }: { test: Test; compare?: { code: string; 
           {current + 1}/{total}
         </span>
       </div>
+
+      <p className="-mt-1 mb-3 min-h-5 text-sm font-semibold text-plum-soft">{ipucu}</p>
 
       <div key={current} className="animate-pop">
         <h2

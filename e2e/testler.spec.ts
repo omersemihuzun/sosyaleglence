@@ -24,6 +24,10 @@ test("bir test baştan sona çözülür ve sonuç sayfası doğru çalışır", 
     await expect(page.getByText(label, { exact: true }).first()).toBeVisible();
   }
   await expect(page.getByRole("button", { name: "Story kartını paylaş" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Tüm sonuçların" })).toHaveAttribute("href", "/sonuclarim");
+  // Sonuç tarihiyle birlikte tarayıcıya kaydedildi
+  const kayit = await page.evaluate(() => JSON.parse(localStorage.getItem("sonuc:red-flag-testi") ?? "{}"));
+  expect(typeof kayit.at).toBe("number");
   await expect(page.getByRole("link", { name: /WhatsApp/ }).first()).toHaveAttribute("href", /^https:\/\/wa\.me\//);
 
   // Story görseli üretilebiliyor
@@ -69,4 +73,43 @@ test("test hunisi: başlatma ve bitiş anonim olarak bildirilir, cevaplar soru s
   const bitir = olaylar[1];
   expect(bitir.cevaplar).toHaveLength(total);
   expect(bitir.sure).toBeGreaterThan(0);
+});
+
+test("sonuçlarım: kayıtlı sonuçlar en yeni önce listelenir, öneriler gelir, temizlenebilir", async ({
+  page,
+  consoleErrors,
+}) => {
+  void consoleErrors;
+  await page.goto("/gizlilik");
+  await page.evaluate(() => {
+    localStorage.setItem(
+      "sonuc:kiskanclik-testi",
+      JSON.stringify({ result: "atesli-koruyucu", s: "82-10-38-6", at: Date.now() }),
+    );
+    // Tarih eklenmeden önceki biçim: yine listelenmeli
+    localStorage.setItem("sonuc:sevgi-dili-testi", JSON.stringify({ result: "soz", s: "10-20-30-40-50" }));
+    localStorage.setItem("sonuc:olmayan-test", JSON.stringify({ result: "x" }));
+  });
+  await page.goto("/sonuclarim");
+  await expect(page.getByRole("heading", { level: 1, name: "Sonuçlarım" })).toBeVisible();
+  const kayitlar = page.locator("a[data-sonuc-kaydi]");
+  await expect(kayitlar).toHaveCount(2);
+  await expect(kayitlar.first()).toHaveAttribute(
+    "href",
+    "/testler/kiskanclik-testi/sonuc/atesli-koruyucu?s=82-10-38-6",
+  );
+  await expect(kayitlar.first()).toContainText("Ateşli Koruyucu");
+  await expect(kayitlar.nth(1)).toHaveAttribute("href", /^\/testler\/sevgi-dili-testi\/sonuc\/soz/);
+
+  const oneriler = page.locator("a[data-oneri]");
+  await expect(oneriler).toHaveCount(3);
+  for (const href of await oneriler.evaluateAll((els) => els.map((e) => e.getAttribute("href")))) {
+    expect(href).not.toMatch(/kiskanclik-testi|sevgi-dili-testi/);
+  }
+
+  await page.getByRole("button", { name: "Hepsini temizle" }).click();
+  await page.getByRole("button", { name: "Evet, sil" }).click();
+  await expect(page.locator("[data-bos]")).toBeVisible();
+  await expect(kayitlar).toHaveCount(0);
+  expect(await page.evaluate(() => localStorage.getItem("sonuc:kiskanclik-testi"))).toBeNull();
 });

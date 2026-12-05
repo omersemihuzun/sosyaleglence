@@ -52,6 +52,18 @@ export function reportTestFinish(slug: string, cevaplar: number[], baslangic: nu
   send("/api/istatistik/huni", { slug, olay: "bitir", cevaplar, sure });
 }
 
+/**
+ * Oyun hunisi: çift oyunları ve eleme turnuvaları için başlatma / bitirme.
+ * Her olay aynı tarayıcıdan 10 dakikada bir sayılır (yeniden başlatmalar hunide şişmesin).
+ */
+export function reportGameStart(tur: "cift" | "eleme", slug: string) {
+  if (once(`o:${tur}:${slug}:basla`)) send("/api/istatistik/oyun", { tur, slug, olay: "basla" });
+}
+
+export function reportGameFinish(tur: "cift" | "eleme", slug: string) {
+  if (once(`o:${tur}:${slug}:bitir`)) send("/api/istatistik/oyun", { tur, slug, olay: "bitir" });
+}
+
 export function reportBracket(slug: string, picks: [winner: string, loser: string][]) {
   if (once(`b:${slug}`)) send("/api/istatistik/eleme", { slug, picks });
 }

@@ -1,7 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { DcKart, DcSeviye } from "@/content/cift/types";
+import { reportGameFinish, reportGameStart } from "@/lib/client/stats";
+
+const SLUG = "dogruluk-mu-cesaret-mi";
+const BITIS_TURU = 10;
 
 const SEVIYELER: { id: DcSeviye; ad: string; aciklama: string; emoji: string }[] = [
   { id: 1, ad: "Tatlı", aciklama: "Isınma turu, gülümseten sorular", emoji: "🍬" },
@@ -24,6 +28,7 @@ export function DogrulukCesaret({ kartlar }: { kartlar: DcKart[] }) {
   const [kart, setKart] = useState<DcKart | null>(null);
   const [goruldu, setGoruldu] = useState<Set<string>>(new Set());
   const [puan, setPuan] = useState<[number, number]>([0, 0]);
+  const turlar = useRef(0);
 
   const isim = (i: number) => adlar[i].trim() || (i === 0 ? "1. oyuncu" : "2. oyuncu");
 
@@ -40,6 +45,9 @@ export function DogrulukCesaret({ kartlar }: { kartlar: DcKart[] }) {
   }
 
   function bitir(yapti: boolean) {
+    // Oyun hunisi: 10 tur (cevaplanan ya da pas geçilen kart) oynandıysa bitirdi say
+    turlar.current++;
+    if (turlar.current === BITIS_TURU) reportGameFinish("cift", SLUG);
     if (yapti) setPuan((p) => (sira === 0 ? [p[0] + 1, p[1]] : [p[0], p[1] + 1]));
     setKart(null);
     setSira((s) => 1 - s);
@@ -52,6 +60,7 @@ export function DogrulukCesaret({ kartlar }: { kartlar: DcKart[] }) {
         onSubmit={(e) => {
           e.preventDefault();
           setBasladi(true);
+          reportGameStart("cift", SLUG);
         }}
       >
         <div className="grid gap-4 sm:grid-cols-2">

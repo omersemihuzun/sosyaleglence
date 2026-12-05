@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/gizlilik" },
 };
 
-const UPDATED = "16 Kasım 2026";
+const UPDATED = "5 Aralık 2026";
 
 export default function PrivacyPage() {
   return (
@@ -34,9 +34,10 @@ export default function PrivacyPage() {
               <strong>Anonim sonuç sayaçları:</strong> Bir testi bitirdiğinde hangi sonucun çıktığı, bir turnuvada hangi
               seçeneğin hangisini yendiği ve &quot;Bunu mu O mu?&quot; oyları birer sayaç olarak artırılır. Testleri
               geliştirmek için ayrıca her sorudaki şıkların kaç kez seçildiği, testi kaç kişinin başlatıp bitirdiği,
-              yarıda bırakılan soru ve ortalama çözüm süresi toplam sayaç olarak tutulur. Cevapların tek tek, kişiye
-              bağlı olarak saklanmaz. Amaç &quot;Bu sonucu alanların %20&apos;si&quot; gibi istatistikleri göstermek ve
-              soruları iyileştirmektir.
+              yarıda bırakılan soru ve ortalama çözüm süresi toplam sayaç olarak tutulur. Çift oyunları ve eleme
+              oyunları için de yalnızca kaç kez başlatılıp bitirildiği sayılır. Cevapların tek tek, kişiye bağlı olarak
+              saklanmaz. Amaç &quot;Bu sonucu alanların %20&apos;si&quot; gibi istatistikleri göstermek ve soruları
+              iyileştirmektir.
             </li>
             <li>
               <strong>Karşılaştırma bağlantıları:</strong> &quot;Karşılaştır&quot; özelliğini kullanırsan test skorların
@@ -61,9 +62,10 @@ export default function PrivacyPage() {
               bu çerezler tarayıcından silinir.
             </li>
             <li>
-              <strong>Tarayıcında tutulanlar:</strong> Son sonucun ve bir sonucu kısa süre içinde tekrar saymamak için
-              bir işaret, yalnızca kendi tarayıcının yerel depolamasında (localStorage) durur. Tarayıcı verilerini
-              silerek bunları kaldırabilirsin.
+              <strong>Tarayıcında tutulanlar:</strong> Çözdüğün testlerin sonuçları ve tarihleri (&quot;Sonuçlarım&quot;
+              sayfası bunları gösterir) ile bir sonucu kısa süre içinde tekrar saymamak için bir işaret, yalnızca kendi
+              tarayıcının yerel depolamasında (localStorage) durur ve sunucumuza gönderilmez. Sonuçlarını
+              &quot;Sonuçlarım&quot; sayfasından silebilir, tümünü tarayıcı verilerini temizleyerek kaldırabilirsin.
             </li>
           </ul>
         </section>

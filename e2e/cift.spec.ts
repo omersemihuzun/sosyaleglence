@@ -71,6 +71,51 @@ test("randevu çarkı: filtreye uyan fikirlerle döner ve bir plan çıkarır", 
   await expect(page.getByRole("button", { name: "Bir daha çevir" })).toBeVisible();
 });
 
+test("oyun hunisi: randevu çarkında ilk çevirme başlatma ve bitirme olarak bir kez bildirilir", async ({
+  page,
+  consoleErrors,
+}) => {
+  void consoleErrors;
+  const olaylar: { tur?: string; slug?: string; olay?: string }[] = [];
+  await page.route("**/api/istatistik/oyun", async (route) => {
+    olaylar.push(JSON.parse(route.request().postData() ?? "{}"));
+    await route.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' });
+  });
+  await page.goto("/cift-oyunlari/randevu-carki");
+  await page.getByRole("button", { name: "Çarkı çevir" }).click();
+  await expect(page.locator("[data-sonuc]")).toBeVisible();
+  await page.getByRole("button", { name: "Bir daha çevir" }).click();
+  await expect(page.locator("[data-sonuc]")).toBeVisible();
+  await expect
+    .poll(() => olaylar)
+    .toEqual([
+      { tur: "cift", slug: "randevu-carki", olay: "basla" },
+      { tur: "cift", slug: "randevu-carki", olay: "bitir" },
+    ]);
+});
+
+test("oyun hunisi: sohbet kartlarında ilk geçiş başlatma, 10. kart bitirme sayılır", async ({
+  page,
+  consoleErrors,
+}) => {
+  void consoleErrors;
+  const olaylar: string[] = [];
+  await page.route("**/api/istatistik/oyun", async (route) => {
+    const { slug, olay } = JSON.parse(route.request().postData() ?? "{}");
+    olaylar.push(`${slug}:${olay}`);
+    await route.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' });
+  });
+  await page.goto("/cift-oyunlari/sohbet-kartlari");
+  const kart = page.locator("[data-kart]");
+  await expect(kart).toContainText("1 / 150");
+  for (let i = 2; i <= 10; i++) {
+    await page.getByRole("button", { name: "Sıradaki soru" }).click();
+    await expect(kart).toContainText(`${i} / 150`);
+    if (i === 2) await expect.poll(() => olaylar).toEqual(["sohbet-kartlari:basla"]);
+  }
+  await expect.poll(() => olaylar).toEqual(["sohbet-kartlari:basla", "sohbet-kartlari:bitir"]);
+});
+
 test("beni ne kadar tanıyorsun: kur, paylaş; tahmin eden cevapları ancak gönderince görür", async ({
   page,
   consoleErrors,

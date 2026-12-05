@@ -1,7 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { SohbetKarti, SohbetKategori } from "@/content/cift/types";
+import { reportGameFinish, reportGameStart } from "@/lib/client/stats";
+
+const SLUG = "sohbet-kartlari";
+const BITIS_KARTI = 10;
 
 const KATEGORILER: { id: SohbetKategori; ad: string; emoji: string; renk: string }[] = [
   { id: "eglenceli", ad: "Eğlenceli", emoji: "😄", renk: "#ffe066" },
@@ -34,6 +38,18 @@ export function SohbetDestesi({ kartlar }: { kartlar: SohbetKarti[] }) {
   );
   const kart = deste[sira];
   const kat = KATEGORILER.find((k) => k.id === kart?.kategori);
+
+  // Oyun hunisi: ilk ileri geçiş = başladı, 10. karta varış (9. ileri geçiş) = bitirdi
+  const olcum = useRef({ onceki: 0, gecis: 0 });
+  useEffect(() => {
+    const o = olcum.current;
+    if (sira > o.onceki) {
+      o.gecis++;
+      if (o.gecis === 1) reportGameStart("cift", SLUG);
+      if (o.gecis === BITIS_KARTI - 1) reportGameFinish("cift", SLUG);
+    }
+    o.onceki = sira;
+  }, [sira]);
 
   useEffect(() => {
     const tus = (e: KeyboardEvent) => {
