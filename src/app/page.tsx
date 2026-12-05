@@ -99,6 +99,28 @@ export default function Home() {
         </ul>
       </nav>
 
+      <aside aria-label="Sezon" className="mx-auto mt-10 max-w-6xl px-4 sm:px-6">
+        <Link
+          href="/sevgililer-gunu"
+          className="sticker sticker-press flex flex-col gap-3 bg-blush p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
+        >
+          <span className="flex items-center gap-4">
+            <span aria-hidden className="text-4xl">
+              💘
+            </span>
+            <span>
+              <span className="block font-display text-2xl leading-tight font-extrabold">14 Şubat yaklaşıyor</span>
+              <span className="mt-1 block text-plum-soft">
+                Sevgililer Günü için oyunlar, testler, hediye ve randevu fikirleri tek sayfada.
+              </span>
+            </span>
+          </span>
+          <span className="shrink-0 self-start rounded-full bg-cherry px-4 py-2 font-display font-bold text-white sm:self-auto">
+            Sevgililer Günü
+          </span>
+        </Link>
+      </aside>
+
       <section className="mx-auto mt-20 max-w-6xl px-4 sm:px-6">
         <SectionHead title="Öne çıkan testler" href="/testler" />
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

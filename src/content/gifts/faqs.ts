@@ -44,20 +44,6 @@ export const guideFaqs: Record<string, Faq[]> = {
       a: "El yazısı mektuplar, ortak fotoğraflarınızdan bir albüm ya da yıldız haritası gibi kişisel hediyeler düşük bütçeyle güçlü bir etki bırakır.",
     },
   ],
-  "sevgililer-gunu-hediyesi": [
-    {
-      q: "Sevgililer Günü'nde hediye almak zorunda mıyım?",
-      a: "Zorunluluk yok, ama günü nasıl kutlamak istediğinizi önceden konuşmak hayal kırıklıklarını önler. Bazı çiftler hediye yerine birlikte bir deneyimi tercih ediyor.",
-    },
-    {
-      q: "14 Şubat için ne zaman hazırlık yapmalıyım?",
-      a: "Restoran rezervasyonunu en az bir hafta önce, kişiye özel ürün siparişini ise şubatın ilk günlerinde vermek en güvenlisi.",
-    },
-    {
-      q: "Çiçek yerine ne alınabilir?",
-      a: "Uzun süre kalan bir saksı bitkisi, yetişkinler için çiçek buketi şeklindeki yapboz setleri ya da kişiye özel bir poster, çiçeğin yerini tutan kalıcı alternatiflerdir.",
-    },
-  ],
   "yildonumu-hediyesi": [
     {
       q: "İlk yıldönümü için ne alınır?",

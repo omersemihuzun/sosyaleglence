@@ -86,7 +86,7 @@ const baseGuides: Guide[] = [
   },
   {
     slug: "sevgililer-gunu-hediyesi",
-    updated: "2026-11-08",
+    updated: "2026-12-05",
     title: "Sevgililer Günü hediyesi",
     metaTitle: "Sevgililer Günü Hediyesi: 14 Şubat İçin Fikirler",
     metaDescription:
@@ -94,14 +94,38 @@ const baseGuides: Guide[] = [
     emoji: "❤️",
     intro: [
       '14 Şubat hediyesi pahalı olmak zorunda değil, ama düşünülmüş olmak zorunda. Kişiye özel bir poster, birlikte gidilecek bir atölye ya da "Şu an aç" mektupları, sıradan bir çiçek buketinden çok daha uzun süre hatırlanır.',
-      "Aşağıda romantik olduğu kadar özgün olan fikirler var. Bütçene ve sevgilinin tarzına göre seçebilirsin.",
+      'Seçerken üç soruya cevap ver: Son aylarda neden bahsetti, birlikte en çok ne yapmaktan keyif alıyorsunuz ve hediyeyi açtığında ne hissetmesini istiyorsun? "Beni dinlemiş" dedirten hediye, vitrindeki en parlak kutudan her zaman bir adım öndedir.',
+      "Bütçe konusunda rahat ol. 500 TL altında el yazısı mektup ve kişiye özel bir kupa, orta bütçede bir atölye ya da kişiye özel takı, daha geniş bir bütçede ise kısa bir kaçamak iyi seçenekler. Aşağıdaki fikirlerde her birinin neden işe yaradığını ve yaklaşık fiyat aralığını bulabilirsin.",
     ],
     tips: [
       "Sevgililer Günü haftasında restoranlar dolar. Rezervasyonu en az bir hafta önceden yap.",
-      "Kişiye özel ürünlerin üretim süresi uzayabilir, siparişi şubat başında ver.",
+      "Kişiye özel ürünlerin üretim süresi uzayabilir, siparişi şubat başında ver; 10 Şubat'tan sonra kargolar yoğunlaşır.",
       "Bir deneyim ve küçük bir somut hediye birleşimi genelde en iyi sonucu verir.",
+      "Hediyeye kısa bir not ekle: Neden bu hediyeyi seçtiğini iki cümleyle anlatmak, hediyenin değerini ikiye katlar.",
     ],
     filter: { recipients: ["kiz-arkadas", "erkek-arkadas"], occasions: ["romantik"], only: true },
+    faq: [
+      {
+        q: "Sevgililer Günü'nde hediye almak zorunda mıyım?",
+        a: "Zorunluluk yok, ama günü nasıl kutlamak istediğinizi önceden konuşmak hayal kırıklıklarını önler. Bazı çiftler hediye yerine birlikte bir deneyimi tercih ediyor.",
+      },
+      {
+        q: "Sevgililer Günü hediyesine ne kadar para harcanmalı?",
+        a: "Belirli bir tutar yok. İlişkinin süresine ve bütçene göre karar ver; kişiye özel ve düşünülmüş küçük bir hediye, pahalı ama genel bir hediyeden çoğu zaman daha çok sevilir.",
+      },
+      {
+        q: "Yeni başlayan bir ilişkide 14 Şubat'ta ne alınır?",
+        a: "Baskı yaratmayan küçük jestler en uygunu: sevdiği bir kitap, güzel bir kahve ya da birlikte yapılacak bir etkinlik. Çok pahalı ya da çok kişisel hediyeler yeni ilişkide karşı tarafı zor durumda bırakabilir.",
+      },
+      {
+        q: "14 Şubat için ne zaman hazırlık yapmalıyım?",
+        a: "Restoran rezervasyonunu en az bir hafta önce, kişiye özel ürün siparişini ise şubatın ilk günlerinde vermek en güvenlisi.",
+      },
+      {
+        q: "Çiçek yerine ne alınabilir?",
+        a: "Uzun süre kalan bir saksı bitkisi, çiçek buketi şeklindeki yapboz setleri ya da kişiye özel bir poster, çiçeğin yerini tutan kalıcı alternatiflerdir.",
+      },
+    ],
   },
   {
     slug: "yildonumu-hediyesi",

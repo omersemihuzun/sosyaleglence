@@ -22,6 +22,13 @@ export function buildSearchIndex(): SearchItem[] {
     u: "/ask-testi",
     e: "💘",
   });
+  out.push({
+    k: "cift",
+    t: "Sevgililer Günü",
+    s: "14 Şubat için çift oyunları, testler, hediye ve randevu fikirleri",
+    u: "/sevgililer-gunu",
+    e: "💘",
+  });
   for (const o of ciftOyunlari) {
     out.push({ k: "cift", t: o.baslik, s: short(o.ozet), u: `/cift-oyunlari/${o.slug}`, e: o.emoji });
   }

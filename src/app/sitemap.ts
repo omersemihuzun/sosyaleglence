@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/"), changeFrequency: "weekly", priority: 1 },
     { url: absoluteUrl("/testler"), changeFrequency: "weekly", priority: 0.9 },
     { url: absoluteUrl("/hediye"), changeFrequency: "weekly", priority: 0.9 },
+    { url: absoluteUrl("/sevgililer-gunu"), changeFrequency: "weekly", priority: 0.9 },
     ...tests.map((t) => ({
       url: absoluteUrl(`/testler/${t.slug}`),
       changeFrequency: "monthly" as const,
