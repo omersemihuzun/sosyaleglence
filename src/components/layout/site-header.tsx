@@ -1,7 +1,14 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { MobileMenu, MobileMenuFallback } from "@/components/layout/mobile-menu";
-import { DesktopNav, DesktopNavView, SearchLink, SearchLinkView } from "@/components/layout/site-nav";
+import {
+  DesktopNav,
+  DesktopNavView,
+  ResultsLink,
+  ResultsLinkView,
+  SearchLink,
+  SearchLinkView,
+} from "@/components/layout/site-nav";
 
 export function SiteHeader() {
   return (
@@ -26,6 +33,9 @@ export function SiteHeader() {
           </Suspense>
           <Suspense fallback={<SearchLinkView pathname="" />}>
             <SearchLink />
+          </Suspense>
+          <Suspense fallback={<ResultsLinkView pathname="" />}>
+            <ResultsLink />
           </Suspense>
           <Suspense fallback={<MobileMenuFallback />}>
             <MobileMenu />

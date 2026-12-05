@@ -45,6 +45,19 @@ test("eleme turnuvası oynanır, geri alma çalışır, sonuç yolu gösterilir"
   await expect(page.getByText("Yarı final", { exact: true })).toHaveCount(2);
 });
 
+test("oyun hunisi: turnuvayı başlatmak anonim olarak bildirilir", async ({ page, consoleErrors }) => {
+  void consoleErrors;
+  const olaylar: { tur?: string; slug?: string; olay?: string }[] = [];
+  await page.route("**/api/istatistik/oyun", async (route) => {
+    olaylar.push(JSON.parse(route.request().postData() ?? "{}"));
+    await route.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' });
+  });
+  await page.goto("/eleme/turk-mutfaginin-sampiyonu");
+  await page.getByRole("button", { name: "Turnuvayı başlat" }).click();
+  await expect(cards(page)).toHaveCount(2);
+  await expect.poll(() => olaylar).toEqual([{ tur: "eleme", slug: "turk-mutfaginin-sampiyonu", olay: "basla" }]);
+});
+
 test("eleme sonuç sayfası doğrudan açılınca oynamaya davet eder", async ({ page, consoleErrors }) => {
   void consoleErrors;
   await page.goto("/eleme/turk-mutfaginin-sampiyonu/sonuc/manti");

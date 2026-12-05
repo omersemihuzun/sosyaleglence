@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { GiftCard } from "@/components/gifts/gift-card";
 import { PageSkeleton } from "@/components/layout/page-skeleton";
+import { ReklamAlani } from "@/components/shared/reklam-alani";
 import { getGuide, guides, ideasForGuide } from "@/content/gifts/guides";
 import { guideTitle, toJsonLd } from "@/lib/jsonld";
 import { absoluteUrl } from "@/lib/site";
@@ -176,6 +177,8 @@ async function GuidePageContent({ params }: { params: PageProps<"/hediye/[guide]
             </div>
           </section>
         )}
+
+        <ReklamAlani slot="hediye" className="max-w-3xl" />
       </article>
 
       <section className="mx-auto mt-16 max-w-6xl px-4 sm:px-6">

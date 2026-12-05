@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ADSENSE_CLIENT } from "@/lib/reklam";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -9,7 +10,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/gizlilik" },
 };
 
-const UPDATED = "16 Kasım 2026";
+/**
+ * Reklam bölümü yalnızca NEXT_PUBLIC_ADSENSE_CLIENT tanımlıyken görünür: metin her zaman sitedeki gerçek
+ * uygulamayı anlatır.
+ */
+const reklamAcik = Boolean(ADSENSE_CLIENT);
+const UPDATED = "5 Aralık 2026";
 
 export default function PrivacyPage() {
   return (
@@ -20,11 +26,19 @@ export default function PrivacyPage() {
       <div className="mt-8 space-y-8 text-[17px] leading-[1.7]">
         <section>
           <h2 className="font-display text-2xl font-bold">Kısaca</h2>
-          <p className="mt-2">
-            Üyelik yok, e-posta ya da telefon istemiyoruz, reklam çerezi kullanmıyoruz. Test ve oyun cevapların
-            tarayıcında hesaplanır. Bizim tarafımızda kimliğinle eşleşmeyen, anonim sayaçlar tutulur. Google Analytics
-            çerezleri yalnızca onay verirsen kullanılır.
-          </p>
+          {reklamAcik ? (
+            <p className="mt-2">
+              Üyelik yok, e-posta ya da telefon istemiyoruz. Test ve oyun cevapların tarayıcında hesaplanır. Bizim
+              tarafımızda kimliğinle eşleşmeyen, anonim sayaçlar tutulur. Google Analytics ve Google AdSense (reklam)
+              çerezleri yalnızca onay verirsen kullanılır; ikisine ayrı ayrı karar verebilirsin.
+            </p>
+          ) : (
+            <p className="mt-2">
+              Üyelik yok, e-posta ya da telefon istemiyoruz, reklam çerezi kullanmıyoruz. Test ve oyun cevapların
+              tarayıcında hesaplanır. Bizim tarafımızda kimliğinle eşleşmeyen, anonim sayaçlar tutulur. Google Analytics
+              çerezleri yalnızca onay verirsen kullanılır.
+            </p>
+          )}
         </section>
 
         <section>
@@ -34,9 +48,10 @@ export default function PrivacyPage() {
               <strong>Anonim sonuç sayaçları:</strong> Bir testi bitirdiğinde hangi sonucun çıktığı, bir turnuvada hangi
               seçeneğin hangisini yendiği ve &quot;Bunu mu O mu?&quot; oyları birer sayaç olarak artırılır. Testleri
               geliştirmek için ayrıca her sorudaki şıkların kaç kez seçildiği, testi kaç kişinin başlatıp bitirdiği,
-              yarıda bırakılan soru ve ortalama çözüm süresi toplam sayaç olarak tutulur. Cevapların tek tek, kişiye
-              bağlı olarak saklanmaz. Amaç &quot;Bu sonucu alanların %20&apos;si&quot; gibi istatistikleri göstermek ve
-              soruları iyileştirmektir.
+              yarıda bırakılan soru ve ortalama çözüm süresi toplam sayaç olarak tutulur. Çift oyunları ve eleme
+              oyunları için de yalnızca kaç kez başlatılıp bitirildiği sayılır. Cevapların tek tek, kişiye bağlı olarak
+              saklanmaz. Amaç &quot;Bu sonucu alanların %20&apos;si&quot; gibi istatistikleri göstermek ve soruları
+              iyileştirmektir.
             </li>
             <li>
               <strong>Karşılaştırma bağlantıları:</strong> &quot;Karşılaştır&quot; özelliğini kullanırsan test skorların
@@ -61,12 +76,64 @@ export default function PrivacyPage() {
               bu çerezler tarayıcından silinir.
             </li>
             <li>
-              <strong>Tarayıcında tutulanlar:</strong> Son sonucun ve bir sonucu kısa süre içinde tekrar saymamak için
-              bir işaret, yalnızca kendi tarayıcının yerel depolamasında (localStorage) durur. Tarayıcı verilerini
-              silerek bunları kaldırabilirsin.
+              <strong>Tarayıcında tutulanlar:</strong> Çözdüğün testlerin sonuçları ve tarihleri (&quot;Sonuçlarım&quot;
+              sayfası bunları gösterir) ile bir sonucu kısa süre içinde tekrar saymamak için bir işaret, yalnızca kendi
+              tarayıcının yerel depolamasında (localStorage) durur ve sunucumuza gönderilmez. Sonuçlarını
+              &quot;Sonuçlarım&quot; sayfasından silebilir, tümünü tarayıcı verilerini temizleyerek kaldırabilirsin.
             </li>
           </ul>
         </section>
+
+        {reklamAcik && (
+          <section>
+            <h2 className="font-display text-2xl font-bold">Reklam çerezleri</h2>
+            <p className="mt-2">
+              Siteyi ücretsiz tutabilmek için bazı sayfalarda (rehber yazıları, hediye rehberleri ve test sonuçları)
+              Google AdSense reklamları gösteriyoruz. Reklam çerezleri, &quot;Analitik&quot; tercihinden bağımsız olarak
+              yalnızca &quot;Reklam&quot; kategorisine onay verirsen kullanılır.
+            </p>
+            <ul className="mt-3 list-disc space-y-3 pl-5">
+              <li>
+                <strong>Onay vermezsen:</strong> Google AdSense hiç yüklenmez, reklam gösterilmez ve Google&apos;a
+                reklam amacıyla hiçbir istek gitmez. Site aynı şekilde çalışır.
+              </li>
+              <li>
+                <strong>Onay verirsen:</strong> Google ve iş ortakları, reklam göstermek, reklamların kaç kez
+                görüntülendiğini ve tıklandığını ölçmek, sahte tıklamaları önlemek ve reklamları ilgi alanlarına göre
+                kişiselleştirmek için çerez ve benzeri teknolojiler (ör. <code>__gads</code>, <code>__gpi</code>{" "}
+                çerezleri ve Google alan adlarındaki çerezler) kullanır. Bu kapsamda IP adresin, tarayıcı ve cihaz
+                bilgilerin ve ziyaret ettiğin sayfa Google tarafından yurt dışındaki sunucularda işlenir.
+              </li>
+              <li>
+                <strong>Onayı geri çekmek:</strong> Sayfanın altındaki &quot;Çerez tercihleri&quot; bağlantısından
+                &quot;Reklam&quot; seçeneğini kapatabilirsin. Bu durumda sitemizin kendi alan adındaki reklam çerezleri
+                silinir ve sayfa reklamsız olarak yeniden yüklenir. Google&apos;ın kendi alan adlarındaki çerezleri
+                tarayıcı ayarlarından silebilir, kişiselleştirilmiş reklamları{" "}
+                <a
+                  className="font-semibold text-cherry underline"
+                  href="https://adssettings.google.com"
+                  rel="noopener"
+                  target="_blank"
+                >
+                  Google Reklam Ayarları
+                </a>{" "}
+                sayfasından kapatabilirsin.
+              </li>
+            </ul>
+            <p className="mt-3">
+              Google&apos;ın verileri nasıl kullandığı hakkında ayrıntı için{" "}
+              <a
+                className="font-semibold text-cherry underline"
+                href="https://policies.google.com/technologies/partner-sites?hl=tr"
+                rel="noopener"
+                target="_blank"
+              >
+                Google&apos;ın iş ortağı siteleri açıklamasına
+              </a>{" "}
+              bakabilirsin.
+            </p>
+          </section>
+        )}
 
         <section>
           <h2 className="font-display text-2xl font-bold">Veriler nerede tutuluyor?</h2>

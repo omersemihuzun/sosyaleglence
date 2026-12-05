@@ -25,6 +25,9 @@ Bu dosya `npm run kalibre` tarafından üretilir, elle düzenleme.
 | ✓ | iliskiye-hazir-misin-testi | 12 | %100 | %99 | %18–%22 | %11 | %13 | 0 | 0 | 0 |
 | ✓ | guven-sorunu-testi | 12 | %100 | %99 | %19–%21 | %11 | %19 | 0 | 0 | 0 |
 | ✓ | magara-adami-testi | 14 | %96 | %73 | %5–%24 | %18 | %25 | 0 | 0 | 0 |
+| ✓ | boomer-testi | 14 | %97 | %73 | %5–%21 | %16 | %25 | 0 | 0 | 0 |
+| ✓ | kayinvalide-uyumu-testi | 14 | %97 | %72 | %5–%21 | %12 | %25 | 0 | 0 | 0 |
+| ✓ | exine-yazar-misin-testi | 14 | %96 | %70 | %5–%22 | %15 | %25 | 0 | 0 | 0 |
 
 ## Metrikler ve eşikler
 
@@ -147,3 +150,18 @@ Not: "Bariz doğru şık" (sosyal beğenirlik) sayıyla ölçülemez; içerik in
 
 - Uyarı yok
 - Sonuca en az katkı veren sorular (bilgi, %): S7 (9.7), S5 (10.6), S1 (11.6)
+
+### boomer-testi
+
+- Uyarı yok
+- Sonuca en az katkı veren sorular (bilgi, %): S7 (14.3), S5 (14.8), S12 (15.4)
+
+### kayinvalide-uyumu-testi
+
+- Uyarı yok
+- Sonuca en az katkı veren sorular (bilgi, %): S9 (12.3), S1 (15.7), S5 (16.1)
+
+### exine-yazar-misin-testi
+
+- Uyarı yok
+- Sonuca en az katkı veren sorular (bilgi, %): S1 (14.9), S8 (15.2), S12 (15.8)

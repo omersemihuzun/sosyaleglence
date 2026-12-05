@@ -18,11 +18,19 @@ karşılaştırma oturumları (isim + skor, 30 gün) ve sunucu maliyetidir.
 | Sırlar                           | Veritabanı anahtarları sadece Vercel ortam değişkenlerinde; `.env*` ve `.vercel` git dışı. Repo geçmişinde sır taraması temiz                                                                                                             | `.gitignore`                                            |
 | Bağımlılıklar                    | `npm audit --omit=dev`: 0 açık. Geliştirme araçlarında (eslint'in `minimatch`'i) 8 orta seviye bulgu var; siteye dahil değil, kötü niyetli glob girdisi gerektirir                                                                        |                                                         |
 
+Oyun hunisi ucu (`POST /api/istatistik/oyun`): `tur` (`cift`/`eleme`) ve `olay` (`basla`/`bitir`) sabit listeden,
+`slug` içerik listesinden doğrulanır (`src/app/api/_lib/oyun-olay.ts`); gövde en fazla 256 bayt, yazma hız sınırı
+`allowWrite`. Aynı tarayıcıdan aynı olay 10 dakikada bir gönderilir.
+
 ## Bilinen ve kabul edilen riskler
 
 - Anonim sayaçlar (oy, sonuç dağılımı) hız sınırına rağmen çok sayıda IP ile şişirilebilir. Etkisi: yüzdeler.
   Önemli olursa Vercel Firewall'da `/api/*` için ek kural ya da BotID eklenebilir.
 - `unsafe-inline`: dışarıdan içerik enjekte edilebilecek bir yüzey olmadığı için düşük risk.
+- Google Analytics ve AdSense: CSP'ye Google alan adları (AdSense için reklam iframe'leri nedeniyle `frame-src` dahil)
+  yalnızca ilgili ortam değişkeni tanımlıysa eklenir; script'ler ancak ziyaretçi o kategoriye onay verince yüklenir.
+  Değişkenler yokken CSP birebir aynıdır (`src/lib/gelir-ve-sosyal.test.ts`). Ayrıntılar:
+  [`gelir-ve-sosyal.md`](gelir-ve-sosyal.md).
 
 ## Kontrol listesi (her büyük değişiklikte)
 

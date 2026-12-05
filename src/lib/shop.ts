@@ -2,12 +2,14 @@
  * Mağaza bağlantıları.
  *
  * Şu an her fikir için mağazaların arama sonucuna gidiyoruz: ürün ve fiyat
- * uydurmuyoruz, link de hiçbir zaman kırılmıyor. Affiliate hesapları açıldığında
- * yalnızca bu dosyadaki `wrap` fonksiyonlarını güncellemek yeterli.
+ * uydurmuyoruz, link de hiçbir zaman kırılmıyor. Affiliate takibi ortam değişkenleriyle açılır
+ * (ayrıntılar: docs/gelir-ve-sosyal.md):
  *
  * - Amazon: NEXT_PUBLIC_AMAZON_TAG tanımlanırsa ?tag= otomatik eklenir.
- * - Trendyol / Hepsiburada: partner panelindeki derin link (deeplink) biçimi
- *   belli olunca ilgili wrap fonksiyonuna eklenir.
+ * - Trendyol / Hepsiburada: link biçimini varsaymıyoruz. Partner panelinin verdiği sorgu
+ *   parametreleri NEXT_PUBLIC_TRENDYOL_AFF_PARAMS / NEXT_PUBLIC_HEPSIBURADA_AFF_PARAMS
+ *   değişkenine "utm_source=x&aff_id=y" biçiminde yazılır ve arama linkine eklenir.
+ *   Program bir yönlendirme (deeplink) adresi istiyorsa ilgili wrap fonksiyonu güncellenir.
  */
 
 type Store = {
@@ -18,13 +20,28 @@ type Store = {
 };
 
 const amazonTag = process.env.NEXT_PUBLIC_AMAZON_TAG;
+const trendyolParams = process.env.NEXT_PUBLIC_TRENDYOL_AFF_PARAMS;
+const hepsiburadaParams = process.env.NEXT_PUBLIC_HEPSIBURADA_AFF_PARAMS;
+
+/**
+ * "a=1&b=2" biçimindeki affiliate parametrelerini adresin sonuna ekler. Baştaki "?" ya da "&" tolere edilir.
+ * Arama terimi (`protectedKey`) ezilemez; boş anahtarlar atılır. Değişken yoksa adres hiç değişmez.
+ */
+export function withAffParams(url: string, raw: string | undefined, protectedKey = "q"): string {
+  const extra = new URLSearchParams();
+  for (const [k, v] of new URLSearchParams((raw ?? "").trim().replace(/^[?&]+/, ""))) {
+    if (k && k !== protectedKey) extra.append(k, v);
+  }
+  const s = extra.toString();
+  return s ? `${url}${url.includes("?") ? "&" : "?"}${s}` : url;
+}
 
 function wrapTrendyol(url: string) {
-  return url;
+  return withAffParams(url, trendyolParams);
 }
 
 function wrapHepsiburada(url: string) {
-  return url;
+  return withAffParams(url, hepsiburadaParams);
 }
 
 export const stores: Store[] = [

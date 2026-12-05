@@ -6,20 +6,39 @@ export const site = {
   email: "info@sosyaleglence.com",
 };
 
-/**
- * Sosyal medya hesapları. Adresi boş bırakılan hesap sitede gösterilmez.
- * Hesaplar açıldığında buraya tam profil adresini yaz.
- */
-const socialAccounts: Record<string, string> = {
-  Instagram: "",
-  TikTok: "",
-  X: "",
-  Facebook: "",
+export type SocialName = "Instagram" | "TikTok" | "X";
+
+/** Her hesap için kabul edilen alan adları: başka bir siteye ya da http adrese giden değer yok sayılır */
+const socialHosts: Record<SocialName, string[]> = {
+  Instagram: ["instagram.com", "www.instagram.com"],
+  TikTok: ["tiktok.com", "www.tiktok.com"],
+  X: ["x.com", "www.x.com", "twitter.com", "www.twitter.com"],
 };
 
-export const socialLinks = Object.entries(socialAccounts)
-  .filter(([, href]) => href)
-  .map(([name, href]) => ({ name, href }));
+/** Profil adresini doğrular: https, ilgili alan adı ve boş olmayan bir yol. Geçersizse undefined. */
+export function socialUrl(name: SocialName, raw: string | undefined): string | undefined {
+  if (!raw?.trim()) return undefined;
+  try {
+    const u = new URL(raw.trim());
+    if (u.protocol !== "https:" || !socialHosts[name].includes(u.hostname) || u.pathname.length < 2) return undefined;
+    if (u.username || u.password) return undefined;
+    return u.toString();
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * Sosyal medya hesapları ortam değişkenlerinden gelir (docs/gelir-ve-sosyal.md). Tanımlı olmayan ya da
+ * doğrulamadan geçmeyen hesap sitede (footer, Organization JSON-LD sameAs) hiç görünmez.
+ */
+const socialAccounts: [SocialName, string | undefined][] = [
+  ["Instagram", socialUrl("Instagram", process.env.NEXT_PUBLIC_INSTAGRAM_URL)],
+  ["TikTok", socialUrl("TikTok", process.env.NEXT_PUBLIC_TIKTOK_URL)],
+  ["X", socialUrl("X", process.env.NEXT_PUBLIC_X_URL)],
+];
+
+export const socialLinks = socialAccounts.flatMap(([name, href]) => (href ? [{ name, href }] : []));
 
 export function absoluteUrl(path: string) {
   return new URL(path, site.url).toString();

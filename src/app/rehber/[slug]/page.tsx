@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArticleCard, ArticleCta } from "@/components/articles/article-card";
 import { PageSkeleton } from "@/components/layout/page-skeleton";
+import { ReklamAlani } from "@/components/shared/reklam-alani";
 import { anchorId, articles, getArticle, readingMinutes, wordCount } from "@/content/articles";
 import { onColor } from "@/lib/color";
 import { breadcrumbJsonLd, pageTitle, toJsonLd } from "@/lib/jsonld";
@@ -188,10 +189,13 @@ async function ArticleContent({ params }: { params: PageProps<"/rehber/[slug]">[
                 </div>
               ))}
               {i === midIndex && <ArticleCta {...article.cta} />}
+              {i === midIndex && <ReklamAlani slot="makale" />}
             </section>
           ))}
 
           <ArticleCta {...article.cta} />
+
+          <ReklamAlani slot="makale" />
 
           <section className="mt-12" aria-labelledby="sss">
             <h2 id="sss" className="font-display text-2xl font-bold sm:text-3xl">

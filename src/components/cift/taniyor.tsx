@@ -3,9 +3,12 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type { TaniyorSoru } from "@/content/cift/types";
+import { reportGameFinish, reportGameStart } from "@/lib/client/stats";
 import { puanYorumu, TANIYOR_SORU_SAYISI, type TaniyorSonuc } from "@/lib/taniyor";
 
-const YOL = "/cift-oyunlari/beni-ne-kadar-taniyorsun";
+/** Oyun hunisi: kurulum ve tahmin akışlarının ikisi de bu adla sayılır (başladı / gönderildi). */
+const SLUG = "beni-ne-kadar-taniyorsun";
+const YOL = `/cift-oyunlari/${SLUG}`;
 const OYUNLARIM = "taniyor:oyunlarim";
 type Kayit = { kod: string; anahtar: string; ad: string; at: number };
 
@@ -241,6 +244,7 @@ export function TaniyorKur({ sorular }: { sorular: TaniyorSoru[] }) {
       const k: Kayit = { kod: d.kod, anahtar: d.anahtar, ad: ad.trim() || "Sen", at: Date.now() };
       yazOyun(k);
       setKayit(k);
+      reportGameFinish("cift", SLUG);
     } catch (e) {
       setHata((e as Error).message || "Oyun kurulamadı, tekrar dene.");
     } finally {
@@ -281,6 +285,7 @@ export function TaniyorKur({ sorular }: { sorular: TaniyorSoru[] }) {
           onSubmit={(e) => {
             e.preventDefault();
             setAdim(0);
+            reportGameStart("cift", SLUG);
           }}
         >
           <label className="block">
@@ -411,6 +416,7 @@ export function TaniyorTahmin({ kod, sorular }: { kod: string; sorular: TaniyorS
       const d = await r.json();
       if (!r.ok) return setHata(d.error ?? "Gönderilemedi");
       setSonuc(d);
+      reportGameFinish("cift", SLUG);
     } catch {
       setHata("Bağlantı kurulamadı, tekrar dene.");
     }
@@ -463,6 +469,7 @@ export function TaniyorTahmin({ kod, sorular }: { kod: string; sorular: TaniyorS
         onSubmit={(e) => {
           e.preventDefault();
           setAdim(0);
+          reportGameStart("cift", SLUG);
         }}
       >
         <h2 className="font-display text-2xl font-bold">{davet.ad} seni ne kadar tanıdığını merak ediyor</h2>

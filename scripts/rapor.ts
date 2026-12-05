@@ -121,6 +121,22 @@ for (const [key, h] of brackets) {
   console.log(`${key.slice(2, -9).padEnd(34)} ${String(total).padStart(6)} oyun   | ${top}`);
 }
 
+console.log("\n=== OYUN HUNİSİ (çift oyunları ve eleme: başlatan → bitiren) ===");
+const oyunlar = (await hashes("o:*")).sort((a, b) => Number(b[1].basla ?? 0) - Number(a[1].basla ?? 0));
+for (const tur of ["cift", "eleme"]) {
+  const satirlar = oyunlar.filter(([k]) => k.startsWith(`o:${tur}:`));
+  if (!satirlar.length) continue;
+  console.log(tur === "cift" ? "Çift oyunları:" : "Eleme oyunları:");
+  for (const [key, h] of satirlar) {
+    const basla = Number(h.basla ?? 0);
+    const bitir = Number(h.bitir ?? 0);
+    console.log(
+      `  ${key.slice(tur.length + 3).padEnd(32)} ${String(basla).padStart(6)} başlatan  ${String(bitir).padStart(6)} bitiren  ${pct(bitir, basla).padStart(5)} bitirme`,
+    );
+  }
+}
+if (!oyunlar.length) console.log("Henüz veri yok.");
+
 console.log("\n=== BUNU MU O MU ===");
 const polls = (await hashes("p:*")).sort(
   (a, b) => Number(b[1].a ?? 0) + Number(b[1].b ?? 0) - (Number(a[1].a ?? 0) + Number(a[1].b ?? 0)),

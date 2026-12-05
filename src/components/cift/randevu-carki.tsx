@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { RandevuButce, RandevuFikri, RandevuYer } from "@/content/cift/types";
+import { reportGameFinish, reportGameStart } from "@/lib/client/stats";
 
+const SLUG = "randevu-carki";
 const DILIM = 8;
 const RENKLER = ["#ffd6de", "#ffe066", "#cdeffd", "#d9f99d", "#e9d5ff", "#fed7aa", "#bbf7d0", "#fbcfe8"];
 const BUTCE: Record<RandevuButce, string> = { 0: "Ücretsiz", 1: "Uygun", 2: "Özel gün" };
@@ -57,6 +59,7 @@ export function RandevuCarki({ fikirler }: { fikirler: RandevuFikri[] }) {
   const [aci, setAci] = useState(0);
   const [donuyor, setDonuyor] = useState(false);
   const [sonuc, setSonuc] = useState<RandevuFikri | null>(null);
+  const cevrildi = useRef(false);
 
   function filtreUygula(y: RandevuYer | "hepsi", b: RandevuButce | "hepsi") {
     const havuz = fikirler.filter((f) => (y === "hepsi" || f.yer === y) && (b === "hepsi" || f.butce === b));
@@ -75,6 +78,12 @@ export function RandevuCarki({ fikirler }: { fikirler: RandevuFikri[] }) {
     setSonuc(null);
     setDonuyor(true);
     setAci(yeni);
+    // Oyun hunisi: tek adımlık oyun, ilk çevirme hem başlatma hem bitirme
+    if (!cevrildi.current) {
+      cevrildi.current = true;
+      reportGameStart("cift", SLUG);
+      reportGameFinish("cift", SLUG);
+    }
     window.setTimeout(
       () => {
         setDonuyor(false);

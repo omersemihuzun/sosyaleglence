@@ -2,7 +2,9 @@
 
 import { useState } from "react";
 import type { HangimizSoru } from "@/content/cift/types";
+import { reportGameFinish, reportGameStart } from "@/lib/client/stats";
 
+const SLUG = "hangimiz-daha-cok";
 const TUR = 12;
 type Secim = 0 | 1 | 2; // 0: 1. kişi, 1: 2. kişi, 2: ikimiz de
 
@@ -44,6 +46,7 @@ export function Hangimiz({ sorular }: { sorular: HangimizSoru[] }) {
     setDeste(d);
     setSira(0);
     setSecimler([]);
+    reportGameStart("cift", SLUG);
   }
 
   if (!deste) {
@@ -136,6 +139,8 @@ export function Hangimiz({ sorular }: { sorular: HangimizSoru[] }) {
   const sec = (x: Secim) => {
     setSecimler([...secimler, x]);
     setSira(sira + 1);
+    // Oyun hunisi: tur karnesine ulaşıldı
+    if (sira + 1 >= deste.length) reportGameFinish("cift", SLUG);
   };
   return (
     <div>
