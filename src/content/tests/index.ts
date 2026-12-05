@@ -21,6 +21,9 @@ import { kavgaTarzi } from "./kavga-tarzi";
 import { iliskiyeHazir } from "./iliskiye-hazir";
 import { guvenSorunu } from "./guven-sorunu";
 import { magaraAdami } from "./magara-adami";
+import { boomer } from "./boomer";
+import { kayinvalide } from "./kayinvalide";
+import { exeYazar } from "./exe-yazar";
 
 /** Listeleme sırası */
 export const rawTests: Test[] = [
@@ -29,6 +32,9 @@ export const rawTests: Test[] = [
   redFlag,
   delulu,
   magaraAdami,
+  boomer,
+  kayinvalide,
+  exeYazar,
   sevgiliTipi,
   baglanma,
   guvenSorunu,
