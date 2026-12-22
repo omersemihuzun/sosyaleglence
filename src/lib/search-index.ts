@@ -94,6 +94,7 @@ export function buildSearchIndex(): SearchItem[] {
       u: "/editoryal-ilkeler",
       e: "📝",
     },
+    { k: "sayfa", t: "Fikir öner", s: "Test fikri gönder, sıradaki testi oyla", u: "/oneri", e: "💡" },
     { k: "sayfa", t: "İletişim", s: "Öneri, hata bildirimi, içerik düzeltme ve iş birliği", u: "/iletisim", e: "✉️" },
     { k: "sayfa", t: "Gizlilik", s: "Hangi verileri işliyoruz, çerezler ve hakların", u: "/gizlilik", e: "🔒" },
   );

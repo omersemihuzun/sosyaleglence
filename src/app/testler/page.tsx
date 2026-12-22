@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { TestCard } from "@/components/tests/test-card";
 import { TestFiltresi } from "@/components/tests/test-filtresi";
 import { tests } from "@/content/tests";
@@ -39,6 +40,15 @@ export default function TestsPage() {
           </ul>
         </TestFiltresi>
       </div>
+      <aside className="sticker mt-14 flex flex-col items-start gap-4 bg-butter p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+        <div>
+          <h2 className="font-display text-2xl font-extrabold">Aklında bir test fikri mi var?</h2>
+          <p className="mt-1 text-plum-soft">Önerini gönder ya da sıradaki testin hangisi olacağına oy ver.</p>
+        </div>
+        <Link href="/oneri" className="btn btn-primary sticker sticker-press shrink-0">
+          Fikir öner
+        </Link>
+      </aside>
     </section>
   );
 }
