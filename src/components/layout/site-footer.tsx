@@ -70,6 +70,16 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link className="inline-block py-1 hover:text-butter" href="/hakkimizda">
+                Hakkımızda
+              </Link>
+            </li>
+            <li>
+              <Link className="inline-block py-1 hover:text-butter" href="/editoryal-ilkeler">
+                Editoryal ilkeler
+              </Link>
+            </li>
+            <li>
               <Link className="inline-block py-1 hover:text-butter" href="/iletisim">
                 İletişim
               </Link>

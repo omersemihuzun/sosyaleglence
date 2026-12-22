@@ -40,21 +40,70 @@ Deploy sonrası kontrol listesi:
 - `/quizmaker` ve `/hediye-önerileri` kalıcı yönlendirme yapıyor mu?
 - Bir testi bitirip "Story kartını paylaş" ile görselin indiğini doğrula.
 - `/sitemap.xml` ve `/robots.txt` açılıyor mu? Google Search Console'a sitemap'i gönder.
+- `/api/saglik` 200 ve `surum` yeni commit'in SHA'sı mı?
 
 Geri alma: Vercel → Deployments → önceki deploy → "Promote to Production" (ya da `vercel rollback`).
+
+## Sağlık kontrolü
+
+`GET /api/saglik` her istekte çalışır (`Cache-Control: no-store`) ve şunu döner:
+
+```json
+{ "durum": "iyi", "surum": "173c226abcde", "ortam": "production", "redis": { "durum": "calisiyor", "ms": 12 } }
+```
+
+- `surum`: `VERCEL_GIT_COMMIT_SHA`'nın ilk 12 hanesi (Vercel otomatik yazar; yerelde `bilinmiyor`). Hangi commit'in
+  canlıda olduğunu deploy sonrası doğrulamak için.
+- `ortam`: `VERCEL_ENV` (`production` / `preview` / `development`), yoksa `yerel`.
+- `redis.durum`: `calisiyor` (PING başarılı, `ms` gecikme) · `yapilandirilmamis` (değişken yok; site çalışır,
+  istatistik ve kişiye özel oyunlar kapalı) · `hata` (yapılandırılmış ama erişilemiyor).
+- HTTP **200**: sağlıklı. **503**: Redis yapılandırılmış ama erişilemiyor (karşılaştırma ve "Beni ne kadar
+  tanıyorsun" çalışmaz, testler ve sayfalar çalışır). Uptime izleyicisi bu koda göre alarm verebilir.
+- PING sonucu aynı sunucu örneğinde 10 sn önbellekte tutulur; sık izleme Redis'e yük bindirmez.
+- Sır, bağlantı adresi ya da başka ortam değişkeni dönmez.
+
+```bash
+curl -s https://sosyaleglence.com/api/saglik
+```
+
+## Redis (Upstash) ve hata davranışı
+
+`UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` (ya da Vercel KV adlarıyla `KV_REST_API_URL` /
+`KV_REST_API_TOKEN`) Vercel Marketplace entegrasyonuyla otomatik gelir. Yoksa site Redis'siz çalışır.
+
+- Her Redis isteği en fazla 2,5 sn sürer (2 yeniden deneme dahil). Hız sınırı 1 sn içinde yanıt alamazsa izin verir.
+- Redis hata verirse API uçları 500 dönmez: istatistikler `{ "enabled": false }`, karşılaştırma ve tanıyor 503 JSON.
+- Anahtarların ömrü ve ayrıntılar: [`guvenlik.md`](guvenlik.md#anahtarlar-ve-ömürleri).
+
+## Hata kayıtları
+
+Sunucu hataları Vercel → Project → Logs'ta (Runtime Logs) tek satır JSON olarak görünür:
+
+```json
+{
+  "seviye": "hata",
+  "olay": "api/cift/kod",
+  "hata": "TimeoutError",
+  "mesaj": "The operation was aborted due to timeout"
+}
+```
+
+- `olay`: hatanın oluştuğu uç (`api/anket`, `api/istatistik/huni`, `hiz-siniri`, `api/saglik` ...).
+- Filtre: Logs'ta `"seviye":"hata"` ara ya da `vercel logs <deploy-url>`.
+- Kayıtta gövde, isim, kod, anahtar ya da IP yoktur (`src/lib/server/gunluk.ts`; Upstash mesajındaki komut kesilir).
 
 ## Güvenlik başlıkları
 
 `next.config.ts` içindeki `headers()` her yanıta ekler:
 
 - **Content-Security-Policy**: yalnızca kendi alan adımızdan script, stil, font ve görsel. Statik sayfalarda nonce kullanılamadığı için `script-src 'unsafe-inline'` açık (Next'in hydration script'leri ve JSON-LD için gerekli). Dış bir script ya da analiz aracı eklenecekse ilgili alan adını `script-src` / `connect-src` listesine eklemek gerekir, yoksa tarayıcı engeller.
-- **Strict-Transport-Security** (yalnızca production), **X-Content-Type-Options**, **Referrer-Policy**, **X-Frame-Options: DENY** ve `frame-ancestors 'none'` (site başka sitelerde iframe içine alınamaz), **Permissions-Policy** (kamera, mikrofon, konum kapalı).
+- **Strict-Transport-Security** (yalnızca production), **X-Content-Type-Options**, **Referrer-Policy**, **X-Frame-Options: DENY** ve `frame-ancestors 'none'` (site başka sitelerde iframe içine alınamaz), **Permissions-Policy** (kamera, mikrofon, konum kapalı), **Cross-Origin-Opener-Policy: same-origin-allow-popups**. Google Analytics ve AdSense alan adları yalnızca ilgili değişken tanımlıysa CSP'ye eklenir ([`guvenlik.md`](guvenlik.md#csp-ve-adsense)).
 
 Görsel üreten uçlar (`/api/kart/...`, `/api/eleme-kart/...`) yalnızca içerikte tanımlı slug/id'leri kabul eder, bilinmeyenlerde 404, 256 karakterden uzun sorgularda 414 döner.
 
 ## Yedekleme
 
-Site tamamen statik içerikten üretilir; veritabanı yoktur. Tüm içerik git deposundadır:
+Site statik içerikten üretilir; tüm içerik git deposundadır. Redis yalnızca anonim sayaçlar ve 30 günlük kişiye özel oturumları tutar (kaybı içerik kaybı değildir):
 
 - Testler: `src/content/tests/*.ts` + `kalibrasyon.json`
 - Eleme oyunları: `src/content/brackets/*.ts`
@@ -62,7 +111,7 @@ Site tamamen statik içerikten üretilir; veritabanı yoktur. Tüm içerik git d
 
 Yedek = git deposunun uzak kopyası (GitHub). Ek olarak düzenli aralıklarla `git bundle create yedek.bundle --all` alınabilir. Vercel'deki ortam değişkenlerini ayrıca bir parola yöneticisinde sakla.
 
-İleride veritabanı eklenirse (ör. oy istatistikleri) o servisin kendi yedekleme ayarı ayrıca açılmalı.
+Sayaçların yedeği istenirse Upstash konsolundaki yedekleme ayarı kullanılır.
 
 ## Yeni içerik ekleme akışı
 

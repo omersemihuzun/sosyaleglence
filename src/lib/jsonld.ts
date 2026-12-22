@@ -8,6 +8,15 @@ import { absoluteUrl, site, socialLinks } from "./site";
 
 type Crumb = { name: string; path: string };
 
+/** Siteyi kuran ve geliştiren kişi (Hakkımızda sayfası ve Organization verisi ortak kullanır) */
+export const founder = {
+  name: "Ömer Semih Uzun",
+  role: "Bilgisayar mühendisliği öğrencisi",
+};
+
+/** Projenin başladığı gün (deponun ilk kaydı) */
+const FOUNDING_DATE = "2026-11-07";
+
 export function toJsonLd(data: object | object[]): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
@@ -22,8 +31,25 @@ export function organizationJsonLd() {
     email: site.email,
     // 180x180 kare marka ikonu (src/app/apple-icon.tsx); Google en az 112px istiyor
     logo: absoluteUrl("/apple-icon"),
+    foundingDate: FOUNDING_DATE,
+    founder: { "@type": "Person", name: founder.name },
     // Sosyal hesaplar tanımlı değilse alan hiç yazılmaz
     ...(socialLinks.length > 0 ? { sameAs: socialLinks.map((s) => s.href) } : {}),
+  };
+}
+
+/** Hakkımızda gibi kurumsal sayfalar için AboutPage; yayıncı Organization düğümüne bağlanır. */
+export function aboutPageJsonLd({ name, description, path }: { name: string; description: string; path: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": absoluteUrl(path),
+    url: absoluteUrl(path),
+    name,
+    description,
+    inLanguage: "tr-TR",
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    about: { "@id": absoluteUrl("/#organization") },
   };
 }
 

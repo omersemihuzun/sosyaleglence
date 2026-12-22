@@ -1,5 +1,7 @@
-import { allow, getRedis, json, readJson } from "@/lib/server/redis";
+import { allow, json, readJson, redisIle, tooMany } from "@/lib/server/redis";
 import { ozet, TANIYOR_KOD, type TaniyorOturum, type TaniyorSonuc } from "@/lib/taniyor";
+
+const kullanilamaz = () => json({ error: "Bu oyun şu an kullanılamıyor" }, { status: 503 });
 
 /** Kuran kişi sonuçları görür: { anahtar } gövdede (adreste değil; kayıtlara düşmesin). */
 export async function POST(request: Request, ctx: RouteContext<"/api/taniyor/[kod]/sonuclar">) {
@@ -9,13 +11,18 @@ export async function POST(request: Request, ctx: RouteContext<"/api/taniyor/[ko
   if (typeof body?.anahtar !== "string" || !/^[a-f0-9]{32}$/.test(body.anahtar)) {
     return json({ error: "Yetkisiz" }, { status: 403 });
   }
-  const redis = getRedis();
-  if (!redis) return json({ error: "Bu oyun şu an kullanılamıyor" }, { status: 503 });
-  if (!(await allow(request, "oku", 30))) return json({ error: "Çok fazla istek" }, { status: 429 });
+  const anahtar = body.anahtar;
 
-  const o = await redis.get<TaniyorOturum>(`tn:${kod}`);
-  if (!o) return json({ error: "Bu bağlantının süresi dolmuş" }, { status: 404 });
-  if ((await ozet(body.anahtar)) !== o.sahip) return json({ error: "Yetkisiz" }, { status: 403 });
-  const sonuclar = (await redis.lrange<TaniyorSonuc>(`tn:${kod}:sonuc`, 0, 19)) ?? [];
-  return json({ ad: o.ad, sorular: o.sorular, cevaplar: o.cevaplar, sonuclar });
+  return redisIle("api/taniyor/sonuclar", kullanilamaz, async (redis) => {
+    if (!(await allow(request, "oku", 30))) return tooMany();
+    // Oturum ve sonuç listesi tek turda; liste ancak anahtar doğrulanınca döner
+    const [o, liste] = await redis
+      .pipeline()
+      .get<TaniyorOturum>(`tn:${kod}`)
+      .lrange<TaniyorSonuc>(`tn:${kod}:sonuc`, 0, 19)
+      .exec<[TaniyorOturum | null, TaniyorSonuc[] | null]>();
+    if (!o) return json({ error: "Bu bağlantının süresi dolmuş" }, { status: 404 });
+    if ((await ozet(anahtar)) !== o.sahip) return json({ error: "Yetkisiz" }, { status: 403 });
+    return json({ ad: o.ad, sorular: o.sorular, cevaplar: o.cevaplar, sonuclar: liste ?? [] });
+  });
 }

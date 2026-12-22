@@ -1,6 +1,7 @@
 /** Site içi arama: hem istemci (arama) hem sunucu (indeks üretimi) tarafından kullanılan saf yardımcılar. */
 
-export type SearchKind = "test" | "cift" | "eleme" | "anket" | "burc" | "uyum" | "rehber" | "hediye";
+export type SearchKind =
+  "test" | "cift" | "eleme" | "anket" | "burc" | "uyum" | "rehber" | "makale" | "hediye" | "sayfa";
 
 /** Kısa alan adları: indeks dosyası küçük kalsın. */
 export type SearchItem = {
@@ -23,11 +24,24 @@ export const kindLabels: Record<SearchKind, string> = {
   anket: "Bunu mu O mu",
   burc: "Burçlar",
   uyum: "Burç uyumları",
+  makale: "Rehber yazıları",
   rehber: "Hediye rehberleri",
   hediye: "Hediye fikirleri",
+  sayfa: "Site hakkında",
 };
 
-export const kindOrder: SearchKind[] = ["test", "cift", "eleme", "burc", "uyum", "anket", "rehber", "hediye"];
+export const kindOrder: SearchKind[] = [
+  "test",
+  "cift",
+  "eleme",
+  "burc",
+  "uyum",
+  "anket",
+  "makale",
+  "rehber",
+  "hediye",
+  "sayfa",
+];
 
 /** Türkçe duyarsız biçim: küçük harf (tr), aksanlar ve ı/i, ş/s, ğ/g, ç/c, ö/o, ü/u farkı yok. */
 export function normalize(text: string): string {

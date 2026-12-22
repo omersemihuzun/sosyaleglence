@@ -56,7 +56,17 @@ describe("değişkenler tanımlı değilken hiçbir şey değişmez", () => {
     const { socialLinks } = await import("./site");
     expect(socialLinks).toEqual([]);
     const { organizationJsonLd } = await import("./jsonld");
-    expect(Object.keys(organizationJsonLd())).toEqual(["@context", "@type", "@id", "name", "url", "email", "logo"]);
+    expect(Object.keys(organizationJsonLd())).toEqual([
+      "@context",
+      "@type",
+      "@id",
+      "name",
+      "url",
+      "email",
+      "logo",
+      "foundingDate",
+      "founder",
+    ]);
   });
 });
 

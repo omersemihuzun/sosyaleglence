@@ -2,16 +2,17 @@ import { ImageResponse } from "next/og";
 import { getBracket } from "@/content/brackets";
 import { loadOgFonts } from "@/lib/og/og";
 import { BracketStoryCard, loadItemPhoto } from "@/lib/og/og-bracket";
-import { guardRender } from "../../../_lib/guard";
+import { guardRender, notFound } from "../../../_lib/guard";
 
 /** Eleme oyunu story kartı (1080×1920). ?f=finalist-id ile finaldeki rakibi de yazar. */
 export async function GET(request: Request, ctx: RouteContext<"/api/eleme-kart/[slug]/[item]">) {
-  const tooLong = await guardRender(request);
-  if (tooLong) return tooLong;
   const { slug, item } = await ctx.params;
   const bracket = getBracket(slug);
   const champion = bracket?.items.find((i) => i.id === item);
-  if (!bracket || !champion) return new Response("Bulunamadı", { status: 404 });
+  if (!bracket || !champion) return notFound();
+  // Bilinmeyen adresler hız sınırı sayacına (Redis'e) hiç gitmesin
+  const engel = await guardRender(request);
+  if (engel) return engel;
 
   const f = new URL(request.url).searchParams.get("f");
   const finalist = bracket.items.find((i) => i.id === f && i.id !== champion.id);

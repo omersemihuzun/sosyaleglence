@@ -11,7 +11,7 @@ import { burclar } from "@/content/burclar";
 import { guides } from "@/content/gifts/guides";
 import { recipients, type Recipient } from "@/content/gifts/types";
 import { polls } from "@/content/polls";
-import { getTest } from "@/content/tests";
+import { getTest, tests } from "@/content/tests";
 import { navItems } from "@/lib/nav";
 import type { Test } from "@/lib/types";
 
@@ -33,17 +33,44 @@ const FEATURED_GUIDES = [
   "500-tl-alti-hediye",
 ];
 
+/** Bölümler arası ritim: büyük bölümler aynı aralıkla ayrılır, birbirine bağlı bloklar `mt-6` ile gruplanır. */
+const SECTION = "mx-auto mt-20 max-w-6xl px-4 sm:mt-24 sm:px-6";
+
 function SectionHead({ title, blurb, href }: { title: string; blurb?: string; href: string }) {
   return (
-    <div className="flex items-end justify-between gap-4">
-      <div>
-        <h2 className="font-display text-3xl font-bold sm:text-4xl">{title}</h2>
+    <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+      <div className="max-w-2xl">
+        <h2 className="font-display text-3xl leading-tight font-bold text-balance sm:text-4xl">{title}</h2>
         {blurb && <p className="mt-2 text-plum-soft">{blurb}</p>}
       </div>
-      <Link href={href} className="shrink-0 font-display font-bold text-cherry hover:underline">
+      <Link
+        href={href}
+        className="inline-flex min-h-11 shrink-0 items-center rounded-full border-2 border-plum bg-white px-4 font-display font-bold transition-colors hover:bg-blush"
+      >
         Hepsini gör
       </Link>
     </div>
+  );
+}
+
+/** Koddaki içerikten sayılan gerçek rakamlar: uydurma kullanıcı sayısı yok. */
+function Rakamlar() {
+  const soru = tests.reduce((n, t) => n + t.questions.length, 0);
+  const rakamlar = [
+    { sayi: tests.length, ad: "test" },
+    { sayi: soru, ad: "senaryo sorusu" },
+    { sayi: ciftOyunlari.length, ad: "çift oyunu" },
+    { sayi: brackets.length, ad: "eleme oyunu" },
+  ];
+  return (
+    <dl className="mt-10 grid max-w-lg grid-cols-2 gap-x-6 gap-y-4 border-t-2 border-dashed border-plum/30 pt-6 sm:grid-cols-4">
+      {rakamlar.map((r) => (
+        <div key={r.ad} className="flex flex-col-reverse">
+          <dt className="text-sm leading-snug text-plum-soft">{r.ad}</dt>
+          <dd className="font-display text-3xl leading-none font-extrabold tabular-nums">{r.sayi}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -68,25 +95,27 @@ export default function Home() {
             Gerçek hayattan senaryolarla hazırlanmış ilişki ve kişilik testleri. Kolay cevap yok, tek bir puan da yok.
             Sonunda seni anlatan bir profil ve paylaşabileceğin bir kart var.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/testler"
-              className="sticker sticker-press bg-cherry px-6 py-3.5 font-display text-lg font-bold text-white"
-            >
+          {/* Tek güçlü çağrı; hediye ve diğer bölümler hemen aşağıdaki şeritte */}
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <Link href="/testler" className="sticker sticker-press btn btn-lg btn-primary">
               Testlere göz at
             </Link>
-            <Link href="/hediye" className="sticker sticker-press bg-white px-6 py-3.5 font-display text-lg font-bold">
-              Hediye bul
-            </Link>
+            <span className="text-sm text-plum-soft">ya da ilk soruyu hemen cevapla</span>
           </div>
+          <Rakamlar />
         </div>
         <LiveQuestion test={hero} />
       </section>
 
-      <nav aria-label="Bölümler" className="mx-auto mt-14 max-w-6xl px-4 sm:px-6">
-        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <nav aria-label="Bölümler" className="mx-auto mt-16 max-w-6xl px-4 sm:px-6">
+        {/* Yedi bölüm: geniş ekranda tek satır, dar ekranda son kart boş kalan yeri doldurur */}
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
           {navItems.map((m, i) => (
-            <li key={m.href} style={{ rotate: `${TILTS[i % TILTS.length] * 0.6}deg` }}>
+            <li
+              key={m.href}
+              className="last:odd:col-span-2 sm:last:odd:col-span-1"
+              style={{ rotate: `${TILTS[i % TILTS.length] * 0.6}deg` }}
+            >
               <Link href={m.href} className="sticker sticker-press flex h-full flex-col bg-white p-4">
                 <span aria-hidden className="text-3xl">
                   {m.emoji}
@@ -99,7 +128,7 @@ export default function Home() {
         </ul>
       </nav>
 
-      <aside aria-label="Sezon" className="mx-auto mt-10 max-w-6xl px-4 sm:px-6">
+      <aside aria-label="Sezon" className="mx-auto mt-6 max-w-6xl px-4 sm:px-6">
         <Link
           href="/sevgililer-gunu"
           className="sticker sticker-press flex flex-col gap-3 bg-blush p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6"
@@ -121,8 +150,12 @@ export default function Home() {
         </Link>
       </aside>
 
-      <section className="mx-auto mt-20 max-w-6xl px-4 sm:px-6">
-        <SectionHead title="Öne çıkan testler" href="/testler" />
+      <section className={SECTION}>
+        <SectionHead
+          title="Öne çıkan testler"
+          blurb={`${tests.length} testin içinden karışık bir seçki.`}
+          href="/testler"
+        />
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {featuredTests.map((t, i) => (
             <TestCard key={t.slug} test={t} tilt={TILTS[i % TILTS.length]} />
@@ -130,7 +163,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto mt-20 max-w-6xl px-4 sm:px-6">
+      <section className={SECTION}>
         <SectionHead
           title="Sevgilinle oyna"
           blurb="Linkle uzaktan ya da yan yana tek telefonda: çiftler için beş oyun."
@@ -143,7 +176,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto mt-20 max-w-6xl px-4 sm:px-6">
+      <section className={SECTION}>
         <SectionHead
           title="Eleme oyunları"
           blurb="16 seçenek, her turda ikisinden biri. Sonunda tek şampiyon."
@@ -156,11 +189,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="mx-auto mt-16 max-w-6xl px-4 sm:px-6">
+      <section className={SECTION}>
         <DailyPoll polls={polls} />
       </section>
 
-      <section className="mx-auto mt-10 max-w-6xl px-4 sm:px-6">
+      <section className="mx-auto mt-6 max-w-6xl px-4 sm:px-6">
         <div className="sticker flex flex-col gap-5 bg-white p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h2 className="font-display text-3xl font-extrabold sm:text-4xl">Koç ile Aslan anlaşır mı?</h2>
@@ -172,16 +205,10 @@ export default function Home() {
             </ul>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Link
-              href="/burc-uyumu/koc-ve-aslan"
-              className="sticker sticker-press bg-white px-5 py-3 font-display font-bold"
-            >
+            <Link href="/burc-uyumu/koc-ve-aslan" className="sticker sticker-press btn btn-secondary">
               Koç ve Aslan
             </Link>
-            <Link
-              href="/burclar"
-              className="sticker sticker-press bg-cherry px-5 py-3 font-display font-bold text-white"
-            >
+            <Link href="/burclar" className="sticker sticker-press btn btn-primary">
               Burç uyumunu hesapla
             </Link>
           </div>
@@ -191,16 +218,13 @@ export default function Home() {
             <h2 className="font-display text-3xl font-extrabold sm:text-4xl">İsimleriniz ne kadar uyumlu?</h2>
             <p className="mt-1 text-plum-soft">İki ismi yaz, tutku, iletişim, güven ve eğlence puanınızı gör.</p>
           </div>
-          <Link
-            href="/ask-testi"
-            className="sticker sticker-press shrink-0 bg-cherry px-5 py-3 text-center font-display font-bold text-white"
-          >
+          <Link href="/ask-testi" className="sticker sticker-press btn btn-primary shrink-0">
             İsimle aşk testi
           </Link>
         </div>
       </section>
 
-      <section className="mt-24 border-y-2 border-plum bg-butter">
+      <section className="mt-20 border-y-2 border-plum bg-butter sm:mt-24">
         <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_1.2fr]">
           <div>
             <h2 className="font-display text-4xl leading-[1] font-extrabold tracking-tight sm:text-5xl">
@@ -214,7 +238,7 @@ export default function Home() {
                 <li key={r}>
                   <Link
                     href={`/hediye?kime=${r}#bulucu`}
-                    className="inline-block rounded-full border-2 border-plum bg-paper px-4 py-2 font-semibold hover:bg-white"
+                    className="inline-flex min-h-11 items-center rounded-full border-2 border-plum bg-paper px-4 font-semibold transition-colors hover:bg-white"
                   >
                     {recipients[r]}
                   </Link>
