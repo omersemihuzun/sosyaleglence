@@ -3,7 +3,7 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://sosyaleglence.com",
   description:
     "İlişki ve kişilik testleri, sevdiklerine göre hediye önerileri. Kendini tanı, sonucunu paylaş, doğru hediyeyi bul.",
-  email: "info@sosyaleglence.com",
+  email: "omeruzunsemih@gmail.com",
 };
 
 export type SocialName = "Instagram" | "TikTok" | "X";
