@@ -7,6 +7,7 @@ import { budgets } from "@/content/gifts/types";
 import { polls } from "@/content/polls";
 import { ciftOyunlari } from "@/content/cift";
 import { tests } from "@/content/tests";
+import { articles } from "@/content/articles";
 import type { SearchItem } from "./search";
 
 const short = (s: string, n = 90) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
@@ -64,6 +65,8 @@ export function buildSearchIndex(): SearchItem[] {
       e: p.aEmoji,
     });
   }
+  for (const a of articles)
+    out.push({ k: "makale", t: a.title, s: short(a.excerpt), u: `/rehber/${a.slug}`, e: a.emoji });
   for (const g of guides)
     out.push({ k: "rehber", t: g.title, s: short(g.metaDescription), u: `/hediye/${g.slug}`, e: g.emoji });
   for (const i of ideas) {
