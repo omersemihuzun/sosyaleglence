@@ -24,6 +24,9 @@ import { magaraAdami } from "./magara-adami";
 import { boomer } from "./boomer";
 import { kayinvalide } from "./kayinvalide";
 import { exeYazar } from "./exe-yazar";
+import { romantik } from "./romantik";
+import { inatci } from "./inatci";
+import { dramatik } from "./dramatik";
 
 /** Listeleme sırası */
 export const rawTests: Test[] = [
@@ -35,6 +38,9 @@ export const rawTests: Test[] = [
   boomer,
   kayinvalide,
   exeYazar,
+  romantik,
+  inatci,
+  dramatik,
   sevgiliTipi,
   baglanma,
   guvenSorunu,

@@ -24,4 +24,7 @@ export const testDosyalari: [string, string][] = [
   ["boomer.ts", "boomer"],
   ["kayinvalide.ts", "kayinvalide"],
   ["exe-yazar.ts", "exeYazar"],
+  ["romantik.ts", "romantik"],
+  ["inatci.ts", "inatci"],
+  ["dramatik.ts", "dramatik"],
 ];
