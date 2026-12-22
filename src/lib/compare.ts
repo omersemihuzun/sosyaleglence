@@ -8,6 +8,9 @@ export type CompareSession = {
   createdAt: number;
 };
 
+/** Karşılaştırma oturumunun ve "Beni ne kadar tanıyorsun" oyununun ömrü: 30 gün (saniye) */
+export const COMPARE_TTL = 60 * 60 * 24 * 30;
+
 /**
  * İki kişinin uyum yüzdesi.
  * Benzerlik = 100 - boyutlar arası ortalama mutlak fark. Birbirinin "en iyi anlaştığı tip"i
