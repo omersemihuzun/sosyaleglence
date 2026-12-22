@@ -799,5 +799,119 @@
       "yalnizlik": 46,
       "gurur": 37
     }
+  },
+  "ne-kadar-romantiksin-testi": {
+    "pratik-kalp": {
+      "jest": 9,
+      "ani": 7,
+      "hayal": 9,
+      "soz": 7
+    },
+    "surpriz-ustasi": {
+      "jest": 74,
+      "ani": 14,
+      "hayal": 45,
+      "soz": 15
+    },
+    "ani-koleksiyoncusu": {
+      "jest": 15,
+      "ani": 78,
+      "hayal": 26,
+      "soz": 26
+    },
+    "romantik-komedi-basrolu": {
+      "jest": 46,
+      "ani": 19,
+      "hayal": 76,
+      "soz": 9
+    },
+    "sair-ruh": {
+      "jest": 22,
+      "ani": 27,
+      "hayal": 16,
+      "soz": 79
+    },
+    "tam-romantik": {
+      "jest": 47,
+      "ani": 43,
+      "hayal": 48,
+      "soz": 37
+    }
+  },
+  "ne-kadar-inatcisin-testi": {
+    "esnek-bambu": {
+      "hakli": 9,
+      "gurur": 9,
+      "bildigim": 9,
+      "hafiza": 6
+    },
+    "son-soz-bende": {
+      "hakli": 79,
+      "gurur": 26,
+      "bildigim": 32,
+      "hafiza": 15
+    },
+    "once-o-yazsin": {
+      "hakli": 28,
+      "gurur": 71,
+      "bildigim": 38,
+      "hafiza": 13
+    },
+    "bildigini-okuyan": {
+      "hakli": 27,
+      "gurur": 38,
+      "bildigim": 73,
+      "hafiza": 10
+    },
+    "kara-kapli-defter": {
+      "hakli": 25,
+      "gurur": 25,
+      "bildigim": 15,
+      "hafiza": 78
+    },
+    "tam-keci": {
+      "hakli": 49,
+      "gurur": 50,
+      "bildigim": 47,
+      "hafiza": 33
+    }
+  },
+  "ne-kadar-dramatiksin-testi": {
+    "sakin-gol": {
+      "abarti": 9,
+      "sahne": 7,
+      "alinganlik": 8,
+      "kriz": 8
+    },
+    "abarti-ustasi": {
+      "abarti": 76,
+      "sahne": 22,
+      "alinganlik": 35,
+      "kriz": 16
+    },
+    "story-yildizi": {
+      "abarti": 25,
+      "sahne": 78,
+      "alinganlik": 17,
+      "kriz": 25
+    },
+    "alingan-kalp": {
+      "abarti": 41,
+      "sahne": 10,
+      "alinganlik": 75,
+      "kriz": 21
+    },
+    "kapi-carpan": {
+      "abarti": 19,
+      "sahne": 23,
+      "alinganlik": 25,
+      "kriz": 78
+    },
+    "dizi-basrolu": {
+      "abarti": 48,
+      "sahne": 41,
+      "alinganlik": 44,
+      "kriz": 41
+    }
   }
 }
