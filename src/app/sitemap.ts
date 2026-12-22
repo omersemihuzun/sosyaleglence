@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ),
     { url: absoluteUrl("/eleme"), changeFrequency: "weekly", priority: 0.9 },
     { url: absoluteUrl("/bunu-mu-o-mu"), changeFrequency: "weekly", priority: 0.7 },
+    { url: absoluteUrl("/gunun-sorusu"), changeFrequency: "daily", priority: 0.8 },
     ...brackets.map((b) => ({
       url: absoluteUrl(`/eleme/${b.slug}`),
       changeFrequency: "monthly" as const,

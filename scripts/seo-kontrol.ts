@@ -100,6 +100,9 @@ for (const u of burcMod.uyumlar) {
   rows.push({ url: `/burc-uyumu/${u.slug}`, title: burcMod.ciftTitle(A, B), desc: burcMod.ciftDescription(A, B, u) });
 }
 
+const gs = await load("src/lib/gunun-sorusu.ts");
+rows.push({ url: "/gunun-sorusu", title: seo.pageTitle(gs.GUNUN_SORUSU_TITLE), desc: gs.GUNUN_SORUSU_DESC });
+
 const problems: string[] = [];
 for (const r of rows) {
   const tl = len(r.title);

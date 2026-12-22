@@ -157,9 +157,18 @@ export function MobileMenu() {
             })}
           </ul>
           <Link
+            href="/gunun-sorusu"
+            onClick={() => setOpenedAt(null)}
+            aria-current={isActive(pathname, "/gunun-sorusu") ? "page" : undefined}
+            className="sticker sticker-press mt-6 flex items-center justify-center gap-2 bg-butter px-4 py-3.5 font-display text-lg font-bold"
+          >
+            <span aria-hidden>📅</span>
+            Günün sorusu
+          </Link>
+          <Link
             href="/ara"
             onClick={() => setOpenedAt(null)}
-            className="sticker sticker-press mt-6 flex items-center justify-center gap-2 bg-plum px-4 py-3.5 font-display text-lg font-bold text-paper"
+            className="sticker sticker-press mt-3 flex items-center justify-center gap-2 bg-plum px-4 py-3.5 font-display text-lg font-bold text-paper"
           >
             Sitede ara
           </Link>
