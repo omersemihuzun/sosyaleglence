@@ -63,6 +63,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
+    { url: absoluteUrl("/hakkimizda"), changeFrequency: "yearly", priority: 0.4 },
+    { url: absoluteUrl("/editoryal-ilkeler"), changeFrequency: "yearly", priority: 0.3 },
     { url: absoluteUrl("/iletisim"), changeFrequency: "yearly", priority: 0.3 },
     { url: absoluteUrl("/gizlilik"), changeFrequency: "yearly", priority: 0.2 },
   ];

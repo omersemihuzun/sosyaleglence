@@ -76,5 +76,23 @@ export function buildSearchIndex(): SearchItem[] {
       e: i.emoji,
     });
   }
+  out.push(
+    {
+      k: "sayfa",
+      t: "Hakkımızda",
+      s: "Siteyi kim yapıyor, testler nasıl hazırlanıp puanlanıyor",
+      u: "/hakkimizda",
+      e: "👋",
+    },
+    {
+      k: "sayfa",
+      t: "Editoryal ilkeler",
+      s: "İçerik, görsel ve düzeltme politikası, reklam bağımsızlığı",
+      u: "/editoryal-ilkeler",
+      e: "📝",
+    },
+    { k: "sayfa", t: "İletişim", s: "Öneri, hata bildirimi, içerik düzeltme ve iş birliği", u: "/iletisim", e: "✉️" },
+    { k: "sayfa", t: "Gizlilik", s: "Hangi verileri işliyoruz, çerezler ve hakların", u: "/gizlilik", e: "🔒" },
+  );
   return out;
 }
