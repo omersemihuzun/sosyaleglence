@@ -36,16 +36,20 @@ const ga = process.env.NEXT_PUBLIC_GA_ID
  * ziyaretçi reklam çerezlerine onay verince yüklenir. Reklamlar iframe içinde geldiği için frame-src de gerekir
  * (yoksa default-src 'self' geçerlidir ve frame-src yönergesi hiç yazılmaz). adservice.google.com.tr Türkiye'deki
  * ziyaretçiler için ülke alan adı; *.adtrafficquality.google Google'ın geçersiz trafik denetimi.
+ * Google AdSense için resmi olarak yalnızca nonce'lu "strict CSP" destekler, alan adı listesi yayımlamaz
+ * (https://support.google.com/adsense/answer/16283098). Bu liste canlıda çalışan listedir; yalnızca ekleme yapılır:
+ * fundingchoicesmessages.google.com (Google'ın gizlilik/izin mesajı), td.doubleclick.net ve *.g.doubleclick.net
+ * reklam çerçeveleri, csi.gstatic.com ölçüm istekleri. Fenced frame'ler (fenced-frame-src yazılmadığında) frame-src'ye düşer.
  */
 const adsense = /^ca-pub-\d{10,20}$/.test(process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim() ?? "")
   ? {
       script:
-        " https://pagead2.googlesyndication.com https://*.googlesyndication.com https://adservice.google.com https://adservice.google.com.tr https://www.googletagservices.com https://partner.googleadservices.com https://*.adtrafficquality.google",
+        " https://pagead2.googlesyndication.com https://*.googlesyndication.com https://adservice.google.com https://adservice.google.com.tr https://www.googletagservices.com https://partner.googleadservices.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com",
       connect:
-        " https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.g.doubleclick.net https://adservice.google.com https://adservice.google.com.tr https://www.google.com https://*.adtrafficquality.google",
+        " https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.g.doubleclick.net https://adservice.google.com https://adservice.google.com.tr https://www.google.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://csi.gstatic.com",
       img: " https://*.googlesyndication.com https://*.g.doubleclick.net https://www.google.com https://www.google.com.tr https://*.gstatic.com https://*.adtrafficquality.google",
       frame:
-        "frame-src https://googleads.g.doubleclick.net https://*.googlesyndication.com https://www.google.com https://*.adtrafficquality.google",
+        "frame-src https://googleads.g.doubleclick.net https://*.g.doubleclick.net https://td.doubleclick.net https://*.googlesyndication.com https://www.google.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com",
     }
   : { script: "", connect: "", img: "", frame: "" };
 
@@ -69,10 +73,14 @@ const securityHeaders = [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "DENY" },
+  // interest-cohort (FLoC) tarayıcılardan kaldırıldı, konsolda "Unrecognized feature" uyarısı üretiyordu.
+  // browsing-topics / reklam API'leri bilinçli olarak kapatılmaz: AdSense kullanır.
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()",
+    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
   },
+  // Başka sitelerin açtığı pencereler bu sekmeye erişemesin; paylaşım ve reklam pencereleri (popup) çalışmaya devam eder
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
   // preload/includeSubDomains bilinçli olarak yok: alan adının alt alanları netleşmeden kalıcı taahhüt verilmez
   ...(isDev ? [] : [{ key: "Strict-Transport-Security", value: "max-age=31536000" }]),
 ];
