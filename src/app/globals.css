@@ -39,10 +39,15 @@ body {
   color: var(--color-plum);
 }
 
+/* Odak halkası öğenin kendi köşe yuvarlaklığını izler; yuvarlaklığı ezip hap düğmeleri köşeli yapmaz */
 :focus-visible {
   outline: 3px solid var(--color-cherry);
   outline-offset: 3px;
-  border-radius: 6px;
+}
+
+/* Sarı zeminde kiraz halka zayıf kalıyordu: orada mürdüm */
+.bg-butter :focus-visible {
+  outline-color: var(--color-plum);
 }
 
 /* Çıkartma (sticker) görünümlü kart: projenin imza öğesi */
@@ -60,11 +65,66 @@ body {
   box-shadow: 1px 1px 0 0 var(--color-plum);
 }
 
+/* Klavyeyle gelen de fareyle gelenle aynı "kalkma" geri bildirimini görür */
+.sticker-press:focus-visible {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-sticker-lg);
+}
+
 @media (hover: hover) {
   .sticker-press:hover {
     transform: translate(-1px, -1px) rotate(-0.4deg);
     box-shadow: var(--shadow-sticker-lg);
   }
+}
+
+/* Düğme ölçüleri: .sticker ile birlikte kullanılır. Katmanda olduğu için Tailwind sınıfları üzerine yazabilir. */
+@layer components {
+  .btn {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    touch-action: manipulation;
+  }
+
+  .btn-lg {
+    min-height: 3.25rem;
+    padding: 0.875rem 1.625rem;
+    font-size: 1.125rem;
+  }
+
+  .btn-primary {
+    background: var(--color-cherry);
+    color: #fff;
+  }
+
+  .btn-secondary {
+    background: #fff;
+    color: var(--color-plum);
+  }
+
+  @media (hover: hover) {
+    .btn-primary:hover {
+      background: var(--color-cherry-dark);
+    }
+    .btn-secondary:hover {
+      background: var(--color-blush);
+    }
+  }
+}
+
+/* Test listesi süzgeci (TestFiltresi): kartlar statik HTML'de hep vardır, seçilmeyen kategori gizlenir */
+[data-filtre="iliski"] [data-kategori]:not([data-kategori="iliski"]),
+[data-filtre="kisilik"] [data-kategori]:not([data-kategori="kisilik"]),
+[data-filtre="arkadaslik"] [data-kategori]:not([data-kategori="arkadaslik"]) {
+  display: none;
 }
 
 .store-btn {
