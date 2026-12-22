@@ -152,6 +152,7 @@ let cursor = "0";
 do {
   const [next, keys] = await redis.scan(cursor, { match: "c:*", count: 500 });
   cursor = String(next);
-  compares += keys.length;
+  // c:<kod>:b ikinci kişinin kilit anahtarı; oturum sayısına katılmaz
+  compares += keys.filter((k) => !k.endsWith(":b")).length;
 } while (cursor !== "0");
 console.log(`\nAktif karşılaştırma bağlantısı: ${compares}\n`);

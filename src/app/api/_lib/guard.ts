@@ -12,9 +12,18 @@ export function rejectLongQuery(request: Request): Response | null {
   return null;
 }
 
+/** Bilinmeyen slug/id: kısa süre CDN'de tutulur, aynı hatalı adres tekrar tekrar fonksiyonu çalıştırmasın. */
+export function notFound(): Response {
+  return new Response("Bulunamadı", {
+    status: 404,
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, s-maxage=300" },
+  });
+}
+
 /**
  * Görsel üretimi pahalı: sorgu uzunluğu + IP başına dakikada 30 üretim. Önbellekten (CDN) dönen
  * istekler fonksiyona ulaşmadığından sınır sadece yeni üretimleri sayar; sıradan kullanıcı takılmaz.
+ * Redis yoksa ya da hata verirse sınır serbest bırakır (`allow`), görsel yine üretilir.
  */
 export async function guardRender(request: Request): Promise<Response | null> {
   const tooLong = rejectLongQuery(request);

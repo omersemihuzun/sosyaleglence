@@ -1,45 +1,53 @@
 import { getTest } from "@/content/tests";
-import { cleanName, COMPARE_CODE, type CompareSession } from "@/lib/compare";
-import { decodeScores } from "@/lib/scoring";
-import { allow, allowWrite, getRedis, json, readJson } from "@/lib/server/redis";
+import { cleanName, COMPARE_CODE, COMPARE_TTL, type CompareSession } from "@/lib/compare";
+import { decodeScores, encodeScores } from "@/lib/scoring";
+import { allow, allowWrite, badRequest, json, readJson, redisIle, tooMany } from "@/lib/server/redis";
 
-const CODE = COMPARE_CODE;
+const kullanilamaz = () => json({ error: "Karşılaştırma şu an kullanılamıyor" }, { status: 503 });
+const bulunamadi = () => json({ error: "Bulunamadı" }, { status: 404 });
 
-export async function GET(_request: Request, ctx: RouteContext<"/api/cift/[code]">) {
+export async function GET(request: Request, ctx: RouteContext<"/api/cift/[code]">) {
   const { code } = await ctx.params;
-  if (!CODE.test(code)) return json({ error: "Bulunamadı" }, { status: 404 });
-  const redis = getRedis();
-  if (!redis) return json({ error: "Karşılaştırma şu an kullanılamıyor" }, { status: 503 });
-  // Kod deneyerek başkalarının sonuçlarını taramayı zorlaştır
-  if (!(await allow(_request, "oku", 30))) return json({ error: "Çok fazla istek" }, { status: 429 });
-  const session = await redis.get<CompareSession>(`c:${code}`);
-  if (!session) return json({ error: "Bu bağlantının süresi dolmuş ya da hiç oluşturulmamış" }, { status: 404 });
-  return json(session);
+  if (!COMPARE_CODE.test(code)) return bulunamadi();
+  return redisIle("api/cift/kod", kullanilamaz, async (redis) => {
+    // Kod deneyerek başkalarının sonuçlarını taramayı zorlaştır
+    if (!(await allow(request, "oku", 30))) return tooMany();
+    const session = await redis.get<CompareSession>(`c:${code}`);
+    if (!session) return json({ error: "Bu bağlantının süresi dolmuş ya da hiç oluşturulmamış" }, { status: 404 });
+    return json(session);
+  });
 }
 
 /** İkinci kişi sonucunu ekler. Oturum başına bir kez. */
 export async function POST(request: Request, ctx: RouteContext<"/api/cift/[code]">) {
   const { code } = await ctx.params;
-  if (!CODE.test(code)) return json({ error: "Bulunamadı" }, { status: 404 });
-  const body = await readJson<{ s?: string; name?: string }>(request, 1024);
+  if (!COMPARE_CODE.test(code)) return bulunamadi();
+  const body = await readJson<{ s?: unknown; name?: unknown }>(request, 1024);
+  if (typeof body?.s !== "string") return badRequest();
+  const raw = body.s;
 
-  const redis = getRedis();
-  if (!redis) return json({ error: "Karşılaştırma şu an kullanılamıyor" }, { status: 503 });
-  if (!(await allowWrite(request))) return json({ error: "Çok fazla istek" }, { status: 429 });
+  return redisIle("api/cift/kod", kullanilamaz, async (redis) => {
+    if (!(await allowWrite(request))) return tooMany();
+    const key = `c:${code}`;
+    // Oturum ve kalan ömrü tek turda
+    const [session, ttl] = await redis
+      .pipeline()
+      .get<CompareSession>(key)
+      .ttl(key)
+      .exec<[CompareSession | null, number]>();
+    if (!session) return json({ error: "Bu bağlantının süresi dolmuş" }, { status: 404 });
+    const test = getTest(session.slug);
+    const scores = test ? decodeScores(test, raw) : null;
+    if (!test || !scores) return badRequest();
+    if (session.b) return json({ error: "Bu karşılaştırma zaten tamamlanmış" }, { status: 409 });
 
-  const key = `c:${code}`;
-  const session = await redis.get<CompareSession>(key);
-  if (!session) return json({ error: "Bu bağlantının süresi dolmuş" }, { status: 404 });
-  const test = getTest(session.slug);
-  if (!test || !decodeScores(test, body?.s)) return json({ error: "Geçersiz istek" }, { status: 400 });
-  if (session.b) return json({ error: "Bu karşılaştırma zaten tamamlanmış" }, { status: 409 });
+    const kalan = ttl > 0 ? ttl : COMPARE_TTL;
+    // Aynı anda iki ikinci kişi gelirse yalnızca ilki yazabilsin (atomik kilit; oturumla aynı anda silinir)
+    const kilit = await redis.set(`${key}:b`, 1, { nx: true, ex: kalan });
+    if (kilit !== "OK") return json({ error: "Bu karşılaştırma zaten tamamlanmış" }, { status: 409 });
 
-  const ttl = await redis.ttl(key);
-  // Aynı anda iki ikinci kişi gelirse yalnızca ilki yazabilsin (atomik kilit)
-  const kilit = await redis.set(`${key}:b`, 1, { nx: true, ex: ttl > 0 ? ttl : 60 * 60 * 24 * 30 });
-  if (kilit !== "OK") return json({ error: "Bu karşılaştırma zaten tamamlanmış" }, { status: 409 });
-
-  const updated: CompareSession = { ...session, b: { s: body!.s!, name: cleanName(body!.name) } };
-  await redis.set(key, updated, { ex: ttl > 0 ? ttl : 60 * 60 * 24 * 30 });
-  return json(updated);
+    const updated: CompareSession = { ...session, b: { s: encodeScores(test, scores), name: cleanName(body.name) } };
+    await redis.set(key, updated, { ex: kalan });
+    return json(updated);
+  });
 }
