@@ -9,14 +9,23 @@ import { isActive, navItems } from "@/lib/nav";
 export function MobileMenuFallback() {
   return (
     <div className="lg:hidden">
-      <button
-        type="button"
-        aria-expanded={false}
-        className="rounded-full border-2 border-plum bg-white px-4 py-2 font-display text-[15px] font-bold"
-      >
+      <button type="button" aria-expanded={false} className={MENU_BUTTON}>
+        <MenuIcon />
         Menü
       </button>
     </div>
+  );
+}
+
+/** Aç/kapat düğmeleri: en az 44px yükseklik, ikon + yazı (erişilebilir ad yalnızca yazıdır) */
+const MENU_BUTTON =
+  "inline-flex min-h-11 items-center gap-2 rounded-full border-2 border-plum bg-white px-4 font-display text-[15px] font-bold hover:bg-blush";
+
+function MenuIcon() {
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.5">
+      <path strokeLinecap="round" d="M4 7h16M4 12h16M4 17h10" />
+    </svg>
   );
 }
 
@@ -75,8 +84,9 @@ export function MobileMenu() {
         aria-expanded={open}
         aria-controls="mobil-menu"
         onClick={() => setOpenedAt(open ? null : pathname)}
-        className="rounded-full border-2 border-plum bg-white px-4 py-2 font-display text-[15px] font-bold hover:bg-blush"
+        className={MENU_BUTTON}
       >
+        <MenuIcon />
         Menü
       </button>
       <div
@@ -88,20 +98,33 @@ export function MobileMenu() {
         hidden={!open}
         className="fixed inset-0 z-50 overflow-y-auto bg-paper"
       >
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <span className="font-display text-lg font-extrabold">
-            sosyal<span className="text-cherry">eğlence</span>
-          </span>
-          <button
-            type="button"
-            onClick={() => {
-              setOpenedAt(null);
-              buttonRef.current?.focus();
-            }}
-            className="rounded-full border-2 border-plum bg-white px-4 py-2 font-display text-[15px] font-bold hover:bg-blush"
-          >
-            Kapat
-          </button>
+        {/* Uzun listede kaydırınca da kapatma düğmesi elin altında kalsın */}
+        <div className="sticky top-0 z-10 border-b-2 border-plum bg-paper">
+          <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+            <span className="font-display text-lg font-extrabold">
+              sosyal<span className="text-cherry">eğlence</span>
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                setOpenedAt(null);
+                buttonRef.current?.focus();
+              }}
+              className={MENU_BUTTON}
+            >
+              <svg
+                aria-hidden
+                viewBox="0 0 24 24"
+                className="size-5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+              >
+                <path strokeLinecap="round" d="M6 6l12 12M18 6 6 18" />
+              </svg>
+              Kapat
+            </button>
+          </div>
         </div>
         <nav aria-label="Mobil menü" className="mx-auto max-w-6xl px-4 pt-4 pb-10 sm:px-6">
           <ul className="grid gap-3 sm:grid-cols-2">
@@ -118,10 +141,16 @@ export function MobileMenu() {
                     <span aria-hidden className="text-3xl">
                       {item.emoji}
                     </span>
-                    <span>
+                    <span className="min-w-0 flex-1">
                       <span className="block font-display text-xl font-bold">{item.label}</span>
                       <span className="block text-sm text-plum-soft">{item.blurb}</span>
                     </span>
+                    {/* Aktif bölüm yalnızca renkle değil yazıyla da belli olsun */}
+                    {active && (
+                      <span className="shrink-0 rounded-full bg-plum px-2.5 py-1 text-xs font-bold text-paper">
+                        Buradasın
+                      </span>
+                    )}
                   </Link>
                 </li>
               );
