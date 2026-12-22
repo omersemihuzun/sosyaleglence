@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { brackets } from "../brackets";
 import { burclar } from "../burclar";
+import { ciftOyunlari } from "../cift";
 import { guides } from "../gifts/guides";
 import { tests } from "../tests";
 import { articleByTest } from "./by-test";
@@ -18,6 +19,7 @@ function routeExists(href: string): boolean {
     const [a, b] = (parts[1] ?? "").split("-ve-");
     return burclar.some((x) => x.slug === a) && burclar.some((x) => x.slug === b);
   }
+  if (parts[0] === "cift-oyunlari") return parts.length === 1 || ciftOyunlari.some((o) => o.slug === parts[1]);
   if (parts[0] === "rehber") return parts.length === 1 || articles.some((a) => a.slug === parts[1]);
   return ["", "bunu-mu-o-mu", "burclar", "iletisim", "gizlilik"].includes(parts[0] ?? "");
 }
