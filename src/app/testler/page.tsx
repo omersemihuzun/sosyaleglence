@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { TestCard } from "@/components/tests/test-card";
+import { TestFiltresi } from "@/components/tests/test-filtresi";
 import { tests } from "@/content/tests";
+import { kategoriler } from "@/lib/test-meta";
+import type { Test } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "İlişki ve Kişilik Testleri",
@@ -12,19 +15,29 @@ export const metadata: Metadata = {
 const TILTS = [-1.2, 0.8, -0.5, 1, -0.9, 0.6];
 
 export default function TestsPage() {
+  const secenekler = (Object.keys(kategoriler) as Test["category"][])
+    .map((k) => ({ ...kategoriler[k], sayi: tests.filter((t) => t.category === k).length }))
+    .filter((s) => s.sayi > 0);
+
   return (
     <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 sm:pt-14">
-      <h1 className="max-w-2xl font-display text-5xl leading-[1] font-extrabold tracking-tight sm:text-6xl">
+      <h1 className="max-w-2xl font-display text-[clamp(2.5rem,8vw,3.75rem)] leading-[1] font-extrabold tracking-tight text-balance">
         Kendini tanı, sonra herkese göster.
       </h1>
       <p className="mt-5 max-w-xl text-lg leading-relaxed text-plum-soft">
         Her test gerçek hayattan senaryolarla ilerler ve tek bir puan yerine seni birkaç açıdan ölçer. Sonunda kendi
         tipini, güçlü yanlarını ve paylaşabileceğin bir kartı alırsın.
       </p>
-      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {tests.map((t, i) => (
-          <TestCard key={t.slug} test={t} tilt={TILTS[i % TILTS.length]} />
-        ))}
+      <div className="mt-10">
+        <TestFiltresi secenekler={secenekler}>
+          <ul className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {tests.map((t, i) => (
+              <li key={t.slug} data-kategori={kategoriler[t.category].id}>
+                <TestCard test={t} tilt={TILTS[i % TILTS.length]} />
+              </li>
+            ))}
+          </ul>
+        </TestFiltresi>
       </div>
     </section>
   );
