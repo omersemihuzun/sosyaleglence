@@ -26,6 +26,8 @@ const pages = [
   "/iletisim",
   "/ara?q=ask",
   "/gizlilik",
+  "/hakkimizda",
+  "/editoryal-ilkeler",
   // Sonradan eklenen modüller
   "/testler/sofra-kur-sehir-testi",
   "/testler/hangi-tip-sevgilisin-testi",
