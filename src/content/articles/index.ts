@@ -15,6 +15,14 @@ import { uzakMesafeRehber } from "./uzak-mesafe";
 import { burcUyumuRehber } from "./burc-uyumu";
 import { sinirKoymakRehber } from "./sinir-koymak";
 import { kiskanclikMiSevgiMi } from "./kiskanclik-mi-sevgi-mi";
+import { kavgaSonrasiBarismaRehber } from "./kavga-sonrasi-barisma";
+import { guveniYenidenInsaRehber } from "./guven-sorunu";
+import { iliskideMonotonlukRehber } from "./iliskide-monotonluk";
+import { ayrilikSonrasiToparlanmaRehber } from "./ayrilik-sonrasi-toparlanma";
+import { partnerinAilesiRehber } from "./partnerin-ailesi";
+import { sosyalMedyaVeIliskiRehber } from "./sosyal-medya-ve-iliski";
+import { evlilikOncesiRehber } from "./evlilik-oncesi";
+import { kisiselAlanRehber } from "./kisisel-alan";
 
 export const articles: Article[] = [
   baglanmaStilleri,
@@ -33,6 +41,14 @@ export const articles: Article[] = [
   burcUyumuRehber,
   sinirKoymakRehber,
   kiskanclikMiSevgiMi,
+  kavgaSonrasiBarismaRehber,
+  guveniYenidenInsaRehber,
+  iliskideMonotonlukRehber,
+  ayrilikSonrasiToparlanmaRehber,
+  partnerinAilesiRehber,
+  sosyalMedyaVeIliskiRehber,
+  evlilikOncesiRehber,
+  kisiselAlanRehber,
 ];
 
 export function getArticle(slug: string): Article | undefined {
