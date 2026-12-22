@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { CerezOnayi } from "@/components/layout/cerez-onayi";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { organizationJsonLd, toJsonLd, websiteJsonLd } from "@/lib/jsonld";
+import { ADSENSE_CLIENT } from "@/lib/reklam";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -34,6 +35,9 @@ export const metadata: Metadata = {
     type: "website",
   },
   twitter: { card: "summary_large_image" },
+  // AdSense site doğrulaması: reklam betiği çerez onayından sonra yüklendiği için tarayıcı botu onu
+  // göremez; bu meta etiketi çerez kullanmaz ve sahipliği onaydan bağımsız kanıtlar.
+  ...(ADSENSE_CLIENT && { other: { "google-adsense-account": ADSENSE_CLIENT } }),
 };
 
 export const viewport: Viewport = {
