@@ -16,4 +16,7 @@ export const articleByTest: Record<string, string> = {
   "iliskiye-hazir-misin-testi": "exi-unutmak",
   "guven-sorunu-testi": "iliskide-guven-sorunu",
   "kayinvalide-uyumu-testi": "partnerin-ailesiyle-tanisma",
+  "ne-kadar-romantiksin-testi": "iliskide-monotonluk",
+  "ne-kadar-inatcisin-testi": "kavga-sonrasi-barisma",
+  "ne-kadar-dramatiksin-testi": "sosyal-medya-ve-iliski",
 };

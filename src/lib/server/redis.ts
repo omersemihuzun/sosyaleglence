@@ -63,12 +63,15 @@ export async function ipAnahtari(request: Request): Promise<string> {
 
 const limiters = new Map<string, Ratelimit | null>();
 
+type Pencere = Parameters<typeof Ratelimit.slidingWindow>[1];
+
 /**
  * Ad verilmiş, IP başına dakikalık sınır: ör. yazma ("yaz", 40), karşılaştırma kodlarını deneyerek tarama
  * ("oku", 30) ya da önbellekte olmayan pahalı görsel üretimi ("gorsel", 30). Veritabanı yoksa, yavaşsa ya da
  * hata verirse serbest bırakır (fail-open): sınır kötüye kullanıma karşı, sıradan ziyaretçiyi engellememeli.
+ * `pencere` varsayılan bir dakika; seyrek ama değerli yazmalar (ör. öneri formu) için "1 h" gibi daha uzun verilebilir.
  */
-export async function allow(request: Request, ad: string, adet = 30): Promise<boolean> {
+export async function allow(request: Request, ad: string, adet = 30, pencere: Pencere = "60 s"): Promise<boolean> {
   if (!limiters.has(ad)) {
     const redis = getRedis();
     limiters.set(
@@ -76,7 +79,7 @@ export async function allow(request: Request, ad: string, adet = 30): Promise<bo
       redis
         ? new Ratelimit({
             redis,
-            limiter: Ratelimit.slidingWindow(adet, "60 s"),
+            limiter: Ratelimit.slidingWindow(adet, pencere),
             prefix: `rl:${ad}`,
             analytics: false,
             timeout: HIZ_SINIRI_ZAMAN_ASIMI_MS,

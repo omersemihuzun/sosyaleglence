@@ -85,6 +85,11 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link className="inline-block py-1 hover:text-butter" href="/oneri">
+                Fikir öner
+              </Link>
+            </li>
+            <li>
               <Link className="inline-block py-1 hover:text-butter" href="/gizlilik">
                 Gizlilik
               </Link>

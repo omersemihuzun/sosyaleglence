@@ -22,6 +22,19 @@ Oyun hunisi ucu (`POST /api/istatistik/oyun`): `tur` (`cift`/`eleme`) ve `olay` 
 `slug` içerik listesinden doğrulanır (`src/app/api/_lib/oyun-olay.ts`); gövde en fazla 256 bayt, yazma hız sınırı
 `allowWrite`. Aynı tarayıcıdan aynı olay 10 dakikada bir gönderilir.
 
+Öneri ucu (`POST /api/oneri`): kullanıcıdan gelen serbest metnin girdiği tek yer. Gövde en fazla 4 KB, başka siteden
+gönderim reddedilir (`readJson`). Tür sabit listeden; alanlar uzunlukla sınırlı (başlık 3–80, metin 10–500, seçenek
+2–60, rumuz 24). Metin `temizMetin` ile kontrol/görünmez/yön değiştiren karakterlerden ve `<>`'den arındırılır, rumuz
+`cleanName`'den geçer; bağlantı/site adresi içeren metin (NFKC ile tam genişlikli harfler dahil) 400 ile reddedilir.
+Bal küpü alanı (`ek`) doluysa başarılı gibi yanıt verilir, hiçbir şey yazılmaz. IP özeti başına **saatte 5** öneri
+(`allow(…, "oneri", 5, "1 h")`). Öneri asla otomatik yayınlanmaz: `npm run oneriler` ile elle okunur, `--sil <id>`
+ile silinir. Redis yoksa 503. Doğrulama tarayıcı ve sunucuda ortak: `src/lib/oneri.ts`.
+
+Sıradaki test oylaması (`GET/POST /api/oneri/oy`): aday kimliği `src/content/siradaki-testler.ts` listesinden
+doğrulanır, gövde en fazla 256 bayt, IP özeti başına dakikada 10 oy; tarayıcı aday başına bir kez oy verir
+(localStorage). GET sorgu parametresi kabul etmez ve 30 sn CDN'de önbelleklidir; yanıt yalnızca listedeki adayları
+içerir.
+
 ## API ve platform denetimi (22 Aralık 2026)
 
 Bulgular (önem sırasıyla) ve yapılanlar:
@@ -65,7 +78,10 @@ same-origin-allow-popups` eklendi (paylaşım ve reklam pencereleri çalışır)
 | `tn:<kod>`, `tn:<kod>:sonuc`                   | Tanıyor oyunu + son 20 sonuç  | 30 gün (liste oturumun kalan ömrü)                   |
 | `s:<slug>:<sürüm>`                             | Şık sayaçları                 | 400 gün, her yazımda yenilenir                       |
 | `p:<id>`, `t:<slug>`, `h:<slug>`, `b:*`, `o:*` | Toplam sayaçlar               | Kalıcı; alanları içerik listesiyle sınırlı (büyümez) |
-| `rl:<ad>:<ip özeti>`                           | Hız sınırı penceresi          | Ratelimit kendisi siler (~1 dk)                      |
+| `oneri:<id>`                                   | Öneri (tür, metin, rumuz)     | 90 gün                                               |
+| `oneri:kuyruk`                                 | Öneri kimlikleri (en çok 500) | 90 gün, her öneride yenilenir                        |
+| `oy:siradaki`                                  | Sıradaki test oyları          | Kalıcı; alanları aday listesiyle sınırlı             |
+| `rl:<ad>:<ip özeti>`                           | Hız sınırı penceresi          | Ratelimit kendisi siler (~1 dk; öneride ~1 sa)       |
 
 ### CSP ve AdSense
 

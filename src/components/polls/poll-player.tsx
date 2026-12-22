@@ -3,9 +3,10 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { Poll } from "@/content/polls";
+import { anketOyuGonder as gonder, type AnketSayilari, type AnketTarafi } from "@/lib/client/anket";
 
-type Counts = { a: number; b: number };
-type Side = "a" | "b";
+type Counts = AnketSayilari;
+type Side = AnketTarafi;
 /** Bir turda verilen cevap: çoğunlukla aynı fikirde mi (istatistik kapalıysa null) */
 type Cevap = { id: string; choice: Side; counts: Counts | null };
 
@@ -38,20 +39,6 @@ function yazGoruldu(id: string) {
     localStorage.setItem(GORULDU, JSON.stringify([...s]));
   } catch {
     /* depolama kapalı */
-  }
-}
-
-async function gonder(id: string, choice: Side, degistir: boolean): Promise<Counts | null> {
-  try {
-    const res = await fetch("/api/anket", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(degistir ? { id, choice, degistir: true } : { id, choice }),
-    });
-    const data = res.ok ? await res.json() : null;
-    return data?.enabled ? { a: data.a, b: data.b } : null;
-  } catch {
-    return null;
   }
 }
 
@@ -272,7 +259,7 @@ export function PollPlayer({ polls, firstId }: { polls: Poll[]; firstId?: string
                 {label}
               </span>
               {counts && <span className="relative mt-3 font-display text-3xl font-extrabold tabular-nums">%{p}</span>}
-              {mine && <span className="relative mt-1 text-xs font-bold text-cherry">Senin seçimin</span>}
+              {mine && <span className="relative mt-1 text-xs font-bold text-plum">Senin seçimin</span>}
             </button>
           );
         })}

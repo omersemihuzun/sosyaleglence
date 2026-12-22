@@ -25,6 +25,7 @@
     "kalibre": "node --experimental-strip-types --no-warnings scripts/kalibre.ts",
     "seo": "node --experimental-strip-types --no-warnings scripts/seo-kontrol.ts",
     "rapor": "node --experimental-strip-types --no-warnings scripts/rapor.ts",
+    "oneriler": "node --experimental-strip-types --no-warnings scripts/oneriler.ts",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run knip && npm test && npm run kalibre && npm run seo"
   },
   "dependencies": {

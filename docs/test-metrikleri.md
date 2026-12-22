@@ -28,6 +28,9 @@ Bu dosya `npm run kalibre` tarafından üretilir, elle düzenleme.
 | ✓ | boomer-testi | 14 | %97 | %73 | %5–%21 | %16 | %25 | 0 | 0 | 0 |
 | ✓ | kayinvalide-uyumu-testi | 14 | %97 | %72 | %5–%21 | %12 | %25 | 0 | 0 | 0 |
 | ✓ | exine-yazar-misin-testi | 14 | %96 | %70 | %5–%22 | %15 | %25 | 0 | 0 | 0 |
+| ✓ | ne-kadar-romantiksin-testi | 14 | %97 | %70 | %5–%21 | %15 | %25 | 0 | 0 | 0 |
+| ✓ | ne-kadar-inatcisin-testi | 14 | %96 | %73 | %5–%23 | %18 | %25 | 0 | 0 | 0 |
+| ✓ | ne-kadar-dramatiksin-testi | 14 | %96 | %72 | %5–%21 | %15 | %25 | 0 | 0 | 0 |
 
 ## Metrikler ve eşikler
 
@@ -165,3 +168,18 @@ Not: "Bariz doğru şık" (sosyal beğenirlik) sayıyla ölçülemez; içerik in
 
 - Uyarı yok
 - Sonuca en az katkı veren sorular (bilgi, %): S1 (14.9), S8 (15.2), S12 (15.8)
+
+### ne-kadar-romantiksin-testi
+
+- Uyarı yok
+- Sonuca en az katkı veren sorular (bilgi, %): S5 (12.9), S9 (14.7), S6 (15.1)
+
+### ne-kadar-inatcisin-testi
+
+- Uyarı yok
+- Sonuca en az katkı veren sorular (bilgi, %): S3 (13.8), S11 (14.1), S6 (14.8)
+
+### ne-kadar-dramatiksin-testi
+
+- Uyarı yok
+- Sonuca en az katkı veren sorular (bilgi, %): S12 (13.3), S10 (14.3), S5 (14.9)
