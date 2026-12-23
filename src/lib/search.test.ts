@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { normalize, prepare, search, type SearchItem } from "./search";
+import { konular } from "@/content/konular";
 import { buildSearchIndex } from "./search-index";
 
 describe("normalize", () => {
@@ -36,10 +37,15 @@ describe("arama indeksi", () => {
   const index = buildSearchIndex();
   it("bütün türleri kapsar ve adresler benzersiz", () => {
     const kinds = new Set(index.map((i) => i.k));
-    for (const k of ["test", "eleme", "anket", "burc", "uyum", "makale", "rehber", "hediye", "sayfa"])
+    for (const k of ["test", "konu", "eleme", "anket", "burc", "uyum", "makale", "rehber", "hediye", "sayfa"])
       expect(kinds.has(k as SearchItem["k"])).toBe(true);
     expect(index.filter((i) => i.k === "uyum")).toHaveLength(78);
     expect(index.filter((i) => i.k === "burc")).toHaveLength(12);
+    expect(index.filter((i) => i.k === "konu")).toHaveLength(konular.length);
+  });
+  it("kıskançlık araması konu sayfasını getirir", () => {
+    const r = search(prepare(index), "kiskanclik");
+    expect(r.some((i) => i.u === "/konu/kiskanclik-ve-guven")).toBe(true);
   });
   it("koç araması burcu ve uyumlarını getirir", () => {
     const r = search(prepare(index), "koc");

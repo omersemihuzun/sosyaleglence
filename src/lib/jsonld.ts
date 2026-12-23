@@ -127,6 +127,53 @@ export function breadcrumbJsonLd(crumbs: Crumb[]) {
   };
 }
 
+/** Sık sorulan sorular bölümü için FAQPage. */
+export function faqPageJsonLd(faq: { q: string; a: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+}
+
+/** Derleme (hub) sayfası: sayfadaki bağlantılar sıralı bir ItemList olarak CollectionPage'in ana öğesi olur. */
+export function collectionPageJsonLd({
+  name,
+  description,
+  path,
+  items,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  items: Crumb[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "@id": absoluteUrl(path),
+    url: absoluteUrl(path),
+    name,
+    description,
+    inLanguage: "tr-TR",
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    mainEntity: {
+      "@type": "ItemList",
+      numberOfItems: items.length,
+      itemListElement: items.map((it, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name: it.name,
+        url: absoluteUrl(it.path),
+      })),
+    },
+  };
+}
+
 /** Hediye rehberi <title> metni: sığmazsa önce site adı eki, sonra alt başlık düşer. */
 export function guideTitle(metaTitle: string, title: string) {
   return fitTitle(`${metaTitle}${SITE_SUFFIX}`, metaTitle, `${title}${SITE_SUFFIX}`);

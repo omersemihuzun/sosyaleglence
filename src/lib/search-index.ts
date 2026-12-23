@@ -6,6 +6,7 @@ import { guides } from "@/content/gifts/guides";
 import { budgets } from "@/content/gifts/types";
 import { polls } from "@/content/polls";
 import { ciftOyunlari } from "@/content/cift";
+import { konular } from "@/content/konular";
 import { tests } from "@/content/tests";
 import { articles } from "@/content/articles";
 import type { SearchItem } from "./search";
@@ -23,6 +24,7 @@ export function buildSearchIndex(): SearchItem[] {
     u: "/ask-testi",
     e: "💘",
   });
+  for (const k of konular) out.push({ k: "konu", t: k.baslik, s: short(k.ozet), u: `/konu/${k.slug}`, e: k.emoji });
   out.push({
     k: "cift",
     t: "Sevgililer Günü",

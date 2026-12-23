@@ -42,6 +42,10 @@ const pages = [
   "/testler/sevgi-dili-testi",
   "/sevgililer-gunu",
   "/sonuclarim",
+  "/konu",
+  "/konu/kiskanclik-ve-guven",
+  "/konu/sevgiliyle-yapilacak-testler",
+  "/konu/aile-ve-evlilik",
 ];
 
 for (const path of pages) {
