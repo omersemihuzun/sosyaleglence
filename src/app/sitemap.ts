@@ -75,6 +75,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/editoryal-ilkeler"), changeFrequency: "yearly", priority: 0.3 },
     { url: absoluteUrl("/oneri"), changeFrequency: "weekly", priority: 0.5 },
     { url: absoluteUrl("/iletisim"), changeFrequency: "yearly", priority: 0.3 },
+    { url: absoluteUrl("/reklam"), changeFrequency: "monthly", priority: 0.3 },
     { url: absoluteUrl("/gizlilik"), changeFrequency: "yearly", priority: 0.2 },
   ];
 }

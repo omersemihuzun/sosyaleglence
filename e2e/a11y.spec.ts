@@ -26,6 +26,7 @@ const pages = [
   "/hediye/sevgiliye-yilbasi-hediyesi",
   "/iletisim",
   "/oneri",
+  "/reklam",
   "/ara?q=ask",
   "/gizlilik",
   "/hakkimizda",

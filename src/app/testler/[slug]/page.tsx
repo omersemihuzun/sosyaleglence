@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { ArticleCta } from "@/components/articles/article-card";
 import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { HataBildir } from "@/components/shared/hata-bildir";
+import { SponsorAlani } from "@/components/sponsor/sponsor-alani";
 import { getArticle, readingMinutes } from "@/content/articles";
 import { articleByTest } from "@/content/articles/by-test";
 import { Quiz } from "@/components/tests/quiz";
@@ -84,6 +85,7 @@ async function TestPageContent({ params }: { params: PageProps<"/testler/[slug]"
             {test.title}
           </h1>
         </div>
+        <SponsorAlani yer="test" hedef={test.slug} className="mt-4" />
         <div className="mt-8">
           <Suspense fallback={<div className="sticker h-64 bg-white" />}>
             <Quiz test={test} />
