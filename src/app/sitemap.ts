@@ -5,6 +5,7 @@ import { uyumlar } from "@/content/burc-uyum";
 import { burclar } from "@/content/burclar";
 import { guides } from "@/content/gifts/guides";
 import { ciftOyunlari } from "@/content/cift";
+import { konular } from "@/content/konular";
 import { tests } from "@/content/tests";
 import { absoluteUrl } from "@/lib/site";
 
@@ -44,6 +45,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: absoluteUrl(`/rehber/${a.slug}`),
       lastModified: a.updated,
       changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+    { url: absoluteUrl("/konu"), changeFrequency: "weekly", priority: 0.8 },
+    ...konular.map((k) => ({
+      url: absoluteUrl(`/konu/${k.slug}`),
+      changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
     { url: absoluteUrl("/burclar"), changeFrequency: "monthly", priority: 0.8 },

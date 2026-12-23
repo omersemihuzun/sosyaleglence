@@ -100,6 +100,11 @@ for (const u of burcMod.uyumlar) {
   rows.push({ url: `/burc-uyumu/${u.slug}`, title: burcMod.ciftTitle(A, B), desc: burcMod.ciftDescription(A, B, u) });
 }
 
+const konuMod = await load("src/content/konular.ts");
+rows.push({ url: "/konu", title: seo.pageTitle(konuMod.KONULAR_TITLE), desc: konuMod.KONULAR_DESC });
+for (const k of konuMod.konular)
+  rows.push({ url: `/konu/${k.slug}`, title: seo.pageTitle(k.metaTitle), desc: k.metaDescription });
+
 const gs = await load("src/lib/gunun-sorusu.ts");
 rows.push({ url: "/gunun-sorusu", title: seo.pageTitle(gs.GUNUN_SORUSU_TITLE), desc: gs.GUNUN_SORUSU_DESC });
 
