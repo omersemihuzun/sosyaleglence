@@ -9,6 +9,7 @@ export const ex: Test = {
   emoji: "💔",
   color: "#8E3B63",
   category: "ilişki",
+  eklendi: "2026-11-07",
   metaDescription:
     "Ex'ini unuttun mu testi: özlem, sosyal medya takibi, kırgınlık ve kıyaslama eğilimini 15 senaryoyla ölç. Ex'ine hâlâ ne kadar bağlısın, öğren.",
   headline: {

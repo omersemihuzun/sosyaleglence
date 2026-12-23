@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { SonucIstatistikleri } from "@/components/sonuclarim/istatistik";
 import { onerileriSec, SONUC_ONEKI, sonuclariCoz, type CozulenTest, type KatalogTest } from "@/lib/sonuclarim";
 
 function oku(katalog: KatalogTest[]): CozulenTest[] {
@@ -38,6 +39,7 @@ export function Sonuclarim({ katalog }: { katalog: KatalogTest[] }) {
 
   return (
     <div className="space-y-12">
+      <SonucIstatistikleri cozulen={cozulen.length} toplam={katalog.length} />
       {cozulen.length === 0 ? (
         <div className="sticker bg-white p-6 sm:p-8" data-bos>
           <p className="font-display text-2xl font-bold">Henüz çözdüğün bir test yok.</p>

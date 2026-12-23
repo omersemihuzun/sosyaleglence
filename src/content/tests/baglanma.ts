@@ -9,6 +9,7 @@ export const baglanma: Test = {
   emoji: "🧲",
   color: "#3B6FD9",
   category: "ilişki",
+  eklendi: "2026-11-07",
   metaDescription:
     "Bağlanma stili testi: güvenli, kaygılı, kaçıngan ya da korkulu-kaçıngan mısın? 16 gerçekçi ilişki senaryosuyla bağlanma stilini öğren.",
   dimensions: [

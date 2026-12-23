@@ -9,6 +9,7 @@ export const redFlag: Test = {
   emoji: "🚩",
   color: "#C2410C",
   category: "ilişki",
+  eklendi: "2026-11-07",
   metaDescription:
     "Red flag testi: İlişkide toksik olan sen misin? Manipülasyon, öfke, duygusal mesafe ve drama eğilimini 15 gerçekçi senaryoyla ölç.",
   headline: {

@@ -10,6 +10,7 @@ export const guvenSorunu: Test = {
   emoji: "🔐",
   color: "#1D4ED8",
   category: "ilişki",
+  eklendi: "2026-11-08",
   metaDescription:
     "Güven sorunu testi: 12 gerçekçi ilişki senaryosuyla kontrol, kaygı, duygusal mesafe ve sınama eğilimini ölç. Güven tarzını öğren, sevgilinle karşılaştır.",
   headline: {

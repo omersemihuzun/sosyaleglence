@@ -10,6 +10,7 @@ export const romantik: Test = {
   emoji: "💘",
   color: "#D81B60",
   category: "ilişki",
+  eklendi: "2026-12-22",
   metaDescription:
     "Ne kadar romantiksin? Sürprizler, saklanan anılar, film gibi hayaller ve uzun mesajlar: 14 senaryoyla romantiklik seviyeni ve tarzını öğren.",
   headline: {

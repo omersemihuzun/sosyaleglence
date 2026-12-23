@@ -9,6 +9,7 @@ export const baskinlik: Test = {
   emoji: "🧭",
   color: "#4C1D95",
   category: "ilişki",
+  eklendi: "2026-11-08",
   metaDescription:
     "İlişkide kim baskın testi: Kontrol, uyum, çatışma ve dolaylı yönlendirme eğilimini 15 gündelik ilişki senaryosuyla ölç. İlişkideki güç dengesini keşfet.",
   dimensions: [

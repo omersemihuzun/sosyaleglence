@@ -9,6 +9,7 @@ export const mevsim: Test = {
   emoji: "🌦️",
   color: "#2F7D6D",
   category: "kişilik",
+  eklendi: "2026-11-08",
   format: "secim",
   metaDescription:
     "Bir gün planla, sana hangi mevsim olduğunu söyleyelim: ilkbahar, yaz, sonbahar ya da kış? 11 seçimde hayalindeki günü kur, ruhunun mevsimini öğren.",

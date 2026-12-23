@@ -9,6 +9,7 @@ export const grupRolu: Test = {
   emoji: "🧩",
   color: "#C2410C",
   category: "arkadaşlık",
+  eklendi: "2026-11-08",
   metaDescription:
     "Arkadaş grubundaki rolün ne? Organizatör, grup terapisti, kaos ajanı ya da sessiz gözlemci. 15 tanıdık senaryoyla gruptaki yerini keşfet.",
   dimensions: [
