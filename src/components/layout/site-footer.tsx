@@ -12,6 +12,8 @@ import { SosyalIkon } from "./sosyal-ikon";
 /** Ana bölümler */
 const KESFET = [
   { href: "/testler", label: "Tüm testler" },
+  { href: "/konu", label: "Konular" },
+  { href: "/gunun-sorusu", label: "Günün sorusu" },
   { href: "/eleme", label: "Eleme oyunları" },
   { href: "/cift-oyunlari", label: "Çift oyunları" },
   { href: "/sevgililer-gunu", label: "Sevgililer Günü" },
@@ -29,6 +31,7 @@ const ALT = [
   { href: "/hakkimizda", label: "Hakkımızda" },
   { href: "/editoryal-ilkeler", label: "Editoryal ilkeler" },
   { href: "/iletisim", label: "İletişim" },
+  { href: "/reklam", label: "Reklam ver" },
   { href: "/gizlilik", label: "Gizlilik" },
   { href: "/gorsel-kaynaklari", label: "Görsel kaynakları" },
 ] as const;

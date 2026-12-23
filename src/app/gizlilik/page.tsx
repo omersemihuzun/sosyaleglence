@@ -207,6 +207,39 @@ export default function PrivacyPage() {
           </section>
         )}
 
+        <section id="reklam-basvurusu" className="scroll-mt-24">
+          <h2 className="font-display text-2xl font-bold">Reklam ve sponsorluk başvuruları</h2>
+          <p className="mt-2">
+            <Link href="/reklam" className="font-semibold text-cherry underline">
+              Sitede yer al
+            </Link>{" "}
+            sayfasındaki formu doldurduğunda firma ya da marka adını, iletişim e-posta adresini, seçtiğin paketi, isteğe
+            bağlı olarak web siteni ve mesajını alırız. Bu bilgileri yalnızca başvurunu yanıtlamak ve olası sponsorluk
+            görüşmesini yürütmek için, formdaki onay kutusuyla verdiğin açık rızaya dayanarak işleriz.
+          </p>
+          <ul className="mt-3 list-disc space-y-3 pl-5">
+            <li>
+              <strong>Saklama süresi:</strong> Kayıtlar Upstash veritabanında en fazla 180 gün tutulur ve sonra
+              kendiliğinden silinir; görüşme daha önce sonuçlanırsa elle sileriz.
+            </li>
+            <li>
+              <strong>IP adresi:</strong> Başvuruyla birlikte saklanmaz. Kötüye kullanımı önlemek için yalnızca geri
+              döndürülemez kısa bir özeti, saatlik başvuru sınırı için en fazla bir saat tutulur.
+            </li>
+            <li>
+              <strong>Paylaşım:</strong> E-posta adresin sunucu kayıtlarına yazılmaz, bültene ya da pazarlama listesine
+              eklenmez, üçüncü kişilerle paylaşılmaz ve sitede yayımlanmaz.
+            </li>
+            <li>
+              <strong>Hakların:</strong> Bilgilerinin erken silinmesini ya da düzeltilmesini{" "}
+              <a className="font-semibold text-cherry underline" href={`mailto:${site.email}`}>
+                {site.email}
+              </a>{" "}
+              adresine yazarak isteyebilirsin. KVKK m. 11&apos;deki diğer hakların aşağıda.
+            </li>
+          </ul>
+        </section>
+
         <section>
           <h2 className="font-display text-2xl font-bold">Veriler nerede tutuluyor?</h2>
           <p className="mt-2">
