@@ -2,6 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BracketCard } from "@/components/brackets/bracket-card";
 import { OyunKarti } from "@/components/cift/oyun-sayfasi";
+import { HeroKolaj } from "@/components/home/hero-kolaj";
+import { KayanBant } from "@/components/home/kayan-bant";
+import { PopulerKonular } from "@/components/home/populer-konular";
+import { RakamSeridi } from "@/components/home/rakam-seridi";
+import { Sss } from "@/components/home/sss";
+import { ToplulukCagrisi } from "@/components/home/topluluk-cagrisi";
 import { DailyPoll } from "@/components/polls/daily-poll";
 import { LiveQuestion } from "@/components/tests/live-question";
 import { TestCard } from "@/components/tests/test-card";
@@ -36,11 +42,16 @@ const FEATURED_GUIDES = [
 /** Bölümler arası ritim: büyük bölümler aynı aralıkla ayrılır, birbirine bağlı bloklar `mt-6` ile gruplanır. */
 const SECTION = "mx-auto mt-20 max-w-6xl px-4 sm:mt-24 sm:px-6";
 
-function SectionHead({ title, blurb, href }: { title: string; blurb?: string; href: string }) {
+/** `baski`: kayık baskı efekti; ölçülü kullanılsın diye yalnızca sayfanın ana bölüm başlığında açılır. */
+function SectionHead({ title, blurb, href, baski }: { title: string; blurb?: string; href: string; baski?: boolean }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
       <div className="max-w-2xl">
-        <h2 className="font-display text-3xl leading-tight font-bold text-balance sm:text-4xl">{title}</h2>
+        <h2
+          className={`font-display text-3xl leading-tight text-balance sm:text-4xl ${baski ? "baski font-extrabold" : "font-bold"}`}
+        >
+          {title}
+        </h2>
         {blurb && <p className="mt-2 text-plum-soft">{blurb}</p>}
       </div>
       <Link
@@ -50,27 +61,6 @@ function SectionHead({ title, blurb, href }: { title: string; blurb?: string; hr
         Hepsini gör
       </Link>
     </div>
-  );
-}
-
-/** Koddaki içerikten sayılan gerçek rakamlar: uydurma kullanıcı sayısı yok. */
-function Rakamlar() {
-  const soru = tests.reduce((n, t) => n + t.questions.length, 0);
-  const rakamlar = [
-    { sayi: tests.length, ad: "test" },
-    { sayi: soru, ad: "senaryo sorusu" },
-    { sayi: ciftOyunlari.length, ad: "çift oyunu" },
-    { sayi: brackets.length, ad: "eleme oyunu" },
-  ];
-  return (
-    <dl className="mt-10 grid max-w-lg grid-cols-2 gap-x-6 gap-y-4 border-t-2 border-dashed border-plum/30 pt-6 sm:grid-cols-4">
-      {rakamlar.map((r) => (
-        <div key={r.ad} className="flex flex-col-reverse">
-          <dt className="text-sm leading-snug text-plum-soft">{r.ad}</dt>
-          <dd className="font-display text-3xl leading-none font-extrabold tabular-nums">{r.sayi}</dd>
-        </div>
-      ))}
-    </dl>
   );
 }
 
@@ -86,28 +76,43 @@ export default function Home() {
 
   return (
     <>
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 pb-6 sm:px-6 sm:pt-16 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
-        <div>
-          <h1 className="font-display text-[clamp(2.75rem,7vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.03em] text-balance">
-            Kendini tanıdığını mı sanıyorsun?
-          </h1>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-plum-soft">
-            Gerçek hayattan senaryolarla hazırlanmış ilişki ve kişilik testleri. Kolay cevap yok, tek bir puan da yok.
-            Sonunda seni anlatan bir profil ve paylaşabileceğin bir kart var.
-          </p>
-          {/* Tek güçlü çağrı; hediye ve diğer bölümler hemen aşağıdaki şeritte */}
-          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <Link href="/testler" className="sticker sticker-press btn btn-lg btn-primary">
-              Testlere göz at
-            </Link>
-            <span className="text-sm text-plum-soft">ya da ilk soruyu hemen cevapla</span>
+      <div className="noktali relative isolate">
+        {/* Sıra dar ekranda: giriş, canlı soru, konular ve rakamlar ("ilk soruyu cevapla" çağrısı soruya yakın kalır).
+            Geniş ekranda giriş ve ekleri sol sütunda alt alta, soru sağda iki satırı kaplar. */}
+        <section className="mx-auto grid max-w-6xl gap-10 px-4 pt-10 pb-12 sm:px-6 sm:pt-16 sm:pb-16 lg:grid-cols-[1fr_1.05fr] lg:grid-rows-[auto_1fr] lg:gap-x-14 lg:gap-y-0">
+          <div className="lg:col-start-1 lg:row-start-1">
+            <h1 className="baski font-display text-[clamp(2.75rem,7vw,4.75rem)] leading-[0.95] font-extrabold tracking-[-0.03em] text-balance">
+              Kendini tanıdığını mı sanıyorsun?
+            </h1>
+            <p className="mt-6 max-w-md text-lg leading-relaxed text-plum-soft">
+              Gerçek hayattan senaryolarla hazırlanmış ilişki ve kişilik testleri. Kolay cevap yok, tek bir puan da yok.
+              Sonunda seni anlatan bir profil ve paylaşabileceğin bir kart var.
+            </p>
+            {/* Tek güçlü çağrı; hediye ve diğer bölümler hemen aşağıdaki şeritte */}
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <Link href="/testler" className="sticker sticker-press btn btn-lg btn-primary">
+                Testlere göz at
+              </Link>
+              <span className="text-sm text-plum-soft">ya da ilk soruyu hemen cevapla</span>
+            </div>
           </div>
-          <Rakamlar />
-        </div>
-        <LiveQuestion test={hero} />
-      </section>
+          {/* Geniş ekranda canlı soru kartı, arkasından taşan üç paylaşım kartının önünde durur */}
+          <div className="relative self-center lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:pt-28">
+            <HeroKolaj />
+            <div className="relative z-10">
+              <LiveQuestion test={hero} />
+            </div>
+          </div>
+          <div className="lg:col-start-1 lg:row-start-2">
+            <PopulerKonular />
+            <RakamSeridi />
+          </div>
+        </section>
+      </div>
 
-      <nav aria-label="Bölümler" className="mx-auto mt-16 max-w-6xl px-4 sm:px-6">
+      <KayanBant />
+
+      <nav aria-label="Bölümler" className="mx-auto mt-12 max-w-6xl px-4 sm:px-6">
         {/* Yedi bölüm: geniş ekranda tek satır, dar ekranda son kart boş kalan yeri doldurur */}
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
           {navItems.map((m, i) => (
@@ -155,6 +160,7 @@ export default function Home() {
           title="Öne çıkan testler"
           blurb={`${tests.length} testin içinden karışık bir seçki.`}
           href="/testler"
+          baski
         />
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {featuredTests.map((t, i) => (
@@ -162,6 +168,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <ToplulukCagrisi />
 
       <section className={SECTION}>
         <SectionHead
@@ -261,6 +269,8 @@ export default function Home() {
           </ul>
         </div>
       </section>
+
+      <Sss />
     </>
   );
 }
