@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/editoryal-ilkeler" },
 };
 
-const UPDATED = "22 Aralık 2026";
+const UPDATED = "23 Aralık 2026";
 
 export default function EditorialPage() {
   return (
@@ -122,8 +122,16 @@ export default function EditorialPage() {
               göre seçilmez, test sonuçları hiçbir ürüne yönlendirmek için yazılmaz.
             </li>
             <li>
-              İleride sponsorlu bir içerik yayınlarsak bunu içeriğin başında açıkça &quot;sponsorlu&quot; olarak
-              işaretleriz.
+              Sponsorlu içerik ve alanları (ör. hediye rehberinde öne çıkan ürün, test sponsorluğu) her zaman açıkça
+              &quot;Sponsorlu&quot; olarak işaretleriz; bağlantıları da sponsorlu olarak etiketlenir. Sponsorlar test
+              sonuçlarını, puanlamayı ya da önerilerin sırasını satın alamaz.
+            </li>
+            <li>
+              Sponsorluk paketleri, fiyatlar ve kabul etmediğimiz kategoriler{" "}
+              <Link href="/reklam" className="font-semibold text-cherry underline">
+                reklam sayfasında
+              </Link>{" "}
+              açıkça yazılı.
             </li>
           </ul>
         </section>

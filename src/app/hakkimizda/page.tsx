@@ -155,6 +155,15 @@ export default function AboutPage() {
             </Link>{" "}
             anlattık.
           </p>
+          <p className="mt-3">
+            Markaların doğrudan sponsorluğuna da açığız: hediye rehberlerinde öne çıkan ürün, test ya da bülten
+            sponsorluğu gibi alanlar her zaman &quot;Sponsorlu&quot; etiketiyle işaretlenir. Paketleri ve başlangıç
+            fiyatlarını{" "}
+            <Link href="/reklam" className="font-semibold text-cherry underline">
+              reklam sayfasında
+            </Link>{" "}
+            bulabilirsin.
+          </p>
         </section>
 
         <section>

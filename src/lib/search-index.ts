@@ -103,6 +103,13 @@ export function buildSearchIndex(): SearchItem[] {
     },
     { k: "sayfa", t: "Fikir öner", s: "Test fikri gönder, sıradaki testi oyla", u: "/oneri", e: "💡" },
     { k: "sayfa", t: "İletişim", s: "Öneri, hata bildirimi, içerik düzeltme ve iş birliği", u: "/iletisim", e: "✉️" },
+    {
+      k: "sayfa",
+      t: "Reklam ve sponsorluk",
+      s: "Sitede yer al: sponsorluk paketleri, başlangıç fiyatları ve başvuru formu",
+      u: "/reklam",
+      e: "📣",
+    },
     { k: "sayfa", t: "Gizlilik", s: "Hangi verileri işliyoruz, çerezler ve hakların", u: "/gizlilik", e: "🔒" },
   );
   return out;
