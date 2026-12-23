@@ -27,6 +27,7 @@
     "rapor": "node --experimental-strip-types --no-warnings scripts/rapor.ts",
     "oneriler": "node --experimental-strip-types --no-warnings scripts/oneriler.ts",
     "reklam": "node --experimental-strip-types --no-warnings scripts/reklam.ts",
+    "bulten": "node --experimental-strip-types --no-warnings scripts/bulten.ts",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm run knip && npm test && npm run kalibre && npm run seo"
   },
   "dependencies": {

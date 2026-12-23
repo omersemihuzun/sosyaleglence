@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { burclar } from "@/content/burclar";
 import { guides } from "@/content/gifts/guides";
 import { tests } from "@/content/tests";
+import { BultenFormu } from "@/components/bulten/bulten-formu";
+import { BULTEN_ACIK } from "@/lib/bulten";
 import { site, socialLinks } from "@/lib/site";
 import { CerezTercihleriMaddesi } from "./cerez-onayi";
 import { SosyalIkon } from "./sosyal-ikon";
@@ -80,6 +82,13 @@ export function SiteFooter() {
                 </a>
               </li>
             </ul>
+            {BULTEN_ACIK && (
+              <div className="mt-6">
+                <p className={baslik}>Haftalık bülten</p>
+                <p className="mt-1 mb-3 text-sm text-paper/75">Yeni test ve haftanın soruları, haftada bir e-posta.</p>
+                <BultenFormu koyu />
+              </div>
+            )}
           </div>
 
           <CipGrubu ad="Testler">

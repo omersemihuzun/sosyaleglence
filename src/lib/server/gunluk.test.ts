@@ -22,6 +22,12 @@ describe("hataOzeti", () => {
     expect(mesaj.length).toBeLessThanOrEqual(160);
   });
 
+  it("e-posta adreslerini maskeler", () => {
+    const { mesaj } = hataOzeti(new Error('Invalid `to` field: "Ayse.Yilmaz+b@ornek.com.tr", <ali@x.co>'));
+    expect(mesaj).not.toMatch(/ornek|ali@|ayse/i);
+    expect(mesaj.match(/\[eposta\]/g)).toHaveLength(2);
+  });
+
   it("Error olmayan değerleri de güvenle özetler", () => {
     expect(hataOzeti("metin")).toEqual({ hata: "string", mesaj: "metin" });
     expect(hataOzeti({ gizli: "x" })).toEqual({ hata: "object", mesaj: "" });
