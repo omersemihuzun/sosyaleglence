@@ -10,6 +10,7 @@ export const magaraAdami: Test = {
   emoji: "🪨",
   color: "#8B5A2B",
   category: "ilişki",
+  eklendi: "2026-11-12",
   metaDescription:
     "İlişkide ne kadar mağara adamısın? Geleneksel roller, kontrolcülük, duygusal kapalılık ve elalem kaygısı: 14 senaryoyla ilişkideki gericilik seviyeni öğren.",
   headline: {

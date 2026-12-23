@@ -1,30 +1,47 @@
 import Link from "next/link";
-import { readingMinutes } from "@/content/articles";
+import { KartEtiketi, TarihBlogu, YeniRozeti } from "@/components/shared/kart-parcalari";
+import { articles, readingMinutes } from "@/content/articles";
 import type { Article } from "@/content/articles/types";
 import { onColor } from "@/lib/color";
+import { enYeniler } from "@/lib/yenilik";
+
+/** "Yeni" rozeti: güncelleme tarihine göre en yeni dört rehber (saatten bağımsız, her build'de aynı). */
+const YENI = new Set(enYeniler(articles, (a) => a.updated).map((a) => a.slug));
 
 export function ArticleCard({ article, tilt = 0 }: { article: Article; tilt?: number }) {
+  const renk = onColor(article.color).background;
   return (
     <Link
       href={`/rehber/${article.slug}`}
-      className="sticker sticker-press group flex h-full flex-col bg-white p-5"
+      className="sticker sticker-press group flex h-full flex-col overflow-hidden bg-white"
       style={{ rotate: `${tilt}deg` }}
     >
-      <div className="flex items-start justify-between gap-3">
+      <div className="relative h-24 shrink-0 border-b-2 border-plum" style={{ background: renk }}>
+        <span className="absolute top-3 left-3">
+          <KartEtiketi>{readingMinutes(article)} dk okuma</KartEtiketi>
+        </span>
+        {YENI.has(article.slug) && (
+          <span className="absolute top-2.5 right-3">
+            <YeniRozeti />
+          </span>
+        )}
         <span
           aria-hidden
-          className="grid size-14 place-items-center rounded-2xl border-2 border-plum text-3xl"
-          style={{ background: onColor(article.color).background }}
+          className="absolute right-4 bottom-1.5 -rotate-[8deg] text-6xl leading-none drop-shadow-[2px_3px_0_rgb(43_16_48/0.35)] transition-transform duration-150 group-hover:-rotate-[2deg] group-focus-visible:-rotate-[2deg]"
         >
           {article.emoji}
         </span>
-        <span className="rounded-full bg-blush px-2.5 py-1 text-xs font-semibold">
-          {readingMinutes(article)} dk okuma
-        </span>
       </div>
-      <h3 className="mt-4 font-display text-xl leading-tight font-bold">{article.title}</h3>
-      <p className="mt-2 flex-1 text-[15px] leading-relaxed text-plum-soft">{article.excerpt}</p>
-      <span className="mt-4 font-display font-bold text-cherry group-hover:underline">Oku</span>
+      <div className="flex flex-1 flex-col p-5">
+        <h3 className="font-display text-xl leading-tight font-bold text-balance">{article.title}</h3>
+        <p className="mt-2 flex-1 text-[15px] leading-relaxed text-plum-soft">{article.excerpt}</p>
+        <div className="mt-5 flex items-center justify-between gap-3 border-t-2 border-dashed border-line pt-4">
+          <TarihBlogu iso={article.updated} etiket="Güncellendi" />
+          <span className="shrink-0 rounded-full bg-cherry px-4 py-1.5 font-display text-[15px] font-bold text-white transition-colors group-hover:bg-cherry-dark group-focus-visible:bg-cherry-dark">
+            Oku
+          </span>
+        </div>
+      </div>
     </Link>
   );
 }

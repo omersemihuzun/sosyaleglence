@@ -10,6 +10,7 @@ export const exeYazar: Test = {
   emoji: "📲",
   color: "#7B1FA2",
   category: "ilişki",
+  eklendi: "2026-12-05",
   metaDescription:
     "Ex'ine yazar mısın? Gece mesajları, story izleme, doğum günleri ve ortak playlist: 14 senaryoyla nostalji, merak, yalnızlık ve gururunu ölç.",
   headline: {

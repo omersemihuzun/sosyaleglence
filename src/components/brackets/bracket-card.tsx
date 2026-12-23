@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Bracket } from "@/lib/bracket-types";
 import { hasPhotos, ItemVisual } from "@/components/brackets/item-visual";
+import { KartEtiketi } from "@/components/shared/kart-parcalari";
 
 export function BracketCard({ bracket, tilt = 0 }: { bracket: Bracket; tilt?: number }) {
   const photos = hasPhotos(bracket);
@@ -9,7 +10,7 @@ export function BracketCard({ bracket, tilt = 0 }: { bracket: Bracket; tilt?: nu
   return (
     <Link
       href={`/eleme/${bracket.slug}`}
-      className="sticker sticker-press group flex h-full flex-col overflow-hidden bg-white"
+      className="sticker sticker-press group relative flex h-full flex-col overflow-hidden bg-white"
       style={{ rotate: `${tilt}deg` }}
     >
       {photos ? (
@@ -22,7 +23,7 @@ export function BracketCard({ bracket, tilt = 0 }: { bracket: Bracket; tilt?: nu
         </div>
       ) : (
         <div
-          className="flex items-center justify-center gap-2 border-b-2 border-plum px-4 py-5"
+          className="relative flex items-center justify-center gap-2 border-b-2 border-plum px-4 pt-11 pb-5"
           style={{ background: bracket.color }}
         >
           <span aria-hidden className="grid size-12 place-items-center rounded-xl bg-white/90 text-2xl">
@@ -36,13 +37,23 @@ export function BracketCard({ bracket, tilt = 0 }: { bracket: Bracket; tilt?: nu
           </span>
         </div>
       )}
+      <span className="absolute top-3 left-3">
+        <KartEtiketi>{bracket.items.length} seçenek</KartEtiketi>
+      </span>
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-display text-xl leading-tight font-bold">
           <span aria-hidden>{bracket.emoji} </span>
           {bracket.title}
         </h3>
         <p className="mt-2 flex-1 text-[15px] leading-relaxed text-plum-soft">{bracket.summary}</p>
-        <span className="mt-4 font-display font-bold text-cherry group-hover:underline">Oyna</span>
+        <div className="mt-5 flex items-center justify-between gap-3 border-t-2 border-dashed border-line pt-4">
+          <span className="rounded-full bg-blush px-2.5 py-1 text-xs font-semibold tabular-nums">
+            {Math.log2(bracket.items.length)} tur, tek şampiyon
+          </span>
+          <span className="shrink-0 rounded-full bg-cherry px-4 py-1.5 font-display text-[15px] font-bold text-white transition-colors group-hover:bg-cherry-dark group-focus-visible:bg-cherry-dark">
+            Oyna
+          </span>
+        </div>
       </div>
     </Link>
   );

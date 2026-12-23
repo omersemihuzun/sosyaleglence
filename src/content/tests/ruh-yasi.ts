@@ -9,6 +9,7 @@ export const ruhYasi: Test = {
   emoji: "☕",
   color: "#7C4A2D",
   category: "kişilik",
+  eklendi: "2026-11-08",
   format: "secim",
   metaDescription:
     "Kahve siparişini ver, ruh yaşını söyleyelim: ruhen 12 mi, 22 mi, 80 mi? 11 seçimde kahve siparişini oluştur, ruhunun kaç yaşında olduğunu öğren.",

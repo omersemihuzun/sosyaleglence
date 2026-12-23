@@ -10,6 +10,7 @@ export const kayinvalide: Test = {
   emoji: "🫖",
   color: "#B5651D",
   category: "ilişki",
+  eklendi: "2026-12-05",
   metaDescription:
     "Kayınvalidenle ne kadar anlaşırsın? Aile ziyaretleri, bayramlar, mutfak, sınırlar ve hediyeler: 14 senaryoyla partnerinin ailesiyle uyumunu öğren.",
   headline: {

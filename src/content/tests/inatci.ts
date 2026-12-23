@@ -10,6 +10,7 @@ export const inatci: Test = {
   emoji: "🐐",
   color: "#6D4C41",
   category: "ilişki",
+  eklendi: "2026-12-22",
   metaDescription:
     "İlişkide ne kadar inatçısın? Haklı çıkma ihtiyacı, geri adım atmama, bildiğini okuma ve unutmama: 14 senaryoyla inatçılık seviyeni öğren.",
   headline: {

@@ -9,6 +9,7 @@ export const sofraSehir: Test = {
   emoji: "🍽️",
   color: "#C2410C",
   category: "kişilik",
+  eklendi: "2026-11-08",
   format: "secim",
   metaDescription:
     "Bir sofra kur, sana hangi şehri yakıştıralım: İstanbul mu, İzmir mi, Gaziantep mi? 11 seçimde kendi sofranı hazırla, ruhunun şehrini öğren.",

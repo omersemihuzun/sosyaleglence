@@ -10,6 +10,7 @@ export const boomer: Test = {
   emoji: "📟",
   color: "#6B5B95",
   category: "ilişki",
+  eklendi: "2026-12-05",
   metaDescription:
     "İlişkide ne kadar boomer'sın? Mesajlaşma alışkanlıkları, flört kuralları, nostalji ve yeni ilişki kavramları: 14 senaryoyla kuşak farkını ölç.",
   headline: {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { onerileriSec, sonuclariCoz, type KatalogTest } from "./sonuclarim";
+import { cozumYuzdesi, onerileriSec, sonuclariCoz, type KatalogTest } from "./sonuclarim";
 
 const test = (slug: string, ...results: string[]): KatalogTest => ({
   slug,
@@ -76,5 +76,17 @@ describe("onerileriSec", () => {
       katalog,
     );
     expect(onerileriSec(katalog, cozulen)).toEqual([]);
+  });
+});
+
+describe("cozumYuzdesi", () => {
+  it("yuvarlanmış yüzde verir", () => {
+    expect(cozumYuzdesi(3, 27)).toBe(11);
+    expect(cozumYuzdesi(27, 27)).toBe(100);
+  });
+  it("boş katalogda ve hiç çözülmemişken 0, taşmada 100", () => {
+    expect(cozumYuzdesi(0, 27)).toBe(0);
+    expect(cozumYuzdesi(3, 0)).toBe(0);
+    expect(cozumYuzdesi(5, 4)).toBe(100);
   });
 });

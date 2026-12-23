@@ -62,3 +62,9 @@ export function onerileriSec(katalog: KatalogTest[], cozulen: CozulenTest[], ade
   const cozuldu = new Set(cozulen.map((c) => c.test.slug));
   return katalog.filter((t) => !cozuldu.has(t.slug)).slice(0, adet);
 }
+
+/** Çözülen testlerin tüm testler içindeki yüzdesi (tam sayı, 0–100). Katalogda olmayan kayıt zaten elenmiştir. */
+export function cozumYuzdesi(cozulen: number, toplam: number): number {
+  if (toplam <= 0 || cozulen <= 0) return 0;
+  return Math.min(100, Math.round((cozulen / toplam) * 100));
+}

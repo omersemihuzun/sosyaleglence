@@ -9,6 +9,7 @@ export const sevgiDili: Test = {
   emoji: "💌",
   color: "#E0567A",
   category: "ilişki",
+  eklendi: "2026-11-07",
   metaDescription:
     "Sevgi dili testi: onay sözleri, kaliteli zaman, hediye, hizmet ya da fiziksel temas. 15 soruda baskın sevgi dilini ve partnerinle iletişimini öğren.",
   dimensions: [

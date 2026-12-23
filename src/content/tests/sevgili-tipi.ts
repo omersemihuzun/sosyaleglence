@@ -9,6 +9,7 @@ export const sevgiliTipi: Test = {
   emoji: "🐾",
   color: "#D97706",
   category: "ilişki",
+  eklendi: "2026-11-08",
   metaDescription:
     "Hangi tip sevgilisin testi: Golden retriever, kara kedi, kapibara ya da ayı. 15 ilişki senaryosuyla sevgili arketipini ve sana en uyan tipi öğren.",
   dimensions: [

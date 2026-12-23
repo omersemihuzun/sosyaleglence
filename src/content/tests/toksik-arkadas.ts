@@ -9,6 +9,7 @@ export const toksikArkadas: Test = {
   emoji: "☢️",
   color: "#65A30D",
   category: "arkadaşlık",
+  eklendi: "2026-11-08",
   metaDescription:
     "Toksik arkadaş testi: Kıskançlık, dedikodu, çıkarcılık ve yargılayıcılık eğilimini 15 gerçekçi senaryoyla ölç. Arkadaşlıklarında toksik olan sen misin?",
   headline: {
