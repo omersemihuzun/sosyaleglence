@@ -141,6 +141,31 @@ describe("POST /api/oneri", () => {
     expect(depo.size).toBe(0);
   });
 
+  it("düzeltme bildirimi sayfa yoluyla kaydedilir; başka alan adı 400", async () => {
+    const { POST } = await oneriUcu();
+    const res = await POST(
+      istek("/api/oneri", {
+        tur: "duzeltme",
+        metin: "Üçüncü maddede yazım hatası var.",
+        sayfa: "/rehber/ghosting-nedir",
+      }),
+    );
+    expect(res.status).toBe(200);
+    const [id] = depo.get("oneri:kuyruk") as string[];
+    expect(depo.get(`oneri:${id}`)).toMatchObject({ tur: "duzeltme", sayfa: "/rehber/ghosting-nedir" });
+
+    const kotu = await POST(
+      istek("/api/oneri", {
+        tur: "duzeltme",
+        metin: "Üçüncü maddede yazım hatası var.",
+        sayfa: "https://kotu.example/x",
+      }),
+    );
+    expect(kotu.status).toBe(400);
+    expect((await kotu.json()).hatalar.sayfa).toEqual(expect.any(String));
+    expect((depo.get("oneri:kuyruk") as string[]).length).toBe(1);
+  });
+
   it("bal küpü dolu: başarılı gibi yanıt, hiçbir şey yazılmaz", async () => {
     const { POST } = await oneriUcu();
     const res = await POST(istek("/api/oneri", { tur: "genel", metin: "Bot metni burada yazıyor", ek: "http://spam" }));

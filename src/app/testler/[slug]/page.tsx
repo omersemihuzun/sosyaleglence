@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArticleCta } from "@/components/articles/article-card";
 import { PageSkeleton } from "@/components/layout/page-skeleton";
+import { HataBildir } from "@/components/shared/hata-bildir";
 import { getArticle, readingMinutes } from "@/content/articles";
 import { articleByTest } from "@/content/articles/by-test";
 import { Quiz } from "@/components/tests/quiz";
@@ -95,6 +96,7 @@ async function TestPageContent({ params }: { params: PageProps<"/testler/[slug]"
             text={`${article.title}: ${readingMinutes(article)} dakikalık rehber.`}
           />
         )}
+        <HataBildir yol={`/testler/${test.slug}`} className="mt-10" />
       </section>
 
       {others.length > 0 && (
