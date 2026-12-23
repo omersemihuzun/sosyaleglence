@@ -3,6 +3,7 @@ import Link from "next/link";
 import { BolumBasligi } from "@/components/shared/kart-parcalari";
 import { TestCard } from "@/components/tests/test-card";
 import { TestFiltresi } from "@/components/tests/test-filtresi";
+import { konular } from "@/content/konular";
 import { tests } from "@/content/tests";
 import { kategoriler, yeniTestler } from "@/lib/test-meta";
 import type { Test } from "@/lib/types";
@@ -31,6 +32,33 @@ export default function TestsPage() {
         Her test gerçek hayattan senaryolarla ilerler ve tek bir puan yerine seni birkaç açıdan ölçer. Sonunda kendi
         tipini, güçlü yanlarını ve paylaşabileceğin bir kartı alırsın.
       </p>
+
+      <nav aria-labelledby="konulara-goz-at" className="mt-6">
+        <p id="konulara-goz-at" className="text-sm font-semibold text-plum-soft">
+          Konulara göz at
+        </p>
+        <ul className="mt-2.5 flex flex-wrap gap-2">
+          {konular.map((k) => (
+            <li key={k.slug}>
+              <Link
+                href={`/konu/${k.slug}`}
+                className="inline-flex min-h-10 items-center gap-1.5 rounded-full border-2 border-plum bg-white px-3 text-sm font-semibold transition-colors hover:bg-butter"
+              >
+                <span aria-hidden>{k.emoji}</span>
+                {k.kisaAd}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link
+              href="/konu"
+              className="inline-flex min-h-10 items-center rounded-full px-2 text-sm font-semibold underline underline-offset-4 hover:text-cherry"
+            >
+              Tüm konular
+            </Link>
+          </li>
+        </ul>
+      </nav>
 
       {yeniler.length > 0 && (
         <section aria-labelledby="yeni-eklenenler" className="mt-14">

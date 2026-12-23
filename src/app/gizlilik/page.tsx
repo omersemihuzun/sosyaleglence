@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BULTEN_ACIK, ONAY_METNI, ONAY_SURESI_SAAT } from "@/lib/bulten";
 import { ADSENSE_CLIENT } from "@/lib/reklam";
 import { site } from "@/lib/site";
 
@@ -15,7 +16,11 @@ export const metadata: Metadata = {
  * uygulamayı anlatır.
  */
 const reklamAcik = Boolean(ADSENSE_CLIENT);
-const UPDATED = "22 Aralık 2026";
+/** Bülten bölümü de yalnızca bülten açıkken (NEXT_PUBLIC_BULTEN_ACIK=1) görünür. */
+const bultenAcik = BULTEN_ACIK;
+const BULTEN_GIRIS =
+  "Üyelik yok, telefon istemiyoruz; e-posta adresini yalnızca haftalık bültene kendin abone olursan alırız.";
+const UPDATED = "23 Aralık 2026";
 
 export default function PrivacyPage() {
   return (
@@ -28,15 +33,18 @@ export default function PrivacyPage() {
           <h2 className="font-display text-2xl font-bold">Kısaca</h2>
           {reklamAcik ? (
             <p className="mt-2">
-              Üyelik yok, e-posta ya da telefon istemiyoruz. Test ve oyun cevapların tarayıcında hesaplanır. Bizim
-              tarafımızda kimliğinle eşleşmeyen, anonim sayaçlar tutulur. Google Analytics ve Google AdSense (reklam)
-              çerezleri yalnızca onay verirsen kullanılır; ikisine ayrı ayrı karar verebilirsin.
+              {bultenAcik ? BULTEN_GIRIS : "Üyelik yok, e-posta ya da telefon istemiyoruz."} Test ve oyun cevapların
+              tarayıcında hesaplanır. Bizim tarafımızda kimliğinle eşleşmeyen, anonim sayaçlar tutulur. Google Analytics
+              ve Google AdSense (reklam) çerezleri yalnızca onay verirsen kullanılır; ikisine ayrı ayrı karar
+              verebilirsin.
             </p>
           ) : (
             <p className="mt-2">
-              Üyelik yok, e-posta ya da telefon istemiyoruz, reklam çerezi kullanmıyoruz. Test ve oyun cevapların
-              tarayıcında hesaplanır. Bizim tarafımızda kimliğinle eşleşmeyen, anonim sayaçlar tutulur. Google Analytics
-              çerezleri yalnızca onay verirsen kullanılır.
+              {bultenAcik
+                ? `${BULTEN_GIRIS} Reklam çerezi kullanmıyoruz.`
+                : "Üyelik yok, e-posta ya da telefon istemiyoruz, reklam çerezi kullanmıyoruz."}{" "}
+              Test ve oyun cevapların tarayıcında hesaplanır. Bizim tarafımızda kimliğinle eşleşmeyen, anonim sayaçlar
+              tutulur. Google Analytics çerezleri yalnızca onay verirsen kullanılır.
             </p>
           )}
         </section>
@@ -147,11 +155,97 @@ export default function PrivacyPage() {
           </section>
         )}
 
+        {bultenAcik && (
+          <section id="bulten" className="scroll-mt-24">
+            <h2 className="font-display text-2xl font-bold">Haftalık e-posta bülteni</h2>
+            <p className="mt-2">
+              Bu bölüm, 6698 sayılı Kişisel Verilerin Korunması Kanunu&apos;nun 10. maddesi uyarınca{" "}
+              <Link href="/bulten" className="font-semibold text-cherry underline">
+                haftalık bülten
+              </Link>{" "}
+              için aydınlatma metnidir. Veri sorumlusu Sosyal Eğlence&apos;dir; bize{" "}
+              <a className="font-semibold text-cherry underline" href={`mailto:${site.email}`}>
+                {site.email}
+              </a>{" "}
+              adresinden ulaşabilirsin.
+            </p>
+            <ul className="mt-3 list-disc space-y-3 pl-5">
+              <li>
+                <strong>Amaç:</strong> Sana haftada bir, sitedeki yeni test, haftanın &quot;Bunu mu O mu?&quot; soruları
+                ve yeni rehber yazısını anlatan bülteni göndermek ve aboneliğini kendin onayladığını gösterebilmek.
+                Adresin başka bir amaçla kullanılmaz, kimseye satılmaz ya da reklam için paylaşılmaz.
+              </li>
+              <li>
+                <strong>Hukuki sebep:</strong> Açık rızan (KVKK m. 5/1). Rıza, formdaki önceden işaretli olmayan onay
+                kutusunu işaretleyip e-postana gelen onay bağlantısını açman (çift onay) ile verilir. Onay kutusu metni:
+                &quot;{ONAY_METNI}&quot;
+              </li>
+              <li>
+                <strong>Saklanan veriler:</strong> Yalnızca e-posta adresin, aboneliği onayladığın zaman ve onayladığın
+                metnin sürümü. İsim, IP adresi, açılma ya da tıklama bilgisi saklanmaz; e-postalarda takip pikseli ya da
+                yönlendirmeli bağlantı yoktur. Kötüye kullanımı önlemek için IP adresinin özeti bir saatlik istek
+                sayacında tutulur ve aboneliğe bağlanmaz.
+              </li>
+              <li>
+                <strong>Saklama süresi:</strong> Onaylanmayan kayıt {ONAY_SURESI_SAAT} saat sonra kendiliğinden silinir.
+                Onaylanan abonelik, sen çıkana kadar sürer; çıktığında adresin kalıcı olarak silinir.
+              </li>
+              <li>
+                <strong>Aktarım:</strong> E-postalar, ABD merkezli Resend (Resend, Inc.) e-posta gönderim hizmetiyle
+                gönderilir; bu nedenle e-posta adresin ve bülten içeriği yurt dışına aktarılır (KVKK m. 9). Abone
+                kayıtları Upstash veritabanında tutulur; sunucuları yurt dışında olabilir. Bu hizmet sağlayıcılar
+                adresini yalnızca gönderim ve saklama için, bizim adımıza işler; Resend gönderim kayıtlarını (alıcı
+                adresi, konu, teslim durumu) kendi politikasındaki sınırlı süre boyunca tutar.
+              </li>
+              <li>
+                <strong>Çıkış ve rızanı geri alma:</strong> Her e-postanın altındaki &quot;Abonelikten çık&quot;
+                bağlantısıyla ya da e-posta uygulamanın &quot;aboneliği iptal et&quot; düğmesiyle tek tıkla
+                çıkabilirsin. Bize yazarak da adresinin silinmesini isteyebilirsin. KVKK m. 11&apos;deki diğer hakların
+                aşağıda.
+              </li>
+            </ul>
+          </section>
+        )}
+
+        <section id="reklam-basvurusu" className="scroll-mt-24">
+          <h2 className="font-display text-2xl font-bold">Reklam ve sponsorluk başvuruları</h2>
+          <p className="mt-2">
+            <Link href="/reklam" className="font-semibold text-cherry underline">
+              Sitede yer al
+            </Link>{" "}
+            sayfasındaki formu doldurduğunda firma ya da marka adını, iletişim e-posta adresini, seçtiğin paketi, isteğe
+            bağlı olarak web siteni ve mesajını alırız. Bu bilgileri yalnızca başvurunu yanıtlamak ve olası sponsorluk
+            görüşmesini yürütmek için, formdaki onay kutusuyla verdiğin açık rızaya dayanarak işleriz.
+          </p>
+          <ul className="mt-3 list-disc space-y-3 pl-5">
+            <li>
+              <strong>Saklama süresi:</strong> Kayıtlar Upstash veritabanında en fazla 180 gün tutulur ve sonra
+              kendiliğinden silinir; görüşme daha önce sonuçlanırsa elle sileriz.
+            </li>
+            <li>
+              <strong>IP adresi:</strong> Başvuruyla birlikte saklanmaz. Kötüye kullanımı önlemek için yalnızca geri
+              döndürülemez kısa bir özeti, saatlik başvuru sınırı için en fazla bir saat tutulur.
+            </li>
+            <li>
+              <strong>Paylaşım:</strong> E-posta adresin sunucu kayıtlarına yazılmaz, bültene ya da pazarlama listesine
+              eklenmez, üçüncü kişilerle paylaşılmaz ve sitede yayımlanmaz.
+            </li>
+            <li>
+              <strong>Hakların:</strong> Bilgilerinin erken silinmesini ya da düzeltilmesini{" "}
+              <a className="font-semibold text-cherry underline" href={`mailto:${site.email}`}>
+                {site.email}
+              </a>{" "}
+              adresine yazarak isteyebilirsin. KVKK m. 11&apos;deki diğer hakların aşağıda.
+            </li>
+          </ul>
+        </section>
+
         <section>
           <h2 className="font-display text-2xl font-bold">Veriler nerede tutuluyor?</h2>
           <p className="mt-2">
-            Site Vercel altyapısında barındırılır, sayaçlar ve karşılaştırma kayıtları Upstash veritabanında tutulur. Bu
-            hizmet sağlayıcıların sunucuları yurt dışında olabilir.
+            Site Vercel altyapısında barındırılır, sayaçlar ve karşılaştırma kayıtları Upstash veritabanında tutulur.
+            {bultenAcik && " Bülten e-postaları Resend ile gönderilir."} Bu hizmet sağlayıcıların sunucuları yurt
+            dışında olabilir.
           </p>
         </section>
 

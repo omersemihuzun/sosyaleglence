@@ -5,6 +5,7 @@ import { uyumlar } from "@/content/burc-uyum";
 import { burclar } from "@/content/burclar";
 import { guides } from "@/content/gifts/guides";
 import { ciftOyunlari } from "@/content/cift";
+import { konular } from "@/content/konular";
 import { tests } from "@/content/tests";
 import { absoluteUrl } from "@/lib/site";
 
@@ -46,6 +47,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
+    { url: absoluteUrl("/konu"), changeFrequency: "weekly", priority: 0.8 },
+    ...konular.map((k) => ({
+      url: absoluteUrl(`/konu/${k.slug}`),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    })),
     { url: absoluteUrl("/burclar"), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/ask-testi"), changeFrequency: "monthly", priority: 0.8 },
     { url: absoluteUrl("/cift-oyunlari"), changeFrequency: "monthly", priority: 0.9 },
@@ -67,7 +74,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/hakkimizda"), changeFrequency: "yearly", priority: 0.4 },
     { url: absoluteUrl("/editoryal-ilkeler"), changeFrequency: "yearly", priority: 0.3 },
     { url: absoluteUrl("/oneri"), changeFrequency: "weekly", priority: 0.5 },
+    { url: absoluteUrl("/bulten"), changeFrequency: "monthly", priority: 0.4 },
     { url: absoluteUrl("/iletisim"), changeFrequency: "yearly", priority: 0.3 },
+    { url: absoluteUrl("/reklam"), changeFrequency: "monthly", priority: 0.3 },
     { url: absoluteUrl("/gizlilik"), changeFrequency: "yearly", priority: 0.2 },
   ];
 }

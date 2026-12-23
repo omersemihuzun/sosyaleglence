@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BracketCard } from "@/components/brackets/bracket-card";
 import { OyunKarti } from "@/components/cift/oyun-sayfasi";
+import { BultenKarti } from "@/components/home/bulten-karti";
 import { HeroKolaj } from "@/components/home/hero-kolaj";
 import { KayanBant } from "@/components/home/kayan-bant";
 import { PopulerKonular } from "@/components/home/populer-konular";
@@ -269,6 +270,8 @@ export default function Home() {
           </ul>
         </div>
       </section>
+
+      <BultenKarti />
 
       <Sss />
     </>

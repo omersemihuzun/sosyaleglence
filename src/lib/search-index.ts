@@ -6,6 +6,7 @@ import { guides } from "@/content/gifts/guides";
 import { budgets } from "@/content/gifts/types";
 import { polls } from "@/content/polls";
 import { ciftOyunlari } from "@/content/cift";
+import { konular } from "@/content/konular";
 import { tests } from "@/content/tests";
 import { articles } from "@/content/articles";
 import type { SearchItem } from "./search";
@@ -23,6 +24,7 @@ export function buildSearchIndex(): SearchItem[] {
     u: "/ask-testi",
     e: "💘",
   });
+  for (const k of konular) out.push({ k: "konu", t: k.baslik, s: short(k.ozet), u: `/konu/${k.slug}`, e: k.emoji });
   out.push({
     k: "cift",
     t: "Sevgililer Günü",
@@ -103,6 +105,13 @@ export function buildSearchIndex(): SearchItem[] {
     },
     { k: "sayfa", t: "Fikir öner", s: "Test fikri gönder, sıradaki testi oyla", u: "/oneri", e: "💡" },
     { k: "sayfa", t: "İletişim", s: "Öneri, hata bildirimi, içerik düzeltme ve iş birliği", u: "/iletisim", e: "✉️" },
+    {
+      k: "sayfa",
+      t: "Reklam ve sponsorluk",
+      s: "Sitede yer al: sponsorluk paketleri, başlangıç fiyatları ve başvuru formu",
+      u: "/reklam",
+      e: "📣",
+    },
     { k: "sayfa", t: "Gizlilik", s: "Hangi verileri işliyoruz, çerezler ve hakların", u: "/gizlilik", e: "🔒" },
   );
   return out;

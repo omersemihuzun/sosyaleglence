@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { burclar } from "@/content/burclar";
 import { guides } from "@/content/gifts/guides";
 import { tests } from "@/content/tests";
+import { BultenFormu } from "@/components/bulten/bulten-formu";
+import { BULTEN_ACIK } from "@/lib/bulten";
 import { site, socialLinks } from "@/lib/site";
 import { CerezTercihleriMaddesi } from "./cerez-onayi";
 import { SosyalIkon } from "./sosyal-ikon";
@@ -10,6 +12,8 @@ import { SosyalIkon } from "./sosyal-ikon";
 /** Ana bölümler */
 const KESFET = [
   { href: "/testler", label: "Tüm testler" },
+  { href: "/konu", label: "Konular" },
+  { href: "/gunun-sorusu", label: "Günün sorusu" },
   { href: "/eleme", label: "Eleme oyunları" },
   { href: "/cift-oyunlari", label: "Çift oyunları" },
   { href: "/sevgililer-gunu", label: "Sevgililer Günü" },
@@ -27,6 +31,7 @@ const ALT = [
   { href: "/hakkimizda", label: "Hakkımızda" },
   { href: "/editoryal-ilkeler", label: "Editoryal ilkeler" },
   { href: "/iletisim", label: "İletişim" },
+  { href: "/reklam", label: "Reklam ver" },
   { href: "/gizlilik", label: "Gizlilik" },
   { href: "/gorsel-kaynaklari", label: "Görsel kaynakları" },
 ] as const;
@@ -80,6 +85,13 @@ export function SiteFooter() {
                 </a>
               </li>
             </ul>
+            {BULTEN_ACIK && (
+              <div className="mt-6">
+                <p className={baslik}>Haftalık bülten</p>
+                <p className="mt-1 mb-3 text-sm text-paper/75">Yeni test ve haftanın soruları, haftada bir e-posta.</p>
+                <BultenFormu koyu />
+              </div>
+            )}
           </div>
 
           <CipGrubu ad="Testler">

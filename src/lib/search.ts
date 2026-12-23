@@ -1,7 +1,7 @@
 /** Site içi arama: hem istemci (arama) hem sunucu (indeks üretimi) tarafından kullanılan saf yardımcılar. */
 
 export type SearchKind =
-  "test" | "cift" | "eleme" | "anket" | "burc" | "uyum" | "rehber" | "makale" | "hediye" | "sayfa";
+  "test" | "konu" | "cift" | "eleme" | "anket" | "burc" | "uyum" | "rehber" | "makale" | "hediye" | "sayfa";
 
 /** Kısa alan adları: indeks dosyası küçük kalsın. */
 export type SearchItem = {
@@ -19,6 +19,7 @@ export type SearchItem = {
 
 export const kindLabels: Record<SearchKind, string> = {
   test: "Testler",
+  konu: "Konular",
   cift: "Çift oyunları",
   eleme: "Eleme oyunları",
   anket: "Bunu mu O mu",
@@ -32,6 +33,7 @@ export const kindLabels: Record<SearchKind, string> = {
 
 export const kindOrder: SearchKind[] = [
   "test",
+  "konu",
   "cift",
   "eleme",
   "burc",

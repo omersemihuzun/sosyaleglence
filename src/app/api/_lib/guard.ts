@@ -20,6 +20,17 @@ export function notFound(): Response {
   });
 }
 
+/** Geçersiz parametre (ör. bozuk tarih): 404 gibi kısa süre CDN'de tutulur, Redis'e gidilmez. */
+export function badRequest(mesaj: string): Response {
+  return new Response(mesaj, {
+    status: 400,
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, s-maxage=300" },
+  });
+}
+
+/** Görsel uçlarının başarılı yanıtı: çıktı adresin saf fonksiyonu olduğu için uzun süre önbellekte kalır. */
+export const IMMUTABLE_IMAGE_CACHE = "public, max-age=86400, s-maxage=31536000, immutable";
+
 /**
  * Görsel üretimi pahalı: sorgu uzunluğu + IP başına dakikada 30 üretim. Önbellekten (CDN) dönen
  * istekler fonksiyona ulaşmadığından sınır sadece yeni üretimleri sayar; sıradan kullanıcı takılmaz.

@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { GiftCard } from "@/components/gifts/gift-card";
 import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { ReklamAlani } from "@/components/shared/reklam-alani";
+import { SponsorAlani } from "@/components/sponsor/sponsor-alani";
 import { getGuide, guides, ideasForGuide } from "@/content/gifts/guides";
 import { guideTitle, toJsonLd } from "@/lib/jsonld";
 import { absoluteUrl } from "@/lib/site";
@@ -128,6 +129,8 @@ async function GuidePageContent({ params }: { params: PageProps<"/hediye/[guide]
             <p key={i}>{p}</p>
           ))}
         </div>
+
+        <SponsorAlani yer="hediye-rehberi" hedef={guide.slug} className="mt-10" />
 
         <h2 className="mt-12 font-display text-2xl font-bold">{list.length} hediye fikri</h2>
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

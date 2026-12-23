@@ -26,6 +26,7 @@ const pages = [
   "/hediye/sevgiliye-yilbasi-hediyesi",
   "/iletisim",
   "/oneri",
+  "/reklam",
   "/ara?q=ask",
   "/gizlilik",
   "/hakkimizda",
@@ -42,6 +43,10 @@ const pages = [
   "/testler/sevgi-dili-testi",
   "/sevgililer-gunu",
   "/sonuclarim",
+  "/konu",
+  "/konu/kiskanclik-ve-guven",
+  "/konu/sevgiliyle-yapilacak-testler",
+  "/konu/aile-ve-evlilik",
 ];
 
 for (const path of pages) {

@@ -30,6 +30,14 @@ Bal küpü alanı (`ek`) doluysa başarılı gibi yanıt verilir, hiçbir şey y
 (`allow(…, "oneri", 5, "1 h")`). Öneri asla otomatik yayınlanmaz: `npm run oneriler` ile elle okunur, `--sil <id>`
 ile silinir. Redis yoksa 503. Doğrulama tarayıcı ve sunucuda ortak: `src/lib/oneri.ts`.
 
+Reklam başvuru ucu (`POST /api/reklam`): öneri ucuyla aynı desen. Gövde en fazla 8 KB, başka siteden gönderim
+reddedilir. Paket `src/content/reklam-paketleri.ts` listesinden; marka 2–80, mesaj 10–1000 karakter, `temizMetin`
+ile arındırılır, bağlantı içeren metin reddedilir (web sitesi ayrı alanda, yalnızca `https:`, kullanıcı adı/parola
+yok, en fazla 200 karakter). E-posta zorunlu (yanıt için), en fazla 254 karakter; açık onay kutusu (`onay: true`)
+olmadan kayıt yapılmaz. Bal küpü `ek`; IP özeti başına **saatte 3** başvuru. Kayıt `reklam:<id>` (TTL 180 gün),
+kimlik `reklam:kuyruk` listesinde; IP saklanmaz, e-posta hiçbir log satırına yazılmaz. `npm run reklam` ile okunur,
+`--sil <id>` ile silinir. Doğrulama: `src/lib/reklam-basvuru.ts`.
+
 Sıradaki test oylaması (`GET/POST /api/oneri/oy`): aday kimliği `src/content/siradaki-testler.ts` listesinden
 doğrulanır, gövde en fazla 256 bayt, IP özeti başına dakikada 10 oy; tarayıcı aday başına bir kez oy verir
 (localStorage). GET sorgu parametresi kabul etmez ve 30 sn CDN'de önbelleklidir; yanıt yalnızca listedeki adayları
@@ -82,6 +90,12 @@ same-origin-allow-popups` eklendi (paylaşım ve reklam pencereleri çalışır)
 | `oneri:kuyruk`                                 | Öneri kimlikleri (en çok 500) | 90 gün, her öneride yenilenir                        |
 | `oy:siradaki`                                  | Sıradaki test oyları          | Kalıcı; alanları aday listesiyle sınırlı             |
 | `rl:<ad>:<ip özeti>`                           | Hız sınırı penceresi          | Ratelimit kendisi siler (~1 dk; öneride ~1 sa)       |
+| `bulten:bekle:<k>`                             | Onay bekleyen e-posta         | 48 saat (onaylanınca silinir)                        |
+| `bulten:abone:<k>`, `bulten:aboneler`          | Abone: e-posta, onay zamanı   | Abonelik sürdükçe; çıkışta hemen silinir             |
+| `bulten:son:<k>`                               | Doğrulama e-postası kilidi    | 15 dk                                                |
+
+`<k>`: e-postanın `BULTEN_GIZLI` ile alınmış HMAC özeti (adres değil). Bülten ayrıntıları:
+[`operasyon.md`](operasyon.md#haftalık-bülten).
 
 ### CSP ve AdSense
 
