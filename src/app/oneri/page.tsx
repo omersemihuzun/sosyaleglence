@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { OneriFormu } from "@/components/oneri/oneri-formu";
 import { SiradakiOylama } from "@/components/oneri/siradaki-oylama";
+import { TesekkurDuvari } from "@/components/oneri/tesekkur-duvari";
 import { siradakiAdaylar } from "@/content/siradaki-testler";
 import { breadcrumbJsonLd, toJsonLd } from "@/lib/jsonld";
 
@@ -49,10 +51,18 @@ export default function OneriPage() {
           <Link href="/gizlilik" className="font-semibold text-cherry underline">
             gizlilik sayfasında
           </Link>{" "}
-          anlattık.
+          anlattık. Sitede yanlış bilgi, yazım hatası ya da kırık bağlantı gördüysen &quot;Düzeltme&quot; seçeneğini
+          işaretle.
         </p>
-        <OneriFormu />
+        {/* Form adresteki ?tur=&sayfa= değerlerini okur: statik kabukta yer tutucu, değerler tarayıcıda gelir */}
+        <Suspense fallback={<div className="sticker h-[44rem] bg-white" />}>
+          <OneriFormu />
+        </Suspense>
       </section>
+
+      <div className="mt-12">
+        <TesekkurDuvari />
+      </div>
     </section>
   );
 }

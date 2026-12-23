@@ -82,7 +82,8 @@ test("arama: ?q=kiskanc adresi doğrudan Kıskançlık testini bulur", async ({ 
   void consoleErrors;
   await page.goto("/ara?q=kiskanc");
   await expect(page.getByRole("searchbox", { name: "Sitede ara" })).toHaveValue("kiskanc");
-  const link = page.getByRole("link", { name: /Ne Kadar Kıskançsın/ });
+  // Footer da tüm test başlıklarını listeler: sonuç bağlantısı sayfa içeriğinde aranır
+  const link = page.getByRole("main").getByRole("link", { name: /Ne Kadar Kıskançsın/ });
   await expect(link).toBeVisible();
   await link.click();
   await expect(page).toHaveURL(/\/testler\/kiskanclik-testi$/);

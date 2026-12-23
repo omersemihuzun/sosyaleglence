@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ArticleCard, ArticleCta } from "@/components/articles/article-card";
 import { PageSkeleton } from "@/components/layout/page-skeleton";
+import { HataBildir } from "@/components/shared/hata-bildir";
 import { ReklamAlani } from "@/components/shared/reklam-alani";
 import { anchorId, articles, getArticle, readingMinutes, wordCount } from "@/content/articles";
 import { onColor } from "@/lib/color";
@@ -233,6 +234,8 @@ async function ArticleContent({ params }: { params: PageProps<"/rehber/[slug]">[
             Bu içerik bilgilendirme amaçlıdır, uzman görüşü yerine geçmez. Kendini zor bir durumda hissediyorsan bir
             psikolog ya da doktorla görüşmekten çekinme.
           </p>
+
+          <HataBildir yol={`/rehber/${article.slug}`} className="mt-6" />
         </div>
       </article>
 

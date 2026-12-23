@@ -1,14 +1,24 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useId, useRef, useState, type FormEvent } from "react";
-import { ONERI_TURLERI, oneriDogrula, SINIR, type OneriAlani, type OneriTuru } from "@/lib/oneri";
+import {
+  ONERI_TURLERI,
+  oneriDogrula,
+  oneriTuruMu,
+  SAYFA_MAKS,
+  sayfaYolu,
+  SINIR,
+  type OneriAlani,
+  type OneriTuru,
+} from "@/lib/oneri";
 
 type Degerler = Record<Exclude<OneriAlani, "tur">, string>;
 type Hatalar = Partial<Record<OneriAlani, string>>;
 type Durum = "bos" | "gonderiliyor" | "tamam";
 
-const BOS: Degerler = { baslik: "", metin: "", a: "", b: "", rumuz: "" };
-const ALAN_SIRASI: OneriAlani[] = ["tur", "baslik", "a", "b", "metin", "rumuz"];
+const BOS: Degerler = { baslik: "", metin: "", a: "", b: "", sayfa: "", rumuz: "" };
+const ALAN_SIRASI: OneriAlani[] = ["tur", "baslik", "a", "b", "sayfa", "metin", "rumuz"];
 
 const girdi =
   "mt-1.5 w-full rounded-xl border-2 border-plum bg-white px-4 py-3 text-base outline-none focus-visible:ring-4 focus-visible:ring-cherry/30 aria-[invalid=true]:border-cherry";
@@ -18,12 +28,25 @@ const BASLIK_ETIKETI: Record<OneriTuru, string> = {
   eleme: "Eleme oyununun konusu",
   bmo: "",
   genel: "",
+  duzeltme: "",
 };
 
+/**
+ * Öneri formu. Adresteki `?tur=duzeltme&sayfa=/rehber/...` türü ve sayfayı ön doldurur ("Hata mı gördün?"
+ * bağlantıları). `useSearchParams` kullandığı için sayfada bir Suspense sınırının içinde durmalıdır.
+ */
 export function OneriFormu() {
   const id = useId();
-  const [tur, setTur] = useState<OneriTuru>("test");
-  const [deger, setDeger] = useState<Degerler>(BOS);
+  const params = useSearchParams();
+  const [tur, setTur] = useState<OneriTuru>(() => {
+    const t = params.get("tur");
+    return oneriTuruMu(t) ? t : "test";
+  });
+  const [deger, setDeger] = useState<Degerler>(() => ({
+    ...BOS,
+    // Yalnızca sitenin kendi yolu ön doldurulur; başka adres sessizce yok sayılır
+    sayfa: params.get("tur") === "duzeltme" ? (sayfaYolu(params.get("sayfa")) ?? "") : "",
+  }));
   const [ek, setEk] = useState("");
   const [hatalar, setHatalar] = useState<Hatalar>({});
   const [genelHata, setGenelHata] = useState("");
@@ -87,11 +110,12 @@ export function OneriFormu() {
     return (
       <div className="sticker animate-pop bg-butter p-6 sm:p-8">
         <h3 ref={tesekkurRef} tabIndex={-1} className="font-display text-3xl font-extrabold outline-none">
-          Teşekkürler, fikrin bize ulaştı! 🎉
+          {tur === "duzeltme" ? "Teşekkürler, bildirimin bize ulaştı! 🙏" : "Teşekkürler, fikrin bize ulaştı! 🎉"}
         </h3>
         <p className="mt-3 text-lg leading-relaxed">
-          Her öneriyi tek tek okuyoruz. Beğendiklerimizi geliştirip siteye ekliyoruz; birkaç hafta sonra yeni testlere
-          ve sorulara göz atmayı unutma.
+          {tur === "duzeltme"
+            ? "Bildirdiğin yeri kontrol edip gerekiyorsa hemen düzelteceğiz. Siteyi daha doğru tuttuğun için sağ ol."
+            : "Her öneriyi tek tek okuyoruz. Beğendiklerimizi geliştirip siteye ekliyoruz; birkaç hafta sonra yeni testlere ve sorulara göz atmayı unutma."}
         </p>
         <button
           type="button"
@@ -117,7 +141,7 @@ export function OneriFormu() {
       </span>
     ) : null;
 
-  const metinAlani = (a: "baslik" | "metin" | "a" | "b", etiket: string, max: number, ipucu?: string) => {
+  const metinAlani = (a: "baslik" | "metin" | "a" | "b" | "sayfa", etiket: string, max: number, ipucu?: string) => {
     const uzun = a === "metin";
     const ortak = {
       id: alanId(a),
@@ -185,6 +209,21 @@ export function OneriFormu() {
         </div>
       ) : tur === "genel" ? (
         metinAlani("metin", "Önerin", SINIR.metin[1], `En az ${SINIR.metin[0]} karakter`)
+      ) : tur === "duzeltme" ? (
+        <>
+          {metinAlani(
+            "sayfa",
+            "Hangi sayfada? (isteğe bağlı)",
+            SAYFA_MAKS,
+            "Sitedeki sayfanın yolu, ör. /rehber/ghosting-nedir",
+          )}
+          {metinAlani(
+            "metin",
+            "Ne yanlış?",
+            SINIR.metin[1],
+            "Hatayı ve biliyorsan doğrusunu yaz: yanlış bilgi, yazım hatası, kırık bağlantı…",
+          )}
+        </>
       ) : (
         <>
           {metinAlani(

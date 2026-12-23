@@ -63,11 +63,12 @@ export default function PrivacyPage() {
               <Link href="/oneri" className="font-semibold text-cherry underline">
                 Fikir öner
               </Link>{" "}
-              sayfasından gönderdiğin öneride yalnızca seçtiğin tür, yazdığın metin ve isteğe bağlı rumuzun saklanır;
-              e-posta istemeyiz. Öneriler yayımlanmadan önce elle okunur ve en fazla 90 gün sonra otomatik olarak
-              silinir. Arka arkaya gönderimi önlemek için IP adresinin özeti (adresin kendisi değil) bir saatlik sayaçta
-              tutulur, öneriyle birlikte saklanmaz. Oylamada yalnızca adaylar için toplam oy sayısı tutulur; hangi
-              başlıklara oy verdiğin sadece kendi tarayıcında (localStorage) durur.
+              sayfasından gönderdiğin öneride yalnızca seçtiğin tür, yazdığın metin, düzeltme bildiriminde belirttiğin
+              sayfa yolu ve isteğe bağlı rumuzun saklanır; e-posta istemeyiz. Öneriler yayımlanmadan önce elle okunur ve
+              en fazla 90 gün sonra otomatik olarak silinir. Önerin siteye girerse yazdığın rumuz, aynı sayfadaki
+              teşekkür listesinde yer alabilir. Arka arkaya gönderimi önlemek için IP adresinin özeti (adresin kendisi
+              değil) bir saatlik sayaçta tutulur, öneriyle birlikte saklanmaz. Oylamada yalnızca adaylar için toplam oy
+              sayısı tutulur; hangi başlıklara oy verdiğin sadece kendi tarayıcında (localStorage) durur.
             </li>
             <li>
               <strong>Kötüye kullanım önleme:</strong> Sayaçların şişirilmesini önlemek için IP adresin, kısa süreli

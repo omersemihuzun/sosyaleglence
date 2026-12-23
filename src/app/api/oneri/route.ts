@@ -16,9 +16,11 @@ function yeniId(): string {
 }
 
 /**
- * POST { tur, baslik?, metin?, a?, b?, rumuz?, ek? } -> { ok: true }.
+ * POST { tur, baslik?, metin?, a?, b?, sayfa?, rumuz?, ek? } -> { ok: true }.
  * Öneri `oneri:<id>` anahtarına (90 gün) yazılır, kimliği `oneri:kuyruk` listesine eklenir. Yayına otomatik
  * girmez: `npm run oneriler` ile elle okunur. IP ya da IP özeti öneriyle birlikte saklanmaz.
+ * `tur: "duzeltme"` hata bildirimidir: `sayfa` yalnızca sitenin kendi yolu olabilir (ör. "/rehber/ghosting-nedir");
+ * alan adı ya da tam adres 400 ile reddedilir.
  */
 export async function POST(request: Request) {
   const body = await readJson<OneriGirdi & { ek?: unknown }>(request, 4096);
