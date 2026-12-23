@@ -99,7 +99,7 @@ export function MobileMenu() {
         className="fixed inset-0 z-50 overflow-y-auto bg-paper"
       >
         {/* Uzun listede kaydırınca da kapatma düğmesi elin altında kalsın */}
-        <div className="sticky top-0 z-10 border-b-2 border-plum bg-paper">
+        <div className="sticky top-0 z-10 bg-paper">
           <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
             <span className="font-display text-lg font-extrabold">
               sosyal<span className="text-cherry">eğlence</span>
@@ -125,6 +125,7 @@ export function MobileMenu() {
               Kapat
             </button>
           </div>
+          <div aria-hidden className="baski-seridi border-t-2 border-plum" />
         </div>
         <nav aria-label="Mobil menü" className="mx-auto max-w-6xl px-4 pt-4 pb-10 sm:px-6">
           <ul className="grid gap-3 sm:grid-cols-2">

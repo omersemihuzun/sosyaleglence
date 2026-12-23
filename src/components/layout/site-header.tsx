@@ -12,7 +12,7 @@ import {
 
 export function SiteHeader() {
   return (
-    <header className="border-b-2 border-plum bg-paper">
+    <header className="bg-paper">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-6">
         <Link href="/" className="group flex shrink-0 items-center gap-2">
           <span
@@ -42,6 +42,8 @@ export function SiteHeader() {
           </Suspense>
         </div>
       </div>
+      {/* Matbaa renk bandı: mürdüm çizginin altında markanın renkleri */}
+      <div aria-hidden className="baski-seridi border-t-2 border-plum" />
     </header>
   );
 }
