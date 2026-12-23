@@ -1,26 +1,16 @@
 import Link from "next/link";
-import { getTest } from "@/content/tests";
-
-/**
- * Yayına en son giren altı test (en yenisi başta). Test verisinde yayın tarihi alanı yok ve listeleme sırası
- * yeni testleri sona değil araya ekliyor; bu yüzden liste burada elle tutulur. Yeni test çıkınca başa eklenir.
- */
-const YENI_TESTLER = [
-  "ne-kadar-dramatiksin-testi",
-  "ne-kadar-inatcisin-testi",
-  "ne-kadar-romantiksin-testi",
-  "exine-yazar-misin-testi",
-  "kayinvalide-uyumu-testi",
-  "boomer-testi",
-];
+import { tests } from "@/content/tests";
+import { enYeniler } from "@/lib/yenilik";
 
 type Oge = { etiket: string; metin: string; href: string };
 
 function ogeler(): Oge[] {
-  const yeni: Oge[] = YENI_TESTLER.flatMap((slug) => {
-    const t = getTest(slug);
-    return t ? [{ etiket: "Yeni test", metin: `${t.emoji} ${t.title}`, href: `/testler/${t.slug}` }] : [];
-  });
+  // Testlerin eklenme tarihine göre en yeni altısı: yeni test eklenince bant kendiliğinden güncellenir.
+  const yeni: Oge[] = enYeniler(tests, (t) => t.eklendi, 6).map((t) => ({
+    etiket: "Yeni test",
+    metin: `${t.emoji} ${t.title}`,
+    href: `/testler/${t.slug}`,
+  }));
   return [
     ...yeni.slice(0, 2),
     { etiket: "Her gün", metin: "📅 Günün sorusu", href: "/gunun-sorusu" },
