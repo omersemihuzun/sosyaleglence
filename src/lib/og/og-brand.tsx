@@ -53,6 +53,39 @@ export function AppleMark() {
   );
 }
 
+/**
+ * Küçük beyin çıkartması + "sosyal|eğlence" yazısı. `olcek` 1 iken bölüm önizleme kartındaki ölçüler
+ * (64px kutu, 40px yazı); sosyal medya kartları büyütülmüş hâlini kullanır.
+ */
+export function MarkaYazisi({ olcek = 1 }: { olcek?: number }) {
+  const o = (n: number) => Math.round(n * olcek);
+  return (
+    <div style={{ display: "flex", alignItems: "center" }}>
+      <div
+        style={{
+          width: o(64),
+          height: o(64),
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background: CHERRY,
+          border: `${o(4)}px solid ${PLUM}`,
+          borderRadius: o(18),
+          boxShadow: `${o(4)}px ${o(5)}px 0 0 ${PLUM}`,
+          fontSize: o(36),
+          transform: "rotate(-6deg)",
+        }}
+      >
+        🧠
+      </div>
+      <div style={{ display: "flex", fontFamily: "Display, DisplayExt", fontSize: o(40), marginLeft: o(20) }}>
+        <span>sosyal</span>
+        <span style={{ color: CHERRY }}>eğlence</span>
+      </div>
+    </div>
+  );
+}
+
 /** 1200×630 bölüm önizleme kartı: büyük başlık, kısa açıklama, emoji çıkartmaları. */
 export function OgSectionCard({
   title,
@@ -94,29 +127,7 @@ export function OgSectionCard({
         }}
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <div style={{ display: "flex", alignItems: "center" }}>
-            <div
-              style={{
-                width: 64,
-                height: 64,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                background: CHERRY,
-                border: `4px solid ${PLUM}`,
-                borderRadius: 18,
-                boxShadow: `4px 5px 0 0 ${PLUM}`,
-                fontSize: 36,
-                transform: "rotate(-6deg)",
-              }}
-            >
-              🧠
-            </div>
-            <div style={{ display: "flex", fontFamily: "Display, DisplayExt", fontSize: 40, marginLeft: 20 }}>
-              <span>sosyal</span>
-              <span style={{ color: CHERRY }}>eğlence</span>
-            </div>
-          </div>
+          <MarkaYazisi />
           <div style={{ display: "flex" }}>
             {emojis.slice(0, 3).map((e, i) => (
               <div
