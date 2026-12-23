@@ -9,6 +9,7 @@ export const kavgaTarzi: Test = {
   emoji: "🥊",
   color: "#B91C1C",
   category: "ilişki",
+  eklendi: "2026-11-08",
   metaDescription:
     "Kavga tarzı testi: Patlayan mı, kaçınan mı, sessizce küsen mi, çözüm odaklı mı? 12 gerçekçi senaryoyla tartışmalarda nasıl biri olduğunu öğren.",
   dimensions: [

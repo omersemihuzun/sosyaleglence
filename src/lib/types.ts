@@ -51,6 +51,8 @@ export type Test = {
   emoji: string;
   color: string;
   category: "ilişki" | "kişilik" | "arkadaşlık";
+  /** Sitede yayına girdiği gün (YYYY-MM-DD): test dosyasının git geçmişindeki ilk commit tarihi */
+  eklendi?: string;
   /**
    * "senaryo" (varsayılan): gerçekçi durumlar ve cümle şıklar.
    * "secim": emoji kartlar arasından seçim; sonuç dolaylı çıkarılır ("Bir sofra kur, sana şehir söyleyelim").

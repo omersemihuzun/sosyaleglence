@@ -10,6 +10,7 @@ export const dramatik: Test = {
   emoji: "🎭",
   color: "#4527A0",
   category: "kişilik",
+  eklendi: "2026-12-22",
   metaDescription:
     "Ne kadar dramatiksin? Abartma, story ile dertleşme, alınganlık ve kapı çarpma: 14 gündelik senaryoyla drama seviyeni ve tarzını öğren.",
   headline: {

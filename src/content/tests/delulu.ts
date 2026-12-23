@@ -9,6 +9,7 @@ export const delulu: Test = {
   emoji: "🦄",
   color: "#DB2777",
   category: "ilişki",
+  eklendi: "2026-11-08",
   metaDescription:
     "Delulu testi: Aşkta hayalcilik, işaret okuma ve kırmızı bayrakları görmezden gelme eğilimini 15 eğlenceli senaryoyla ölç. Ne kadar delulusun?",
   headline: {

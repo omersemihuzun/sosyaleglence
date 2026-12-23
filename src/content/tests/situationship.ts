@@ -9,6 +9,7 @@ export const situationship: Test = {
   emoji: "🫠",
   color: "#7C3AED",
   category: "ilişki",
+  eklendi: "2026-11-08",
   metaDescription:
     "Situationship testi: Belirsizlik, tek taraflılık ve sıcak-soğuk döngüsünü 15 gerçekçi senaryoyla ölç. Aranızdaki şey ilişki mi, yoksa gri bölge mi?",
   headline: {

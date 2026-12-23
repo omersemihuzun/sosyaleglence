@@ -9,6 +9,7 @@ export const sosyalPil: Test = {
   emoji: "🔋",
   color: "#0E7C66",
   category: "kişilik",
+  eklendi: "2026-11-08",
   metaDescription:
     "Sosyal pil testi: İçe dönük müsün, dışa dönük mü, ikisinin arası mı? 16 gündelik senaryoyla sosyal enerjini, yalnız kalma ihtiyacını ve spontanlığını ölç.",
   dimensions: [

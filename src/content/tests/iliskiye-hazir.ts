@@ -9,6 +9,7 @@ export const iliskiyeHazir: Test = {
   emoji: "🌱",
   color: "#BE185D",
   category: "ilişki",
+  eklendi: "2026-11-08",
   metaDescription:
     "Yeni bir ilişkiye hazır mısın testi: 12 gerçekçi senaryoyla kalbinin yeniye açık mı, geçmişte mi, temkinli mi olduğunu öğren. Sonucunu arkadaşınla paylaş.",
   dimensions: [

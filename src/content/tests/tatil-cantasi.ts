@@ -9,6 +9,7 @@ export const tatilCantasi: Test = {
   emoji: "🧳",
   color: "#E0567A",
   category: "ilişki",
+  eklendi: "2026-11-08",
   format: "secim",
   metaDescription:
     "Bir tatil çantası hazırla, aşk hayatını tahmin edelim: romantik mi, özgür ruhlu mu, planlı mı, maceracı mı? 11 seçimde aşk tarzını öğren.",

@@ -9,6 +9,7 @@ export const kiskanclik: Test = {
   emoji: "👀",
   color: "#D7102F",
   category: "ilişki",
+  eklendi: "2026-11-07",
   metaDescription:
     "Kıskançlık testi: 15 gerçekçi senaryo ile sahiplenme, güvensizlik, kontrol ve sessiz kırgınlık seviyeni ölç. Kıskançlık tipini öğren, sevgilinle karşılaştır.",
   headline: {

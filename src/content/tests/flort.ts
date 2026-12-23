@@ -9,6 +9,7 @@ export const flort: Test = {
   emoji: "😏",
   color: "#B0287A",
   category: "kişilik",
+  eklendi: "2026-11-07",
   metaDescription:
     "Flört tarzı testi: Avcı mı, ulaşılmaz mı, romantik mi, esprili mi? 15 gerçekçi flört senaryosuyla tarzını ve sana en uygun tipi öğren.",
   dimensions: [

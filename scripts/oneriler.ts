@@ -6,11 +6,44 @@
  *   vercel env pull .env.local --yes   (bir kez, veritabanı bilgilerini çeker)
  *   npm run oneriler                   (kuyruğu ve oy sonuçlarını listeler)
  *   npm run oneriler -- --sil <id>     (bir öneriyi siler)
+ *   npm run oneriler -- --yardim       (kullanım ve teşekkür duvarına rumuz ekleme adımları; veritabanı gerekmez)
  */
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { Redis } from "@upstash/redis";
+
+const KATKI_DOSYASI = "src/content/katkida-bulunanlar.ts";
+const { katkidaBulunanlar } = (await import(pathToFileURL(join(process.cwd(), KATKI_DOSYASI)).href)) as {
+  katkidaBulunanlar: readonly string[];
+};
+
+/** Onaylanan önerinin rumuzunu teşekkür duvarına elle ekleme adımları (dosyaya otomatik yazılmaz). */
+function katkiYardimi(kuyruktakiRumuzlar: string[] = []) {
+  console.log(`\n=== TEŞEKKÜR DUVARI (${KATKI_DOSYASI}) ===`);
+  console.log("Bir öneriyi siteye eklediğinde ya da bildirilen düzeltmeyi yaptığında, öneriyi gönderen kişi bir rumuz");
+  console.log('yazdıysa onu /oneri sayfasındaki "Fikirleriyle katkı verenler" duvarına elle ekle:');
+  console.log("  1. Kuyrukta (npm run oneriler) öneriyi bul; rumuzu kayıttaki hâliyle, harfi harfine kopyala.");
+  console.log(`  2. ${KATKI_DOSYASI} içindeki dizinin SONUNA ekle, ör.:`);
+  console.log('       export const katkidaBulunanlar: readonly string[] = ["İlkRumuz", "YeniRumuz"];');
+  console.log("  3. Rumuz yoksa, zaten listedeyse ya da gerçek ad, e-posta, telefon gibi duruyorsa ekleme.");
+  console.log("  4. npx vitest run ile listeyi denetle, commit et; sonra öneriyi --sil <id> ile kuyruktan kaldır.");
+  console.log(
+    `Duvarda şu an ${katkidaBulunanlar.length} rumuz var${katkidaBulunanlar.length ? `: ${katkidaBulunanlar.join(", ")}` : "."}`,
+  );
+  const yeni = [...new Set(kuyruktakiRumuzlar)].filter((r) => !katkidaBulunanlar.includes(r));
+  if (yeni.length) console.log(`Kuyrukta henüz duvarda olmayan rumuzlar: ${yeni.join(", ")}`);
+}
+
+if (process.argv.includes("--yardim")) {
+  console.log("Kullanım:");
+  console.log("  npm run oneriler                 kuyruğu ve sıradaki test oylamasını listeler");
+  console.log("  npm run oneriler -- --sil <id>   bir öneriyi siler");
+  console.log("  npm run oneriler -- --yardim     bu yardım");
+  katkiYardimi();
+  console.log();
+  process.exit(0);
+}
 
 // .env.local'i basitçe oku (Next dışında otomatik yüklenmez)
 const envFile = join(process.cwd(), ".env.local");
@@ -49,6 +82,7 @@ type Kayit = {
   metin?: string;
   a?: string;
   b?: string;
+  sayfa?: string;
   rumuz?: string;
   t: number;
 };
@@ -57,9 +91,11 @@ const TUR_ADI: Record<string, string> = {
   bmo: "Bunu mu O mu",
   eleme: "Eleme oyunu",
   genel: "Genel öneri",
+  duzeltme: "Düzeltme",
 };
 
 const ids = await redis.lrange<string>(KUYRUK, 0, -1);
+const kuyruktakiRumuzlar: string[] = [];
 console.log(`\n=== ÖNERİ KUYRUĞU (${ids.length}) ===`);
 if (ids.length > 0) {
   const kayitlar = await redis.mget<(Kayit | null)[]>(...ids.map((id) => `oneri:${id}`));
@@ -71,12 +107,15 @@ if (ids.length > 0) {
     }
     const tarih = new Date(k.t).toLocaleString("tr-TR", { dateStyle: "short", timeStyle: "short" });
     console.log(`\n[${ids[i]}] ${TUR_ADI[k.tur] ?? k.tur} · ${tarih}${k.rumuz ? ` · ${k.rumuz}` : ""}`);
+    if (k.rumuz) kuyruktakiRumuzlar.push(k.rumuz);
     if (k.baslik) console.log(`  Başlık: ${k.baslik}`);
     if (k.a || k.b) console.log(`  Seçenekler: ${k.a} / ${k.b}`);
+    if (k.sayfa) console.log(`  Sayfa: ${k.sayfa}`);
     if (k.metin) console.log(`  ${k.metin.replace(/\n/g, "\n  ")}`);
   });
   if (suresiDolan) console.log(`\n(${suresiDolan} kaydın süresi dolmuş; kuyrukta yalnızca kimliği kaldı)`);
 }
+katkiYardimi(kuyruktakiRumuzlar);
 
 const { siradakiAdaylar } = (await import(
   pathToFileURL(join(process.cwd(), "src/content/siradaki-testler.ts")).href

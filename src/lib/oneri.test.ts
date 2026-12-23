@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { katkidaBulunanlar } from "@/content/katkida-bulunanlar";
 import { siradakiAdaylar } from "@/content/siradaki-testler";
 import { tests } from "@/content/tests";
 import { ID } from "@/lib/server/redis";
-import { baglantiVar, oneriDogrula, temizMetin } from "./oneri";
+import { cleanName } from "./compare";
+import { baglantiVar, oneriDogrula, SAYFA_MAKS, sayfaYolu, temizMetin } from "./oneri";
 
 describe("temizMetin", () => {
   it("görünmez ve yön değiştiren karakterleri, <> işaretlerini atar; satır sonunu ve kesme işaretini korur", () => {
@@ -71,6 +73,81 @@ describe("oneriDogrula", () => {
         hatalar: { rumuz: expect.any(String) },
       },
     );
+  });
+});
+
+describe("sayfaYolu", () => {
+  it.each([
+    "/",
+    "/rehber/ghosting-nedir",
+    "/testler/kiskanclik-testi",
+    "/hediye/500-tl-alti-hediye",
+    "  /burclar/koc  ",
+  ])("sitenin kendi yolu: %s", (s) => expect(sayfaYolu(s)).toBe(s.trim()));
+
+  it.each([
+    "",
+    "rehber/x",
+    "https://sosyaleglence.com/rehber/x",
+    "//kotu.example/yol",
+    "/\\kotu.example",
+    "javascript:alert(1)",
+    "/rehber/x?a=b",
+    "/rehber/x#baslik",
+    "/bir yol",
+    "/<script>",
+    `/${"a".repeat(200)}`,
+    5,
+    null,
+  ])("geçersiz: %s", (s) => expect(sayfaYolu(s)).toBeUndefined());
+
+  it("200 karaktere kadar kabul eder", () => {
+    expect(sayfaYolu(`/${"a".repeat(199)}`)).toHaveLength(SAYFA_MAKS);
+  });
+});
+
+describe("düzeltme bildirimi", () => {
+  it("açıklama zorunlu, sayfa isteğe bağlı", () => {
+    expect(
+      oneriDogrula({ tur: "duzeltme", metin: "İkinci paragrafta yazım hatası var.", sayfa: "/rehber/ghosting-nedir" }),
+    ).toEqual({
+      ok: true,
+      oneri: { tur: "duzeltme", metin: "İkinci paragrafta yazım hatası var.", sayfa: "/rehber/ghosting-nedir" },
+    });
+    expect(oneriDogrula({ tur: "duzeltme", metin: "Bir bağlantı açılmıyor.", sayfa: "  " })).toEqual({
+      ok: true,
+      oneri: { tur: "duzeltme", metin: "Bir bağlantı açılmıyor." },
+    });
+    expect(oneriDogrula({ tur: "duzeltme", sayfa: "/rehber/x" })).toMatchObject({
+      ok: false,
+      hatalar: { metin: expect.any(String) },
+    });
+  });
+
+  it("başka alan adı ya da tam adres sayfa olarak kabul edilmez", () => {
+    for (const sayfa of ["https://kotu.example/x", "//kotu.example", "kotu.example/x", 42]) {
+      expect(oneriDogrula({ tur: "duzeltme", metin: "Burada bir hata gördüm.", sayfa })).toMatchObject({
+        ok: false,
+        hatalar: { sayfa: expect.any(String) },
+      });
+    }
+  });
+
+  it("sayfa yalnızca düzeltmede kayda girer", () => {
+    expect(oneriDogrula({ tur: "genel", metin: "Gece modu da olsa çok güzel olur.", sayfa: "/rehber/x" })).toEqual({
+      ok: true,
+      oneri: { tur: "genel", metin: "Gece modu da olsa çok güzel olur." },
+    });
+  });
+});
+
+describe("teşekkür duvarı", () => {
+  it("rumuzlar benzersiz, temiz ve bağlantısız", () => {
+    expect(new Set(katkidaBulunanlar).size).toBe(katkidaBulunanlar.length);
+    for (const r of katkidaBulunanlar) {
+      expect(cleanName(r)).toBe(r);
+      expect(baglantiVar(r)).toBe(false);
+    }
   });
 });
 
