@@ -82,6 +82,12 @@ same-origin-allow-popups` eklendi (paylaşım ve reklam pencereleri çalışır)
 | `oneri:kuyruk`                                 | Öneri kimlikleri (en çok 500) | 90 gün, her öneride yenilenir                        |
 | `oy:siradaki`                                  | Sıradaki test oyları          | Kalıcı; alanları aday listesiyle sınırlı             |
 | `rl:<ad>:<ip özeti>`                           | Hız sınırı penceresi          | Ratelimit kendisi siler (~1 dk; öneride ~1 sa)       |
+| `bulten:bekle:<k>`                             | Onay bekleyen e-posta         | 48 saat (onaylanınca silinir)                        |
+| `bulten:abone:<k>`, `bulten:aboneler`          | Abone: e-posta, onay zamanı   | Abonelik sürdükçe; çıkışta hemen silinir             |
+| `bulten:son:<k>`                               | Doğrulama e-postası kilidi    | 15 dk                                                |
+
+`<k>`: e-postanın `BULTEN_GIZLI` ile alınmış HMAC özeti (adres değil). Bülten ayrıntıları:
+[`operasyon.md`](operasyon.md#haftalık-bülten).
 
 ### CSP ve AdSense
 
